@@ -48,7 +48,8 @@ jobs:
           if not z:
               api = json.load(open("config.json")).get("video_api", "")
               if api:
-                  q = json.load(urllib.request.urlopen(api.rstrip("/") + "/fronta", timeout=30))
+                  req = urllib.request.Request(api.rstrip("/") + "/fronta", headers={"User-Agent": "palubovka-zpracovani/1.0"})
+                  q = json.load(urllib.request.urlopen(req, timeout=30))
                   if q:
                       z, k, test = q[0]["zapas"], q[0]["klice"], bool(q[0].get("test"))
           ok = re.fullmatch(r"\d+", z or "") and all(re.fullmatch(r"syrove/\d+/[\w.-]+", x) for x in k.split(","))
