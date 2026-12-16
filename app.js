@@ -824,7 +824,8 @@
           }).join("")}<button data-h="" class="${a.stav && !a.hrac && a.tym === team ? "on" : ""}"><b>?</b> nevím</button></div>` : `<p class="muted">Žádné akce.</p>`}
           <div class="rv-row"><button class="btn" id="rv-replay">↺ Přehrát znovu</button><button class="btn" id="rv-add">＋ Akce v aktuálním čase</button></div>
           <div class="rv-row"><button class="btn primary" id="rv-send">Uložit na web</button><button class="btn" id="rv-close">Zavřít</button></div>
-          <p class="muted small" style="margin:8px 0 0">Rozpracované se ukládá v tomto telefonu. „Uložit na web“ otevře GitHub – stačí tam kliknout na Create (Submit new issue).</p>
+          <p class="muted small kbd-hint" style="margin:4px 0 0">Klávesy: <kbd>K</kbd> koš · <kbd>N</kbd> nedáno · <kbd>X</kbd> není střela · číslo dresu = hráč · <kbd>?</kbd> nevím · <kbd>S</kbd> druhý tým · <kbd>T</kbd>/<kbd>D</kbd>/<kbd>Y</kbd> TH/za 2/trojka · <kbd>←</kbd><kbd>→</kbd> akce · <kbd>R</kbd> znovu · <kbd>Esc</kbd> zavřít</p>
+          <p class="muted small" style="margin:8px 0 0">Rozpracované se ukládá v tomto zařízení. „Uložit na web“ otevře GitHub – stačí tam kliknout na Create (Submit new issue).</p>
         </div>`;
         bind();
       };
@@ -854,6 +855,30 @@
         host.querySelector("#rv-close").onclick = () => { clearInterval(timer); document.getElementById("video").classList.remove("reviewing"); summary(); };
         host.querySelector("#rv-send").onclick = () => send(list);
       };
+      // klávesové zkratky (hlavně pro počítač); číslo dresu se píše číslicemi
+      let typed = "", typedT = null;
+      const pick = () => {
+        const num = typed; typed = "";
+        const all = bx ? bx.hraci : [];
+        const p = all.find((x) => x.tym === team && x.cislo === num) || all.find((x) => x.cislo === num);
+        if (!p) return;
+        if (p.tym !== team) { team = p.tym; draw(); }
+        const b = host.querySelector(`[data-h="${p.hrac_id}"]`); if (b) b.click();
+      };
+      const onKey = (e) => {
+        if (!document.body.contains(host) || !document.getElementById("video")?.classList.contains("reviewing")) return document.removeEventListener("keydown", onKey);
+        if (e.ctrlKey || e.metaKey || e.altKey || (e.target.closest && e.target.closest("input, textarea, select"))) return;
+        const click = (sel) => { const b = host.querySelector(sel); if (b && !b.disabled) b.click(); e.preventDefault(); };
+        if (/^\d$/.test(e.key)) { typed += e.key; clearTimeout(typedT); typedT = setTimeout(pick, 600); return e.preventDefault(); }
+        if (e.key === "Enter" && typed) { clearTimeout(typedT); pick(); return e.preventDefault(); }
+        const map = { k: '[data-s="dano"]', n: '[data-s="nedano"]', x: '[data-s="neni"]', arrowleft: '[data-go="-1"]', arrowright: '[data-go="1"]',
+          r: "#rv-replay", " ": "#rv-replay", escape: "#rv-close", t: '[data-b="1"]', d: '[data-b="2"]', y: '[data-b="3"]', "?": '[data-h=""]', s: "[data-t]:not(.on)" };
+        const sel = map[e.key.toLowerCase()];
+        if (sel) click(sel);
+      };
+      if (window.__rvKey) document.removeEventListener("keydown", window.__rvKey);
+      window.__rvKey = onKey;
+      document.addEventListener("keydown", onKey);
       document.getElementById("video").classList.add("reviewing");
       draw(); play();
     };
