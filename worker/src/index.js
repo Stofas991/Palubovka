@@ -10,6 +10,7 @@
 //   POST /api/mpu/finish          {key, uploadId, parts:[{partNumber, etag}]}
 //   POST /api/mpu/abort           {key, uploadId}
 //   POST /api/zpracovat           {zapas, klice:[...]} -> spustí zpracování
+//   POST /api/casti               {zapas} -> části nahrané k zápasu dřív
 //   GET  /v/<klic>                přehrávání (podporuje Range, tj. přetáčení)
 //   GET  /fronta                  videa čekající na zpracování (čte GitHub Action)
 //   GET  /stav                    kolik místa v úložišti je zabráno
@@ -70,6 +71,17 @@ async function api(req, env, url) {
     const b = await req.json();
     await env.VIDEA.resumeMultipartUpload(klic(b.key), b.uploadId).abort();
     return { ok: true };
+  }
+  if (p === "/api/casti") {
+    // části nahrané k zápasu dřív (zůstávají 14 dní) – na webu jde k nim doplnit další
+    const zapas = cislo((await req.json()).zapas);
+    const l = await env.VIDEA.list({ prefix: `syrove/${zapas}/`, include: ["customMetadata"] });
+    return {
+      casti: l.objects.map((o) => ({
+        key: o.key, velikost: o.size, nahrano: o.uploaded,
+        nazev: (o.customMetadata && o.customMetadata.puvodni) || o.key.split("/").pop().replace(/^\d+-/, ""),
+      })),
+    };
   }
   if (p === "/api/zpracovat") {
     const b = await req.json();

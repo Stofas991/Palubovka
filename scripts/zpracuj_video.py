@@ -632,7 +632,8 @@ def zpracuj_usek(a, g):
     for p in lokal.values():
         os.remove(p)
     delka = delka_souboru(video)
-    info = {"k": k, "n": n, "delka": delka, "loc": None, "listy": []}
+    info = {"k": k, "n": n, "delka": delka, "loc": None, "listy": [],
+            "casti": [{"klic": x, "delka": round(d, 3)} for x, d in zip(keys, delky)]}
     hala = slug(f"{g.get('hala') or ''} {g.get('mesto') or ''}")
     ref_dir = os.path.join(ROOT, "haly", hala)
     if os.path.exists(os.path.join(ref_dir, "ref.json")):
@@ -660,8 +661,9 @@ def spoj_useky(adr, prace):
             f.write("file '%s'\n" % os.path.abspath(os.path.join(adr, d, "usek.mp4")).replace("'", "'\\''"))
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning", "-f", "concat", "-safe", "0", "-i", seznam,
                     "-c", "copy", "-movflags", "+faststart", video], check=True)
+    casti = infos[0].get("casti")
     if any(i["loc"] is None for i in infos):
-        return video, None, None
+        return video, None, None, casti
     loc, sheets, off = {}, [], 0.0
     for d, i in zip(dirs, infos):
         for t, v in i["loc"].items():
@@ -671,10 +673,30 @@ def spoj_useky(adr, prace):
                            "dlazdice": [dict(m, t=round(m["t"] + off, 2)) for m in x["dlazdice"]]})
         off += i["delka"]
     log(f"spojeno {len(infos)} úseků, přehledových listů: {len(sheets)}")
-    return video, loc, sheets
+    return video, loc, sheets, casti
 
 
 # ---------- zápis na web ----------
+def doplnene_akce(stare, stare_casti, nove_casti, nove_akce):
+    """Když se k zápasu doplní další části, už potvrzené akce se přepočítají na časy
+    v novém videu (podle části, ve které byly) a AI chvíle se přidají jen z nových částí."""
+    if not (stare and stare.get("akce") and stare_casti and nove_casti):
+        return nove_akce, 0
+    zac = lambda cc: {c["klic"]: (sum(x["delka"] for x in cc[:i]), c["delka"]) for i, c in enumerate(cc)}
+    zs, zn = zac(stare_casti), zac(nove_casti)
+    prevzate = []
+    for x in stare["akce"]:
+        for k, (z, d) in zs.items():
+            if z <= x["t"] < z + d + 0.5 and k in zn:
+                prevzate.append(dict(x, t=round(zn[k][0] + x["t"] - z, 1)))
+                break
+    if not prevzate:
+        return nove_akce, 0
+    v_novych = [(z, z + d) for k, (z, d) in zn.items() if k not in zs]
+    pridane = [x for x in nove_akce if any(a <= x["t"] < b for a, b in v_novych)]
+    return sorted(prevzate + pridane, key=lambda x: x["t"]), len(prevzate)
+
+
 def zapis(vysledek):
     gid = vysledek["zapas"]
     pv = os.path.join(ROOT, "data", "videa.json")
@@ -682,11 +704,15 @@ def zapis(vysledek):
     videa = json.load(open(pv)) if os.path.exists(pv) else {}
     akce = json.load(open(pa)) if os.path.exists(pa) else {}
     e = videa.get(gid) or {"videa": [], "udalosti": []}
+    stare_casti = e.get("casti")
     e["videa"] = [{"url": vysledek["url"], "nazev": "Celý zápas"}] + [v for v in e.get("videa", []) if v.get("youtube")]
+    if vysledek.get("casti"):
+        e["casti"] = vysledek["casti"]
     videa[gid] = e
     if vysledek.get("akce") is not None:
-        nove = {"akce": vysledek["akce"], "potvrzeno": False, "upraveno": datetime.date.today().isoformat(),
-                "zdroj": f"AI ({vysledek['modely']})"}
+        seznam, prevzato = doplnene_akce(akce.get(gid), stare_casti, vysledek.get("casti"), vysledek["akce"])
+        nove = {"akce": seznam, "potvrzeno": False, "upraveno": datetime.date.today().isoformat(),
+                "zdroj": f"AI ({vysledek['modely']})" + (f", převzato {prevzato} dřívějších akcí" if prevzato else "")}
         stare = akce.get(gid)
         if stare:  # předchozí (třeba už potvrzené) akce k jinému videu se nezahodí
             nove["archiv"] = (stare.pop("archiv", []) + [stare])[-3:]
@@ -723,12 +749,12 @@ def main():
     t_start = float(os.environ.get("ZACATEK") or time.time())  # u souběžného běhu čas od začátku celého zpracování
     if a.usek:
         return zpracuj_usek(a, g)
-    loc = sheets = None
+    loc = sheets = casti_info = None
 
     # 1. stáhnout a spojit
     if a.useky:
         casti = []
-        video, loc, sheets = spoj_useky(a.useky, a.prace)
+        video, loc, sheets, casti_info = spoj_useky(a.useky, a.prace)
     elif a.soubory or a.hotove_video:
         casti = a.soubory or [a.hotove_video]
     else:
@@ -749,7 +775,9 @@ def main():
     else:
         video = os.path.join(a.prace, "zapas.mp4")
         log("spojuji", len(casti), "částí")
-        spoj(casti, video)
+        delky = spoj(casti, video)
+        if not a.soubory:
+            casti_info = [{"klic": x, "delka": round(d, 3)} for x, d in zip(filter(None, a.klice.split(",")), delky)]
     delka = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]).strip())
     log(f"hotové video: {delka / 60:.1f} min, {os.path.getsize(video) / 1e9:.2f} GB")
 
@@ -816,7 +844,7 @@ def main():
     print("::notice title=Souhrn::" + souhrn.replace("\n", " · "), flush=True)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(souhrn + "\n")
-    json.dump({"zapas": a.zapas, "url": url, "akce": akce, "modely": modely, "souhrn": souhrn.splitlines()[0]},
+    json.dump({"zapas": a.zapas, "url": url, "akce": akce, "modely": modely, "souhrn": souhrn.splitlines()[0], "casti": casti_info},
               open(os.path.join(a.prace, "vysledek.json"), "w"), ensure_ascii=False)
 
 

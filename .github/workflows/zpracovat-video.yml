@@ -153,6 +153,7 @@ jobs:
       ZAPAS: ${{ needs.fronta.outputs.zapas }}
       KLICE: ${{ needs.fronta.outputs.klice }}
       VYSLEDEK: ${{ needs.zpracovat.result }}
+      TEST: ${{ needs.fronta.outputs.test }}
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID || 'fb6b5c487b6865d086e1601de5020a6f' }}
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -174,6 +175,10 @@ jobs:
               # původní části zůstávají (smaže je pravidlo úložiště po 14 dnech), aby šlo k zápasu
               # později doplnit další části bez nového nahrávání těch dnešních
               s3.delete_object(Bucket=b, Key=fk)
+              if os.environ.get("TEST") != "1":  # starší video zápasu (nahrazené novým) zabírá místo zbytečně
+                  vs = s3.list_objects_v2(Bucket=b, Prefix=f"zapasy/{z}/").get("Contents", [])
+                  for o in sorted(vs, key=lambda o: o["LastModified"])[:-1]:
+                      s3.delete_object(Bucket=b, Key=o["Key"]); print("smazáno starší video", o["Key"])
           else:  # neúspěch: zkusí se znovu, nejvýš 3×
               try:
                   e = json.load(s3.get_object(Bucket=b, Key=fk)["Body"])
