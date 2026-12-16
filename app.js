@@ -1062,7 +1062,11 @@
           const todo = [];
           for (let i = 1; i <= n; i++) if (st.parts[i]) doneB += Math.min(st.kus, f.size - (i - 1) * st.kus); else todo.push(i);
           const inFlight = {};
-          const show = () => {
+          let lastShow = 0;
+          const show = (force) => {  // průběh nejvýš 3× za sekundu – časté překreslování brzdí mobilní prohlížeč
+            const now = Date.now();
+            if (!force && now - lastShow < 330) return;
+            lastShow = now;
             const fl = Object.values(inFlight).reduce((s, x) => s + x, 0), cur = doneB + fl;
             const sp = (upB + fl) / Math.max((Date.now() - t0) / 1000, 1);
             bar(cur / total);
@@ -1082,11 +1086,13 @@
                 x.send(blob);
               }));
               delete inFlight[i]; doneB += blob.size; upB += blob.size;
-              st.parts[i] = r.etag; const R2 = loadR(); R2[fid(f)] = st; saveR(R2); show();
+              st.parts[i] = r.etag; const R2 = loadR(); R2[fid(f)] = st; saveR(R2); show(true);
             }
           };
-          show();
-          await Promise.all([worker(), worker(), worker()]);
+          show(true);
+          // Firefox na Androidu se při 3 souběžných kouscích zadrhává (hlášení „neodpovídá“) – stačí 2
+          const nPar = /Android.*Firefox/i.test(navigator.userAgent) ? 2 : 3;
+          await Promise.all(Array.from({ length: nPar }, worker));
           const parts = Object.entries(st.parts).map(([k, v]) => ({ partNumber: +k, etag: v })).sort((a, b) => a.partNumber - b.partNumber);
           await retry(() => call("/api/mpu/finish", { key: st.key, uploadId: st.uploadId, parts }));
           const R3 = loadR(); delete R3[fid(f)]; saveR(R3);
