@@ -136,12 +136,35 @@ def parse_box(js: dict):
 
 
 def write_json(path: pathlib.Path, obj) -> bool:
-    new = json.dumps(obj, ensure_ascii=False, indent=1, sort_keys=False) + "\n"
+    if path.name == "hraci.json":  # velký soubor: bez odsazení, každý řádek statistik zvlášť
+        rows = ",\n".join(json.dumps(r, ensure_ascii=False) for r in obj["radky"])
+        new = ('{"hraci": ' + json.dumps(obj["hraci"], ensure_ascii=False) + ',\n"radky": [\n' + rows + "\n]}\n")
+    else:
+        new = json.dumps(obj, ensure_ascii=False, indent=1, sort_keys=False) + "\n"
     if path.exists() and path.read_text(encoding="utf-8") == new:
         return False
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(new, encoding="utf-8")
     return True
+
+
+def build_players(games) -> int:
+    """Sloučí statistiky ze všech zápasů do jednoho souboru data/hraci.json (pro žebříčky a profily).
+
+    radky: [zápas, hráč, tým, body, trojky, dvojky, TH dané, TH pokusy, fauly, základ 0/1]
+    """
+    hraci, radky = {}, []
+    for g in games:  # chronologicky
+        path = GAMES_DIR / f"{g['id']}.json"
+        if not g["skore"] or not path.exists():
+            continue
+        box = json.loads(path.read_text(encoding="utf-8"))
+        for p in box["hraci"]:
+            pid = p.get("hrac_id") or p["jmeno"]
+            hraci[pid] = {"jmeno": p["jmeno"], "tym": p["tym"], "cislo": p.get("cislo")}
+            radky.append([g["id"], pid, p["tym"], p["body"], p["tri"], p["dva"],
+                          p["tv"], p["tv_pokusy"], p["fauly"], 1 if p.get("zakladni") else 0])
+    return int(write_json(DATA / "hraci.json", {"hraci": hraci, "radky": radky}))
 
 
 def main():
@@ -164,6 +187,8 @@ def main():
         box = parse_box(json.loads(fetch(f"{API}game.php?json=1&game={g['id']}")))
         changed += write_json(path, box)
         time.sleep(0.3)
+
+    changed += build_players(games)
 
     liga = {
         "nazev": CONFIG["nazev"],

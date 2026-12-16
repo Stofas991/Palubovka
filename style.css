@@ -186,3 +186,94 @@ td .form { white-space: nowrap; }
   td .fb.v:last-child, td .fb.p:last-child { box-shadow: none; }
   th, td { padding-left: 4px; padding-right: 4px; }
 }
+
+/* ---------- Statistiky ---------- */
+:root { --s1: #257de0; --s2: #f47230; --grid: #ebe8e3; }
+@media (prefers-color-scheme: dark) { :root { --s1: #338ced; --s2: #e76624; --grid: #2a2826; } }
+.tabbar a { font-size: 11px; }
+.lead-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 680px) { .lead-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } main { max-width: 900px; } }
+.lead-card { margin: 0; padding: 12px 0 4px; }
+.lead-card h3 { margin: 0 14px; font-size: 16px; }
+.lead-card .note { margin: 2px 14px 0; }
+.leaders { list-style: none; margin: 8px 0 0; padding: 0; }
+.leaders li a {
+  display: grid; grid-template-columns: 2.2ch minmax(0, 1fr) 64px 4.2em; gap: 8px; align-items: center;
+  padding: 7px 14px; text-decoration: none; border-top: 1px solid var(--line);
+}
+.leaders li.mine a { background: var(--accent-soft); }
+.leaders .rk { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14px; }
+.leaders .nm { display: flex; flex-direction: column; line-height: 1.25; overflow: hidden; }
+.leaders .nm small, .tile .td { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leaders .val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.leaders .val small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.lbar { height: 6px; background: var(--grid); border-radius: 3px; overflow: hidden; }
+.lbar i { display: block; height: 100%; background: var(--accent); border-radius: 0 3px 3px 0; }
+
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+@media (min-width: 680px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tile {
+  display: flex; flex-direction: column; gap: 2px; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 12px 14px; text-decoration: none; min-width: 0;
+}
+.tile .tl { color: var(--muted); font-size: 13px; }
+.tile .tv { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; }
+a.tile:active { transform: scale(.99); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+
+/* graf bodů hráče */
+.pchart-info { min-height: 2.6em; font-size: 14px; margin-bottom: 8px; }
+.pchart-info a { color: var(--accent); text-decoration: none; white-space: nowrap; }
+.res.sm { padding: 1px 8px; font-size: 12px; }
+.pchart { position: relative; height: 150px; display: flex; align-items: flex-end; gap: 3px; border-bottom: 1px solid var(--line); }
+.pbar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative;
+  background: none; border: 0; padding: 0; cursor: pointer; min-width: 0; }
+.pbar i { display: block; width: 100%; max-width: 28px; background: var(--accent); opacity: .55; border-radius: 4px 4px 0 0; }
+.pbar.on i, .pbar:hover i { opacity: 1; }
+.pbar em { position: absolute; top: -2px; font-style: normal; font-size: 12px; font-weight: 700; color: var(--text); transform: translateY(-100%); }
+.pbar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.avgline { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--muted); pointer-events: none; z-index: 1; }
+.avgline span { position: absolute; right: 0; top: -18px; font-size: 12px; color: var(--muted); background: var(--card); padding: 0 4px; }
+.pchart-x { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 4px; }
+tr.click { cursor: pointer; }
+td .fb { width: 20px; height: 20px; font-size: 11px; }
+
+/* čtvrtiny – divergentní pruhy kolem nuly */
+.qrow { display: grid; grid-template-columns: 6.2em 6.4em minmax(0, 1fr) 3.4em; gap: 8px; align-items: center; padding: 6px 0; font-size: 14px; }
+.qs { font-variant-numeric: tabular-nums; color: var(--muted); }
+.qbar { display: grid; grid-template-columns: 1fr 1fr; height: 12px; }
+.qbar .half { position: relative; }
+.qbar .neg { border-right: 1.5px solid var(--muted); }
+.qbar .neg i { position: absolute; right: 0; top: 0; bottom: 0; background: var(--p); border-radius: 4px 0 0 4px; }
+.qbar .pos i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--v); border-radius: 0 4px 4px 0; }
+.qd { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.qd.v { color: var(--v); } .qd.p { color: var(--p); }
+
+/* podíl bodů */
+.srow { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr) 3em; gap: 10px; align-items: center; padding: 5px 0; font-size: 14px; }
+.srow .sl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.srow .sl a, .leaders a, td a { text-decoration: none; }
+.srow .sv { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.srow .lbar { height: 10px; border-radius: 5px; }
+
+/* vzájemné zápasy, náhled */
+.h2h { display: flex; align-items: center; gap: 8px; padding: 6px 0; text-decoration: none; font-size: 14px; flex-wrap: wrap; }
+.prev-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; flex-wrap: wrap; }
+.prev-row a { font-weight: 600; text-decoration: none; }
+.prev-row .form { margin-left: auto; }
+.mvp { display: flex; flex-direction: column; gap: 2px; text-decoration: none; margin-top: 4px; }
+.mvp strong { font-size: 18px; }
+
+/* průběh zápasu */
+.prog svg { width: 100%; max-width: 520px; display: block; margin: 0 auto; overflow: visible; }
+.prog .gl { stroke: var(--grid); stroke-width: 1; }
+.prog .ax { fill: var(--muted); font-size: 11px; }
+.prog .lbl { fill: var(--text); font-size: 11px; font-weight: 600; }
+.prog .ln { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.prog .ln.s1 { stroke: var(--s1); } .prog .ln.s2 { stroke: var(--s2); }
+.prog .dot { stroke: var(--card); stroke-width: 2; }
+.prog .dot.s1 { fill: var(--s1); } .prog .dot.s2 { fill: var(--s2); }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+.sw.s1 { background: var(--s1); } .sw.s2 { background: var(--s2); }
