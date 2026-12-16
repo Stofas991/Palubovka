@@ -1,0 +1,133 @@
+// Palubovka – nahrávání videí ze zápasů do Cloudflare R2.
+//
+// Telefon posílá video po kouscích (50 MB), takže zvládne i několik GB
+// a při výpadku sítě se navazuje. Po nahrání všech částí se spustí
+// GitHub Action „Zpracovat video“, která části spojí a najde akce.
+//
+//   POST /api/kontrola            ověření PINu
+//   POST /api/mpu/start           {zapas, nazev, velikost} -> {key, uploadId}
+//   PUT  /api/mpu/part?key&uploadId&n   tělo = kousek -> {etag}
+//   POST /api/mpu/finish          {key, uploadId, parts:[{partNumber, etag}]}
+//   POST /api/mpu/abort           {key, uploadId}
+//   POST /api/zpracovat           {zapas, klice:[...]} -> spustí zpracování
+//   GET  /v/<klic>                přehrávání (podporuje Range, tj. přetáčení)
+
+const KUS = 50 * 1024 * 1024; // velikost kousku – musí sedět s webem
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    const cors = corsHeaders(req, env);
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    try {
+      if (url.pathname.startsWith("/v/") && (req.method === "GET" || req.method === "HEAD")) return await serve(req, env, url);
+      if (!url.pathname.startsWith("/api/")) return new Response("Palubovka video", { headers: cors });
+      if (!okPin(req, env)) return json({ chyba: "Špatný PIN" }, 401, cors);
+      const r = await api(req, env, url);
+      return json(r, 200, cors);
+    } catch (e) {
+      return json({ chyba: String(e.message || e) }, e.status || 500, cors);
+    }
+  },
+};
+
+async function api(req, env, url) {
+  const p = url.pathname;
+  if (p === "/api/kontrola") return { ok: true };
+  if (p === "/api/mpu/start") {
+    const b = await req.json();
+    const zapas = cislo(b.zapas);
+    const nazev = String(b.nazev || "video.mp4").normalize("NFKD").replace(/[^\w.-]+/g, "_").slice(-80);
+    const key = `syrove/${zapas}/${Date.now()}-${nazev}`;
+    const mpu = await env.VIDEA.createMultipartUpload(key, {
+      httpMetadata: { contentType: b.typ || "video/mp4" },
+      customMetadata: { zapas, puvodni: String(b.nazev || "").slice(0, 200) },
+    });
+    return { key, uploadId: mpu.uploadId, kus: KUS };
+  }
+  if (p === "/api/mpu/part" && req.method === "PUT") {
+    const key = klic(url.searchParams.get("key")), n = Number(url.searchParams.get("n"));
+    if (!(n >= 1 && n <= 10000)) throw chyba("Špatné číslo kousku", 400);
+    const mpu = env.VIDEA.resumeMultipartUpload(key, url.searchParams.get("uploadId"));
+    const part = await mpu.uploadPart(n, req.body);
+    return { etag: part.etag, partNumber: part.partNumber };
+  }
+  if (p === "/api/mpu/finish") {
+    const b = await req.json();
+    const mpu = env.VIDEA.resumeMultipartUpload(klic(b.key), b.uploadId);
+    const obj = await mpu.complete(b.parts);
+    return { ok: true, key: obj.key, velikost: obj.size };
+  }
+  if (p === "/api/mpu/abort") {
+    const b = await req.json();
+    await env.VIDEA.resumeMultipartUpload(klic(b.key), b.uploadId).abort();
+    return { ok: true };
+  }
+  if (p === "/api/zpracovat") {
+    const b = await req.json();
+    const zapas = cislo(b.zapas);
+    const klice = (b.klice || []).map(klic);
+    if (!klice.length || klice.length > 20) throw chyba("Chybí nahrané části", 400);
+    for (const k of klice) if (!k.startsWith(`syrove/${zapas}/`) || !(await env.VIDEA.head(k))) throw chyba(`Soubor ${k} nenalezen`, 400);
+    const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/dispatches`, {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${env.GH_TOKEN}`,
+        accept: "application/vnd.github+json",
+        "user-agent": "palubovka-video",
+      },
+      body: JSON.stringify({ event_type: "zpracovat-video", client_payload: { zapas, klice: klice.join(",") } }),
+    });
+    if (!r.ok) throw chyba(`GitHub odmítl spustit zpracování (${r.status})`, 502);
+    return { ok: true, sledovat: `https://github.com/${env.GH_REPO}/actions/workflows/zpracovat-video.yml` };
+  }
+  throw chyba("Neznámá adresa", 404);
+}
+
+// Přehrávání s podporou Range (přetáčení ve videu).
+async function serve(req, env, url) {
+  const key = klic(decodeURIComponent(url.pathname.slice(3)));
+  if (!key.startsWith("zapasy/")) return new Response("Nenalezeno", { status: 404 });
+  const obj = await env.VIDEA.get(key, { range: req.headers, onlyIf: req.headers });
+  if (!obj) return new Response("Nenalezeno", { status: 404 });
+  const h = new Headers();
+  obj.writeHttpMetadata(h);
+  h.set("etag", obj.httpEtag);
+  h.set("accept-ranges", "bytes");
+  h.set("cache-control", "public, max-age=86400");
+  h.set("access-control-allow-origin", "*");
+  if (!("body" in obj)) return new Response(null, { status: 304, headers: h });
+  let status = 200;
+  if (obj.range && req.headers.has("range")) {
+    const off = obj.range.offset ?? obj.size - obj.range.suffix;
+    const len = obj.range.length ?? obj.size - off;
+    h.set("content-range", `bytes ${off}-${off + len - 1}/${obj.size}`);
+    h.set("content-length", String(len));
+    status = 206;
+  } else h.set("content-length", String(obj.size));
+  return new Response(req.method === "HEAD" ? null : obj.body, { status, headers: h });
+}
+
+function okPin(req, env) {
+  const a = req.headers.get("x-pin") || "", b = env.PIN || "";
+  if (!b || a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+function corsHeaders(req, env) {
+  const o = req.headers.get("origin") || "";
+  const ok = (env.POVOLENE_ORIGINY || "").split(",").map((s) => s.trim()).includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
+  return {
+    "access-control-allow-origin": ok ? o : "https://palubovka.cz",
+    "access-control-allow-methods": "GET,HEAD,POST,PUT,OPTIONS",
+    "access-control-allow-headers": "content-type,x-pin,range",
+    "access-control-expose-headers": "etag,content-range,content-length",
+    "access-control-max-age": "86400",
+    vary: "origin",
+  };
+}
+const json = (o, status, h) => new Response(JSON.stringify(o), { status, headers: { ...h, "content-type": "application/json; charset=utf-8" } });
+const chyba = (m, status) => Object.assign(new Error(m), { status });
+const cislo = (x) => { const s = String(x || ""); if (!/^\d{3,9}$/.test(s)) throw chyba("Špatné číslo zápasu", 400); return s; };
+const klic = (k) => { const s = String(k || ""); if (!/^(syrove|zapasy)\/\d+\/[\w.-]+$/.test(s)) throw chyba("Špatný klíč souboru", 400); return s; };

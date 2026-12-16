@@ -156,7 +156,8 @@
 
   function pageVideos() {
     const games = state.liga.zapasy.filter((g) => videoFor(g.id)).reverse();
-    let html = `<h2 class="section">Zápasy se záznamem</h2>`;
+    let html = state.config.video_api ? `<a class="btn primary up-cta" href="#/nahrat">＋ Nahrát video ze zápasu</a>` : "";
+    html += `<h2 class="section">Zápasy se záznamem</h2>`;
     html += games.length ? games.map((g) => gameCard(g, myTeam())).join("") : `<p class="empty">Zatím tu nejsou žádná videa.</p>`;
     app.innerHTML = html + footer();
   }
@@ -598,7 +599,8 @@
       <div class="links">
         <a class="btn" href="https://cz.basketball/zapas/${id}" target="_blank" rel="noopener">Na CZ.BASKETBALL</a>
         ${g.live ? `<a class="btn" href="${esc(g.live)}" target="_blank" rel="noopener">Živě</a>` : ""}
-        ${addUrl ? `<a class="btn ${v ? "" : "primary"}" href="${addUrl}" target="_blank" rel="noopener">＋ Přidat video</a>` : ""}
+        ${state.config.video_api && g.datum <= todayStr() && [g.domaci.id, g.hoste.id].includes(myTeam()) ? `<a class="btn ${v ? "" : "primary"}" href="#/nahrat/${g.id}">⬆ Nahrát video</a>` : ""}
+        ${addUrl ? `<a class="btn" href="${addUrl}" target="_blank" rel="noopener">＋ Odkaz na YouTube</a>` : ""}
       </div>
       <div id="box"></div>` + footer();
 
@@ -922,11 +924,169 @@
     return `<p class="footer">Data: Česká basketbalová federace (cz.basketball)${upd ? ` · aktualizováno ${upd.toLocaleString("cs-CZ", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })}` : ""}</p>`;
   }
 
+
+  // ---------- nahrávání videa (Cloudflare Worker + R2, viz worker/) ----------
+  function pageUpload(gid) {
+    const api = (state.config.video_api || "").replace(/\/$/, "");
+    const mine = myTeam();
+    const games = state.liga.zapasy.filter((g) => [g.domaci.id, g.hoste.id].includes(mine) && g.datum <= todayStr())
+      .sort((a, b) => b.datum.localeCompare(a.datum));
+    if (!api) {
+      app.innerHTML = `<h2 class="section">Nahrát video</h2><p class="empty">Nahrávání ještě není zapnuté (chybí <code>video_api</code> v config.json).</p>`;
+      return;
+    }
+    const sel = games.find((g) => g.id === gid) || games[0];
+    const fmtB = (n) => n > 1e9 ? (n / 1e9).toFixed(2).replace(".", ",") + " GB" : Math.round(n / 1e6) + " MB";
+    const fmtT = (s) => s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.round((s % 3600) / 60)} min` : s >= 60 ? `${Math.round(s / 60)} min` : `${Math.max(1, Math.round(s))} s`;
+    let files = [], busy = false, pin = localStorage.getItem("nahravani-pin") || "";
+    const RESUME = "nahravani-rozpracovano";
+    const fid = (f) => `${f.name}|${f.size}|${f.lastModified}`;
+    const loadR = () => { try { return JSON.parse(localStorage.getItem(RESUME)) || {}; } catch { return {}; } };
+    const saveR = (r) => localStorage.setItem(RESUME, JSON.stringify(r));
+
+    app.innerHTML = `
+      <h2 class="section">Nahrát video ze zápasu</h2>
+      <div class="card pad up">
+        <label class="up-l">Zápas
+          <select id="up-g">${games.map((g) => `<option value="${g.id}" ${g === sel ? "selected" : ""}>${fmtShort(g.datum)} · ${esc(g.domaci.nazev)} – ${esc(g.hoste.nazev)}${videoFor(g.id) ? " (už má video)" : ""}</option>`).join("")}</select></label>
+        <label class="up-l">PIN týmu
+          <input id="up-pin" type="password" inputmode="numeric" autocomplete="off" value="${esc(pin)}" placeholder="PIN pro nahrávání"></label>
+        <label class="btn primary up-pick">Vybrat videa z telefonu<input id="up-f" type="file" accept="video/*" multiple hidden></label>
+        <p class="muted small">Klidně víc částí najednou – spojí se podle pořadí níže (podle času natočení). Kvalita: originál z telefonu, nic nezmenšuj.</p>
+        <ol id="up-list" class="up-list"></ol>
+        <div id="up-sum" class="muted small"></div>
+        <button id="up-go" class="btn primary" disabled>Nahrát a zpracovat</button>
+        <div id="up-prog" class="up-prog" hidden><div class="bar"><i></i></div><p id="up-msg" class="small"></p></div>
+        <div id="up-out"></div>
+      </div>
+      <div class="card pad muted small">
+        <b>Jak to funguje:</b> video se nahraje do našeho úložiště, pak ho server spojí do jednoho záznamu,
+        AI najde střelby na koš a u zápasu se objeví <b>„Potvrdit akce“</b> – tam už jen doklikáte, kdo střílel.
+        Během nahrávání nech stránku otevřenou (displej se sám nezhasne). Když se spojení přeruší, vyber stejná videa znovu a nahrávání naváže.
+      </div>`;
+
+    const $ = (id) => document.getElementById(id);
+    const draw = () => {
+      $("up-list").innerHTML = files.map((f, i) => `<li><span>${esc(f.name)}<br><small class="muted">${fmtB(f.size)}${loadR()[fid(f)] ? " · rozpracováno, naváže se" : ""}</small></span>
+        <span class="up-btns"><button data-u="${i}" ${i ? "" : "disabled"} aria-label="Posunout výš">↑</button><button data-d="${i}" ${i < files.length - 1 ? "" : "disabled"} aria-label="Posunout níž">↓</button><button data-x="${i}" aria-label="Odebrat">✕</button></span></li>`).join("");
+      const tot = files.reduce((s, f) => s + f.size, 0);
+      $("up-sum").textContent = files.length ? `${files.length} ${files.length === 1 ? "soubor" : files.length < 5 ? "soubory" : "souborů"} · celkem ${fmtB(tot)}` : "";
+      $("up-go").disabled = busy || !files.length;
+    };
+    $("up-f").addEventListener("change", (e) => {
+      const add = [...e.target.files].filter((f) => !files.some((x) => fid(x) === fid(f)));
+      files = [...files, ...add].sort((a, b) => a.name.localeCompare(b.name, "cs", { numeric: true }) || a.lastModified - b.lastModified);
+      e.target.value = ""; draw();
+    });
+    $("up-list").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b || busy) return;
+      const i = +(b.dataset.u ?? b.dataset.d ?? b.dataset.x);
+      if (b.dataset.x != null) files.splice(i, 1);
+      else { const j = b.dataset.u != null ? i - 1 : i + 1; [files[i], files[j]] = [files[j], files[i]]; }
+      draw();
+    });
+
+    const call = async (path, body, method = "POST") => {
+      const r = await fetch(api + path, { method, headers: { "x-pin": pin, ...(body instanceof Blob ? {} : { "content-type": "application/json" }) }, body: body instanceof Blob ? body : JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw Object.assign(new Error(j.chyba || `Chyba ${r.status}`), { status: r.status });
+      return j;
+    };
+    const retry = async (fn, n = 5) => {
+      for (let i = 0; ; i++) {
+        try { return await fn(); } catch (e) {
+          if (i >= n || e.status === 401 || e.status === 400) throw e;
+          await new Promise((r) => setTimeout(r, 2000 * (i + 1)));
+        }
+      }
+    };
+
+    $("up-go").addEventListener("click", async () => {
+      pin = $("up-pin").value.trim();
+      const zapas = $("up-g").value;
+      const msg = (t) => ($("up-msg").textContent = t);
+      const bar = (p) => ($("up-prog").querySelector("i").style.width = `${(p * 100).toFixed(1)}%`);
+      $("up-out").innerHTML = "";
+      try { await call("/api/kontrola", {}); } catch (e) { $("up-out").innerHTML = `<p class="up-err">${esc(e.message)}</p>`; return; }
+      localStorage.setItem("nahravani-pin", pin);
+      busy = true; draw(); $("up-prog").hidden = false;
+      let lock = null;
+      try { lock = await navigator.wakeLock?.request("screen"); } catch {}
+      const total = files.reduce((s, f) => s + f.size, 0);
+      let doneB = 0, upB = 0; const t0 = Date.now();
+      const keys = [];
+      try {
+        for (const [fi, f] of files.entries()) {
+          const R = loadR();
+          let st = R[fid(f)];
+          if (!st || st.zapas !== zapas) {
+            const s0 = await retry(() => call("/api/mpu/start", { zapas, nazev: f.name, typ: f.type || "video/mp4" }));
+            st = { zapas, key: s0.key, uploadId: s0.uploadId, kus: s0.kus, parts: {} };
+            R[fid(f)] = st; saveR(R);
+          }
+          const n = Math.ceil(f.size / st.kus) || 1;
+          const todo = [];
+          for (let i = 1; i <= n; i++) if (st.parts[i]) doneB += Math.min(st.kus, f.size - (i - 1) * st.kus); else todo.push(i);
+          const inFlight = {};
+          const show = () => {
+            const fl = Object.values(inFlight).reduce((s, x) => s + x, 0), cur = doneB + fl;
+            const sp = (upB + fl) / Math.max((Date.now() - t0) / 1000, 1);
+            bar(cur / total);
+            msg(`Část ${fi + 1}/${files.length}: ${f.name} · ${fmtB(cur)} z ${fmtB(total)}${sp > 1e5 ? ` · ${(sp * 8 / 1e6).toFixed(1).replace(".", ",")} Mb/s · zbývá asi ${fmtT((total - cur) / sp)}` : ""}`);
+          };
+          const worker = async () => {
+            while (todo.length) {
+              const i = todo.shift();
+              const blob = f.slice((i - 1) * st.kus, Math.min(f.size, i * st.kus));
+              const r = await retry(() => new Promise((res, rej) => {
+                const x = new XMLHttpRequest();
+                x.open("PUT", `${api}/api/mpu/part?key=${encodeURIComponent(st.key)}&uploadId=${encodeURIComponent(st.uploadId)}&n=${i}`);
+                x.setRequestHeader("x-pin", pin);
+                x.upload.onprogress = (e) => { inFlight[i] = e.loaded; show(); };
+                x.onload = () => { let j = {}; try { j = JSON.parse(x.responseText); } catch {} x.status === 200 ? res(j) : rej(Object.assign(new Error(j.chyba || `Chyba ${x.status}`), { status: x.status })); };
+                x.onerror = () => { inFlight[i] = 0; rej(new Error("Výpadek spojení")); };
+                x.send(blob);
+              }));
+              delete inFlight[i]; doneB += blob.size; upB += blob.size;
+              st.parts[i] = r.etag; const R2 = loadR(); R2[fid(f)] = st; saveR(R2); show();
+            }
+          };
+          show();
+          await Promise.all([worker(), worker(), worker()]);
+          const parts = Object.entries(st.parts).map(([k, v]) => ({ partNumber: +k, etag: v })).sort((a, b) => a.partNumber - b.partNumber);
+          await retry(() => call("/api/mpu/finish", { key: st.key, uploadId: st.uploadId, parts }));
+          const R3 = loadR(); delete R3[fid(f)]; saveR(R3);
+          keys.push(st.key);
+        }
+        msg("Nahráno ✓ Spouštím zpracování…"); bar(1);
+        localStorage.setItem("nahravani-hotovo", JSON.stringify({ zapas, klice: keys }));
+        const z = await retry(() => call("/api/zpracovat", { zapas, klice: keys }), 2);
+        localStorage.removeItem("nahravani-hotovo");
+        $("up-out").innerHTML = `<div class="up-ok"><b>Hotovo, video je nahrané ✅</b><br>Teď ho server spojí a AI najde střely – trvá to zhruba tak dlouho jako samotný zápas.
+          Pak se u zápasu objeví video a tlačítko <b>Potvrdit akce</b>.<br><a href="#/zapas/${zapas}">Přejít na zápas</a>${z.sledovat ? ` · <a href="${esc(z.sledovat)}" target="_blank" rel="noopener">průběh zpracování</a>` : ""}</div>`;
+        files = [];
+      } catch (e) {
+        const hot = keys.length && keys.length === files.length;
+        $("up-out").innerHTML = hot
+          ? `<p class="up-err">Video je nahrané, ale zpracování se nepodařilo spustit: ${esc(e.message)}.</p><button class="btn" id="up-again">Zkusit spustit znovu</button>`
+          : `<p class="up-err">Nahrávání se přerušilo: ${esc(e.message)}. Vyber stejná videa znovu a dej Nahrát – naváže se, kde skončilo.</p>`;
+        if (hot) $("up-again").onclick = async () => {
+          try { await call("/api/zpracovat", { zapas, klice: keys }); localStorage.removeItem("nahravani-hotovo"); $("up-out").innerHTML = `<div class="up-ok"><b>Zpracování spuštěno ✅</b> Výsledek se objeví u zápasu.</div>`; files = []; draw(); }
+          catch (e2) { alert(e2.message); }
+        };
+      } finally {
+        busy = false; draw();
+        try { await lock?.release(); } catch {}
+      }
+    });
+    draw();
+  }
+
   // ---------- router ----------
   function route() {
     const h = location.hash.replace(/^#\/?/, "");
     const [page, arg, sub] = h.split("/").map(decodeURIComponent);
-    const tab = page === "tabulka" || page === "tym" ? "tabulka" : page === "videa" ? "videa" : page === "statistiky" || page === "hrac" ? "statistiky" : "zapasy";
+    const tab = page === "tabulka" || page === "tym" ? "tabulka" : page === "videa" || page === "nahrat" ? "videa" : page === "statistiky" || page === "hrac" ? "statistiky" : "zapasy";
     document.querySelectorAll(".tabbar a").forEach((a) => a.classList.toggle("active", a.dataset.tab === tab));
     window.scrollTo(0, 0);
     if (page === "zapas" && arg) return pageGame(arg, sub);
@@ -935,6 +1095,7 @@
     if (page === "statistiky") return pageStats();
     if (page === "tabulka") return pageTable();
     if (page === "videa") return pageVideos();
+    if (page === "nahrat") return pageUpload(arg);
     return pageGames();
   }
 

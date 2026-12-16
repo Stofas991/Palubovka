@@ -1,0 +1,18 @@
+# Cloudflare Worker pro nahrávání videí do R2 a jejich přehrávání.
+# Nasazení: npx wrangler deploy   (návod v ../NAHRAVANI.md)
+name = "palubovka-video"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[r2_buckets]]
+binding = "VIDEA"
+bucket_name = "palubovka-videa"
+
+[vars]
+GH_REPO = "Stofas991/Palubovka"
+# odkud smí web volat API (čárkou oddělené)
+POVOLENE_ORIGINY = "https://palubovka.cz,https://www.palubovka.cz,https://stofas991.github.io"
+
+# Tajné hodnoty (nastavují se příkazem, nepatří do souboru):
+#   npx wrangler secret put PIN        – PIN pro nahrávání (sdílí se v týmu)
+#   npx wrangler secret put GH_TOKEN   – GitHub token, který smí spustit zpracování

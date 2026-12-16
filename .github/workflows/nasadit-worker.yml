@@ -1,0 +1,65 @@
+# Nasadí Cloudflare Worker pro nahrávání videí (složka worker/) a jeho adresu
+# zapíše do config.json, takže se na webu objeví „Nahrát video“.
+# Potřebné secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, NAHRAVANI_PIN, DISPATCH_TOKEN.
+name: Nasadit nahrávání videí
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["worker/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: data-write
+  cancel-in-progress: false
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    outputs:
+      zmena: ${{ steps.cfg.outputs.zmena }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Nasadit
+        working-directory: worker
+        env:
+          PIN: ${{ secrets.NAHRAVANI_PIN }}
+          GH_TOKEN_DISPATCH: ${{ secrets.DISPATCH_TOKEN }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Chybí secret CLOUDFLARE_API_TOKEN"; exit 1; }
+          test -n "$PIN" || { echo "::error::Chybí secret NAHRAVANI_PIN"; exit 1; }
+          npm ci --no-audit --no-fund
+          npx wrangler r2 bucket list | grep -q palubovka-videa || npx wrangler r2 bucket create palubovka-videa
+          npx wrangler deploy 2>&1 | tee deploy.log
+          printf '%s' "$PIN" | npx wrangler secret put PIN
+          printf '%s' "$GH_TOKEN_DISPATCH" | npx wrangler secret put GH_TOKEN
+          grep -oE 'https://palubovka-video\.[a-z0-9-]+\.workers\.dev' deploy.log | head -1 > ../worker-url.txt
+          echo "Adresa: $(cat ../worker-url.txt)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Zapsat adresu do config.json
+        id: cfg
+        run: |
+          URL=$(cat worker-url.txt)
+          test -n "$URL" || { echo "::warning::Adresa workeru nenalezena ve výpisu"; exit 0; }
+          python3 - "$URL" <<'PY'
+          import json, sys
+          c = json.load(open("config.json")); c["video_api"] = sys.argv[1]
+          json.dump(c, open("config.json", "w"), ensure_ascii=False, indent=2); open("config.json", "a").write("\n")
+          PY
+          git config user.name "basket-liga-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config.json
+          git diff --cached --quiet || { git commit -m "Adresa pro nahrávání videí"; git pull --rebase -q; git push; echo "zmena=true" >> "$GITHUB_OUTPUT"; }
+  deploy:
+    needs: worker
+    if: needs.worker.outputs.zmena == 'true'
+    uses: ./.github/workflows/deploy.yml

@@ -1,0 +1,84 @@
+# Zpracuje video nahrané z webu (stránka „Nahrát video“): spojí části, najde střely (AI)
+# a výsledek zapíše na web. Spouští ho Cloudflare Worker po nahrání, případně ručně
+# (Actions → Zpracovat video → Run workflow).
+name: Zpracovat video
+on:
+  repository_dispatch:
+    types: [zpracovat-video]
+  workflow_dispatch:
+    inputs:
+      zapas:
+        description: "Číslo zápasu (např. 553788)"
+        required: true
+      klice:
+        description: "Klíče částí v R2 oddělené čárkou (syrove/…)"
+        required: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: zpracovat-video-${{ github.event.client_payload.zapas || inputs.zapas }}
+  cancel-in-progress: false
+
+jobs:
+  zpracovat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    outputs:
+      ok: ${{ steps.zapis.outputs.ok }}
+    env:
+      ZAPAS: ${{ github.event.client_payload.zapas || inputs.zapas }}
+      KLICE: ${{ github.event.client_payload.klice || inputs.klice }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET || 'palubovka-videa' }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      # volitelné úpravy v Settings → Secrets and variables → Actions → Variables
+      MODEL_HLEDANI: ${{ vars.MODEL_HLEDANI }}
+      MODEL_KONTROLA: ${{ vars.MODEL_KONTROLA }}
+      USILI_KONTROLA: ${{ vars.USILI_KONTROLA }}
+      ROZPOCET_KC: ${{ vars.ROZPOCET_KC }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Nástroje
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q anthropic opencv-python-headless numpy boto3
+      - name: Zpracovat
+        run: python3 scripts/zpracuj_video.py --zapas "$ZAPAS" --klice "$KLICE" --prace prace
+      - name: Zapsat na web
+        id: zapis
+        run: |
+          git config user.name "basket-liga-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git pull --rebase -q || true
+            python3 scripts/zpracuj_video.py --zapas "$ZAPAS" --zapsat prace/vysledek.json
+            git add data/videa.json data/akce.json haly
+            git diff --cached --quiet && break
+            git commit -q -m "Video a akce k zápasu $ZAPAS" && git push && break
+            git reset -q --hard origin/main; sleep 5
+          done
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+      - name: Smazat nahrané části
+        if: success()
+        run: |
+          python3 - <<'PY'
+          import os, boto3
+          s3 = boto3.client("s3", region_name="auto", endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com",
+                            aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"])
+          for k in filter(None, os.environ["KLICE"].split(",")):
+              if k.startswith(f"syrove/{os.environ['ZAPAS']}/"):
+                  s3.delete_object(Bucket=os.environ["R2_BUCKET"], Key=k); print("smazáno", k)
+          PY
+  deploy:
+    needs: zpracovat
+    if: needs.zpracovat.outputs.ok == 'true'
+    uses: ./.github/workflows/deploy.yml
