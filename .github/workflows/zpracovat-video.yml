@@ -10,11 +10,11 @@ on:
   workflow_dispatch:
     inputs:
       zapas:
-        description: "Číslo zápasu (např. 553788)"
-        required: true
+        description: "Číslo zápasu – nech prázdné, vezme se první video z fronty"
+        required: false
       klice:
-        description: "Klíče částí v R2 oddělené čárkou (syrove/…)"
-        required: true
+        description: "Klíče částí v R2 oddělené čárkou (syrove/…) – jen s číslem zápasu"
+        required: false
 
 permissions:
   contents: write
