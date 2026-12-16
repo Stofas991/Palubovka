@@ -12,6 +12,8 @@
 //   POST /api/zpracovat           {zapas, klice:[...]} -> spustí zpracování
 //   GET  /v/<klic>                přehrávání (podporuje Range, tj. přetáčení)
 //   GET  /fronta                  videa čekající na zpracování (čte GitHub Action)
+//   GET  /stav                    kolik místa v úložišti je zabráno
+//   POST /api/misto               {velikost} -> vejde se nové video?
 
 const KUS = 50 * 1024 * 1024; // velikost kousku – musí sedět s webem
 
@@ -23,6 +25,7 @@ export default {
     try {
       if (url.pathname.startsWith("/v/") && (req.method === "GET" || req.method === "HEAD")) return await serve(req, env, url);
       if (url.pathname === "/fronta" && req.method === "GET") return json(await fronta(env), 200, cors);
+      if (url.pathname === "/stav" && req.method === "GET") return json(await misto(env, 0), 200, cors);
       if (!url.pathname.startsWith("/api/")) return new Response("Palubovka video", { headers: cors });
       if (!okPin(req, env)) return json({ chyba: "Špatný PIN" }, 401, cors);
       const r = await api(req, env, url);
@@ -36,10 +39,13 @@ export default {
 async function api(req, env, url) {
   const p = url.pathname;
   if (p === "/api/kontrola") return { ok: true };
+  if (p === "/api/misto") return await misto(env, Number((await req.json()).velikost) || 0);
   if (p === "/api/mpu/start") {
     const b = await req.json();
     const zapas = cislo(b.zapas);
     const nazev = String(b.nazev || "video.mp4").normalize("NFKD").replace(/[^\w.-]+/g, "_").slice(-80);
+    const m = await misto(env, Number(b.velikost) || 0);
+    if (!m.vejde) throw chyba(m.zprava, 507);
     const key = `syrove/${zapas}/${Date.now()}-${nazev}`;
     const mpu = await env.VIDEA.createMultipartUpload(key, {
       httpMetadata: { contentType: b.typ || "video/mp4" },
@@ -89,6 +95,31 @@ async function api(req, env, url) {
     return { ok: true, fronta: true, hned: r.ok, sledovat };
   }
   throw chyba("Neznámá adresa", 404);
+}
+
+// Hlídání místa: hotová videa + výřezy (trvalé) se nesmí dostat přes LIMIT_GB.
+// Nahrané surové části (syrove/) se po zpracování mažou, počítá se s nimi zvlášť.
+async function misto(env, nove) {
+  const limit = Number(env.LIMIT_GB || 9) * 1e9;
+  let trvale = 0, syrove = 0, videa = 0, cursor;
+  do {
+    const l = await env.VIDEA.list({ cursor, limit: 1000 });
+    for (const o of l.objects) {
+      if (o.key.startsWith("syrove/")) syrove += o.size;
+      else trvale += o.size;
+      if (o.key.startsWith("zapasy/")) videa++;
+    }
+    cursor = l.truncated ? l.cursor : undefined;
+  } while (cursor);
+  const odhad = Math.min(nove * 0.6, 2.5e9) + 1e8; // výsledné video bývá menší než originál z telefonu
+  const vejde = trvale + odhad <= limit && syrove + nove <= 25e9;
+  const gb = (x) => Math.round(x / 1e8) / 10;
+  return {
+    pouzito_gb: gb(trvale), syrove_gb: gb(syrove), limit_gb: gb(limit), videi: videa, vejde,
+    zprava: vejde ? "" : trvale + odhad > limit
+      ? `Úložiště je skoro plné (${gb(trvale)} z ${gb(limit)} GB). Je potřeba smazat starší videa.`
+      : "Čeká moc nezpracovaných nahrávek, zkus to později.",
+  };
 }
 
 async function fronta(env) {

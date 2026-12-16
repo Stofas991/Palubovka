@@ -2,6 +2,7 @@
 # Nasazení: npx wrangler deploy   (návod v ../NAHRAVANI.md)
 name = "palubovka-video"
 main = "src/index.js"
+account_id = "fb6b5c487b6865d086e1601de5020a6f"
 compatibility_date = "2026-12-01"
 
 [[r2_buckets]]
@@ -10,6 +11,8 @@ bucket_name = "palubovka-videa"
 
 [vars]
 GH_REPO = "Stofas991/Palubovka"
+# strop pro hotová videa a výřezy (zdarma je 10 GB)
+LIMIT_GB = "9"
 # odkud smí web volat API (čárkou oddělené)
 POVOLENE_ORIGINY = "https://palubovka.cz,https://www.palubovka.cz,https://stofas991.github.io"
 

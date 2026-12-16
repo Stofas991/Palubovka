@@ -955,6 +955,7 @@
         <p class="muted small">Klidně víc částí najednou – spojí se podle pořadí níže (podle času natočení). Kvalita: originál z telefonu, nic nezmenšuj.</p>
         <ol id="up-list" class="up-list"></ol>
         <div id="up-sum" class="muted small"></div>
+        <div id="up-misto" class="muted small"></div>
         <button id="up-go" class="btn primary" disabled>Nahrát a zpracovat</button>
         <div id="up-prog" class="up-prog" hidden><div class="bar"><i></i></div><p id="up-msg" class="small"></p></div>
         <div id="up-out"></div>
@@ -995,7 +996,7 @@
     const retry = async (fn, n = 5) => {
       for (let i = 0; ; i++) {
         try { return await fn(); } catch (e) {
-          if (i >= n || e.status === 401 || e.status === 400) throw e;
+          if (i >= n || [400, 401, 507].includes(e.status)) throw e;
           await new Promise((r) => setTimeout(r, 2000 * (i + 1)));
         }
       }
@@ -1007,7 +1008,11 @@
       const msg = (t) => ($("up-msg").textContent = t);
       const bar = (p) => ($("up-prog").querySelector("i").style.width = `${(p * 100).toFixed(1)}%`);
       $("up-out").innerHTML = "";
-      try { await call("/api/kontrola", {}); } catch (e) { $("up-out").innerHTML = `<p class="up-err">${esc(e.message)}</p>`; return; }
+      try {
+        await call("/api/kontrola", {});
+        const m = await call("/api/misto", { velikost: files.reduce((s, f) => s + f.size, 0) });
+        if (!m.vejde) throw new Error(m.zprava);
+      } catch (e) { $("up-out").innerHTML = `<p class="up-err">${esc(e.message)}</p>`; return; }
       localStorage.setItem("nahravani-pin", pin);
       busy = true; draw(); $("up-prog").hidden = false;
       let lock = null;
@@ -1020,7 +1025,7 @@
           const R = loadR();
           let st = R[fid(f)];
           if (!st || st.zapas !== zapas) {
-            const s0 = await retry(() => call("/api/mpu/start", { zapas, nazev: f.name, typ: f.type || "video/mp4" }));
+            const s0 = await retry(() => call("/api/mpu/start", { zapas, nazev: f.name, typ: f.type || "video/mp4", velikost: f.size }));
             st = { zapas, key: s0.key, uploadId: s0.uploadId, kus: s0.kus, parts: {} };
             R[fid(f)] = st; saveR(R);
           }
@@ -1080,6 +1085,10 @@
       }
     });
     draw();
+    fetch(api + "/stav").then((r) => r.json()).then((m) => {
+      const el = $("up-misto"); if (!el || m.limit_gb == null) return;
+      el.innerHTML = `Úložiště: ${String(m.pouzito_gb).replace(".", ",")} z ${String(m.limit_gb).replace(".", ",")} GB (${m.videi} ${m.videi === 1 ? "zápas" : m.videi >= 2 && m.videi <= 4 ? "zápasy" : "zápasů"}) · celý zápas zabere asi 1,5–2,5 GB`;
+    }).catch(() => {});
   }
 
   // ---------- router ----------

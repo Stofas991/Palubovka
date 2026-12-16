@@ -66,7 +66,7 @@ jobs:
     env:
       ZAPAS: ${{ needs.fronta.outputs.zapas }}
       KLICE: ${{ needs.fronta.outputs.klice }}
-      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID || 'd2239962e0accfca3445debaa5bfc0b2' }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID || 'fb6b5c487b6865d086e1601de5020a6f' }}
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       R2_BUCKET: ${{ secrets.R2_BUCKET || 'palubovka-videa' }}

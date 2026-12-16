@@ -7,5 +7,6 @@
   "soutez": 5394,
   "faze": 10507,
   "github_repo": "Stofas991/Palubovka",
-  "vychozi_tym": "10506"
+  "vychozi_tym": "10506",
+  "video_api": "https://palubovka-video.palubovka-bilovice.workers.dev"
 }
