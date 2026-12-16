@@ -43,6 +43,17 @@ def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 
+_varovani = [0]
+
+
+def varuj(*a):
+    """Varování viditelné v přehledu běhu na GitHubu (nejvýš 8)."""
+    log(*a)
+    _varovani[0] += 1
+    if _varovani[0] <= 8:
+        print("::warning title=AI::" + " ".join(str(x) for x in a).replace("\n", " ")[:500], flush=True)
+
+
 def slug(s):
     s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-") or "neznama"
@@ -287,25 +298,25 @@ def zeptej(model, content, schema, system, max_tokens=8000, effort=None):
     except (anthropic.AuthenticationError, anthropic.PermissionDeniedError):
         raise  # špatný klíč – nemá smysl zkoušet dál
     except anthropic.BadRequestError as e:
-        log("chybný dotaz:", e.message)
+        varuj("chybný dotaz:", e.message)
         return None
     except anthropic.APIStatusError as e:
-        log("chyba API", e.status_code, e.message)
+        varuj("chyba API", e.status_code, e.message)
         return None
     except anthropic.APIConnectionError:
-        log("výpadek spojení s API")
+        varuj("výpadek spojení s API")
         return None
     u = utrata.setdefault(model, [0, 0])
     u[0] += (r.usage.input_tokens or 0) + (r.usage.cache_read_input_tokens or 0) + (r.usage.cache_creation_input_tokens or 0)
     u[1] += r.usage.output_tokens or 0
     if r.stop_reason in ("refusal", "max_tokens"):
-        log("odpověď nepoužitelná:", r.stop_reason)
+        varuj("odpověď nepoužitelná:", r.stop_reason)
         return None
     text = next((b.text for b in r.content if b.type == "text"), "")
     try:
         return json.loads(text)
     except json.JSONDecodeError:
-        log("nečitelná odpověď")
+        varuj("nečitelná odpověď")
         return None
 
 
@@ -644,6 +655,7 @@ def main():
             log("AI vypnutá – končím po přípravě listů")
         else:
             hity = hledej(sheets)
+            print(f"::notice title=Hledání::{len(hity)} dlaždic s míčem u koše z {len(sheets)} listů", flush=True)
             kand = shluky(hity)
             log("kandidátů na střelu:", len(kand))
             if OVEROVAT:
@@ -665,7 +677,7 @@ def main():
             except Exception as e:
                 log("uložení výřezů selhalo:", repr(e))
     except Exception as e:  # video se má na web dostat i když hledání akcí selže
-        log("hledání akcí selhalo:", repr(e))
+        varuj("hledání akcí selhalo:", repr(e))
 
     cena = cena_usd()
     souhrn = (f"Zápas {a.zapas}: video {delka / 60:.0f} min, akcí {len(akce) if akce is not None else '–'}, "
@@ -673,6 +685,7 @@ def main():
     for m, u in utrata.items():
         souhrn += f"\n- {m}: {u[0]:,} vstupních / {u[1]:,} výstupních tokenů"
     log(souhrn)
+    print("::notice title=Souhrn::" + souhrn.replace("\n", " · "), flush=True)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(souhrn + "\n")
     json.dump({"zapas": a.zapas, "url": url, "akce": akce, "modely": modely, "souhrn": souhrn.splitlines()[0]},
