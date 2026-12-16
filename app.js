@@ -786,6 +786,13 @@
       try { list = JSON.parse(localStorage.getItem(LS_DRAFT(g.id))) || base; } catch (_) { list = base; }
       const mine = [g.domaci.id, g.hoste.id].includes(myTeam()) ? myTeam() : g.domaci.id;
       let cur = Math.max(0, list.findIndex((a) => !a.stav)), team = list[cur]?.tym || mine, stopAt = null;
+      let last = null, flash = false;
+      const descr = (a) => {
+        if (a.stav === "neni") return "není střela";
+        const p = a.hrac && people.get(a.hrac);
+        const who = p ? `${p.cislo} ${p.jmeno}` : `${teamOf(a.tym)?.nazev || ""} (hráč neurčen)`;
+        return `${a.stav === "dano" ? "Koš" : "Nedáno"} · ${typTxt(a)} · ${who}`;
+      };
       const timer = setInterval(() => {
         if (!document.body.contains(host)) return clearInterval(timer);
         if (stopAt !== null && P.time() >= stopAt) { stopAt = null; P.pause(); }
@@ -793,6 +800,7 @@
       const save = () => localStorage.setItem(LS_DRAFT(g.id), JSON.stringify(list));
       const play = () => { const a = list[cur]; if (!a) return; stopAt = a.t + 2.5; seekTo(a.v || 0, a.t - 4); };
       const next = () => {
+        last = cur; flash = true;
         const n = list.findIndex((a, i) => i > cur && !a.stav);
         cur = n >= 0 ? n : Math.min(cur + 1, list.length - 1);
         draw(); play();
@@ -805,11 +813,14 @@
         const done = list.filter((x) => x.stav).length;
         const roster = (bx ? bx.hraci : []).filter((p) => p.tym === team).sort((x, y) => Number(x.cislo) - Number(y.cislo));
         const pts = a ? (a.body || (a.typ === "TH" ? 1 : 2)) : 2;
+        const la = last !== null ? list[last] : null;
         host.innerHTML = `<h2 class="section">Potvrzení akcí</h2><div class="card pad review">
+          ${la && la.stav ? `<div class="rv-last ${flash ? "flash" : ""}" role="status"><span>✓ Uloženo: akce ${last + 1} (${fmtSec(la.t)}) – ${esc(descr(la))}</span><button data-fix>Opravit</button></div>` : ""}
+          <div class="rv-dots" aria-label="Přehled akcí">${list.map((x, i) => `<button data-i="${i}" class="${x.stav === "dano" ? "d" : x.stav === "nedano" ? "n" : x.stav === "neni" ? "x" : ""} ${i === cur ? "cur" : ""}" title="${i + 1}. ${fmtSec(x.t)}${x.stav ? " – " + esc(descr(x)) : " – čeká"}"></button>`).join("")}</div>
           ${a ? `<div class="rv-head">
             <button class="rv-nav" data-go="-1" ${cur === 0 ? "disabled" : ""}>‹</button>
             <div><strong>Akce ${cur + 1} / ${list.length}</strong> · ${fmtSec(a.t)}${vids.length > 1 ? ` · ${esc(vids[a.v || 0]?.nazev || "")}` : ""}<br>
-              <span class="muted small">${a.ai ? `AI: ${a.ai === "dano" ? "asi koš" : a.ai === "nedano" ? "asi nedáno" : "nejisté"}${a.typ === "TH" ? " · trestný hod" : ""}` : "přidáno ručně"} · hotovo ${done}/${list.length}</span></div>
+              <span class="muted small">${a.stav ? `<b class="rv-done">✓ ${esc(descr(a))}</b>` : a.ai ? `AI: ${a.ai === "dano" ? "asi koš" : a.ai === "nedano" ? "asi nedáno" : "nejisté"}${a.typ === "TH" ? " · trestný hod" : ""}` : "přidáno ručně"} · hotovo ${done}/${list.length}</span></div>
             <button class="rv-nav" data-go="1" ${cur >= list.length - 1 ? "disabled" : ""}>›</button></div>
           <div class="rv-row three">
             <button class="rv-st ${a.stav === "dano" ? "on ok" : ""}" data-s="dano">✓ Koš</button>
@@ -827,10 +838,13 @@
           <p class="muted small kbd-hint" style="margin:4px 0 0">Klávesy: <kbd>K</kbd> koš · <kbd>N</kbd> nedáno · <kbd>X</kbd> není střela · číslo dresu = hráč · <kbd>?</kbd> nevím · <kbd>S</kbd> druhý tým · <kbd>T</kbd>/<kbd>D</kbd>/<kbd>Y</kbd> TH/za 2/trojka · <kbd>←</kbd><kbd>→</kbd> akce · <kbd>R</kbd> znovu · <kbd>Esc</kbd> zavřít</p>
           <p class="muted small" style="margin:8px 0 0">Rozpracované se ukládá v tomto zařízení. „Uložit na web“ otevře GitHub – stačí tam kliknout na Create (Submit new issue).</p>
         </div>`;
+        flash = false;
         bind();
       };
       const bind = () => {
         const a = list[cur];
+        const fx = host.querySelector("[data-fix]"); if (fx) fx.onclick = () => { cur = last; draw(); play(); };
+        host.querySelectorAll(".rv-dots [data-i]").forEach((b) => b.onclick = () => { cur = Number(b.dataset.i); draw(); play(); });
         host.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => { cur = Math.min(Math.max(0, cur + Number(b.dataset.go)), list.length - 1); draw(); play(); });
         host.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => { team = b.dataset.t; draw(); });
         host.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => {
