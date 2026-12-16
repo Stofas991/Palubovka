@@ -10,14 +10,12 @@ Jak to funguje:
    v něm koše. Potom:
    - Claude Haiku projde výřezy okolí obou košů (4 snímky za sekundu) a označí chvíle,
      kdy je míč u obroučky.
-   - Claude Opus každou takovou chvíli posoudí podrobně (8 snímků za sekundu): je to střela?
-     Dáno, nebo nedáno?
-4. U zápasu se objeví video a tlačítko **Potvrdit akce**. Tam projdete střely, kliknete na číslo
-   hráče a dáte **Uložit na web**.
+   - Dáno/nedáno AI neposuzuje, to posoudíte sami (je to levnější).
+4. U zápasu se objeví video a tlačítko **Potvrdit akce**. Video skočí na každou označenou chvíli,
+   vy dáte Koš / Nedáno / Není střela, kliknete na číslo hráče a nakonec **Uložit na web**.
 
 Zpracování trvá zhruba tak dlouho jako samotný záznam (hodinové video přibližně hodinu).
-AI stojí přibližně **20–50 Kč za zápas** s hlídaným stropem zhruba 50 Kč (`ROZPOCET_KC`).
-Když se strop vyčerpá, zbylé chvíle se nepřeskočí, jen u nich bude „nejisté“ a posoudíte je sami.
+AI stojí přibližně **1–3 Kč za zápas**.
 Přesná částka je vidět v souhrnu běhu Action.
 
 ## Jednorázové nastavení (cca 20 minut)
@@ -93,7 +91,6 @@ klikat, pozvi přes **Settings → Collaborators** (stačí jim účet na GitHub
 - **Hala, kde jsme ještě nehráli.** AI si koše v nové hale označí sama a uloží je do `haly/`.
   Náhled je v `haly/<hala>/nahled.jpg`, tak se podívej, jestli kroužky sedí na obroučkách.
   Když nesedí, napiš a přeznačí se ručně (`scripts/hala_reference.py`).
-- **Levnější nebo přesnější AI.** V **Settings → Secrets and variables → Actions → Variables** lze přidat:
-  - `MODEL_KONTROLA`: `claude-haiku-5-5` je skoro zadarmo, ale méně přesný.
-  - `USILI_KONTROLA`: `medium` je přesnější a asi 2× dražší.
-  - `ROZPOCET_KC`: strop útraty za AI na jeden zápas (výchozí 50).
+- **Chceme, aby AI rovnou tipovala dáno/nedáno.** V **Settings → Secrets and variables → Actions → Variables**
+  přidej `OVEROVAT` = `1`. Každou chvíli pak navíc posoudí Claude Opus. Stojí to asi 20–50 Kč za zápas,
+  strop hlídá proměnná `ROZPOCET_KC` (výchozí 50).

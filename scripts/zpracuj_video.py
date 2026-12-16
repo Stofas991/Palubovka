@@ -23,6 +23,8 @@ import numpy as np
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 MODEL_HLEDANI = (os.environ.get("MODEL_HLEDANI") or "claude-haiku-5-5")   # projde všechny listy (levný)
 MODEL_KONTROLA = (os.environ.get("MODEL_KONTROLA") or "claude-opus-5-5")  # posoudí kandidáty (přesný)
+# 1 = každou chvíli navíc posoudí přesný model (dáno/nedáno); 0 = jen označit, posoudí tým
+OVEROVAT = (os.environ.get("OVEROVAT") or "0") == "1"
 USILI_KONTROLA = (os.environ.get("USILI_KONTROLA") or "low")
 KURZ = float((os.environ.get("KURZ_USD_CZK") or "23"))
 ROZPOCET_KC = float((os.environ.get("ROZPOCET_KC") or "50"))  # strop na zápas; zbytek kandidátů zůstane neověřený
@@ -612,9 +614,14 @@ def main():
             hity = hledej(sheets)
             kand = shluky(hity)
             log("kandidátů na střelu:", len(kand))
-            kand = detail_listy(video, loc, kand, a.prace)
-            akce = akce_z(kontroluj(kand))
-            log(f"střel: {len(akce)}, z toho asi dáno {sum(1 for x in akce if x['ai'] == 'dano')}")
+            if OVEROVAT:
+                kand = detail_listy(video, loc, kand, a.prace)
+                akce = akce_z(kontroluj(kand))
+                log(f"střel: {len(akce)}, z toho asi dáno {sum(1 for x in akce if x['ai'] == 'dano')}")
+            else:  # jen označit – dáno/nedáno posoudí tým sám
+                akce = [{"t": round(k["od"] + min(1.0, (k["do"] - k["od"]) / 2), 1), "v": 0, "kos": k["kos"], "ai": "kandidat"} for k in kand]
+                modely = MODEL_HLEDANI
+                log(f"označeno chvil s míčem u koše: {len(akce)}")
     except Exception as e:  # video se má na web dostat i když hledání akcí selže
         log("hledání akcí selhalo:", repr(e))
 
