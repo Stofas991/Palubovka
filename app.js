@@ -1062,7 +1062,7 @@
         localStorage.setItem("nahravani-hotovo", JSON.stringify({ zapas, klice: keys }));
         const z = await retry(() => call("/api/zpracovat", { zapas, klice: keys }), 2);
         localStorage.removeItem("nahravani-hotovo");
-        $("up-out").innerHTML = `<div class="up-ok"><b>Hotovo, video je nahrané ✅</b><br>Teď ho server spojí a AI najde střely – trvá to zhruba tak dlouho jako samotný zápas.
+        $("up-out").innerHTML = `<div class="up-ok"><b>Hotovo, video je nahrané ✅</b><br>Teď ho server spojí a AI označí chvíle u koše. ${z.hned ? "Zpracování už běží" : "Zpracování začne do 15 minut"} a trvá zhruba tak dlouho jako samotný zápas.
           Pak se u zápasu objeví video a tlačítko <b>Potvrdit akce</b>.<br><a href="#/zapas/${zapas}">Přejít na zápas</a>${z.sledovat ? ` · <a href="${esc(z.sledovat)}" target="_blank" rel="noopener">průběh zpracování</a>` : ""}</div>`;
         files = [];
       } catch (e) {

@@ -11,6 +11,7 @@
 //   POST /api/mpu/abort           {key, uploadId}
 //   POST /api/zpracovat           {zapas, klice:[...]} -> spustí zpracování
 //   GET  /v/<klic>                přehrávání (podporuje Range, tj. přetáčení)
+//   GET  /fronta                  videa čekající na zpracování (čte GitHub Action)
 
 const KUS = 50 * 1024 * 1024; // velikost kousku – musí sedět s webem
 
@@ -21,6 +22,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     try {
       if (url.pathname.startsWith("/v/") && (req.method === "GET" || req.method === "HEAD")) return await serve(req, env, url);
+      if (url.pathname === "/fronta" && req.method === "GET") return json(await fronta(env), 200, cors);
       if (!url.pathname.startsWith("/api/")) return new Response("Palubovka video", { headers: cors });
       if (!okPin(req, env)) return json({ chyba: "Špatný PIN" }, 401, cors);
       const r = await api(req, env, url);
@@ -69,6 +71,12 @@ async function api(req, env, url) {
     const klice = (b.klice || []).map(klic);
     if (!klice.length || klice.length > 20) throw chyba("Chybí nahrané části", 400);
     for (const k of klice) if (!k.startsWith(`syrove/${zapas}/`) || !(await env.VIDEA.head(k))) throw chyba(`Soubor ${k} nenalezen`, 400);
+    // zápas se zařadí do fronty; GitHub Action ji kontroluje každých 15 minut
+    await env.VIDEA.put(`fronta/${zapas}.json`, JSON.stringify({ zapas, klice: klice.join(","), cas: new Date().toISOString(), pokusy: 0 }),
+      { httpMetadata: { contentType: "application/json" } });
+    const sledovat = `https://github.com/${env.GH_REPO}/actions/workflows/zpracovat-video.yml`;
+    if (!env.GH_TOKEN) return { ok: true, fronta: true, sledovat };
+    // s tokenem se zpracování spustí hned
     const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/dispatches`, {
       method: "POST",
       headers: {
@@ -78,10 +86,19 @@ async function api(req, env, url) {
       },
       body: JSON.stringify({ event_type: "zpracovat-video", client_payload: { zapas, klice: klice.join(",") } }),
     });
-    if (!r.ok) throw chyba(`GitHub odmítl spustit zpracování (${r.status})`, 502);
-    return { ok: true, sledovat: `https://github.com/${env.GH_REPO}/actions/workflows/zpracovat-video.yml` };
+    return { ok: true, fronta: true, hned: r.ok, sledovat };
   }
   throw chyba("Neznámá adresa", 404);
+}
+
+async function fronta(env) {
+  const l = await env.VIDEA.list({ prefix: "fronta/" });
+  const out = [];
+  for (const o of l.objects) {
+    const x = await env.VIDEA.get(o.key);
+    if (x) { const j = await x.json(); if ((j.pokusy || 0) < 3) out.push(j); }
+  }
+  return out.sort((a, b) => a.cas.localeCompare(b.cas));
 }
 
 // Přehrávání s podporou Range (přetáčení ve videu).

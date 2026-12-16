@@ -1,8 +1,10 @@
 # Zpracuje video nahrané z webu (stránka „Nahrát video“): spojí části, najde střely (AI)
-# a výsledek zapíše na web. Spouští ho Cloudflare Worker po nahrání, případně ručně
-# (Actions → Zpracovat video → Run workflow).
+# a výsledek zapíše na web. Každých 15 minut se podívá do fronty nahraných videí
+# (Cloudflare Worker /fronta); jde spustit i ručně (Actions → Zpracovat video → Run workflow).
 name: Zpracovat video
 on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
   repository_dispatch:
     types: [zpracovat-video]
   workflow_dispatch:
@@ -20,19 +22,51 @@ permissions:
   id-token: write
 
 concurrency:
-  group: zpracovat-video-${{ github.event.client_payload.zapas || inputs.zapas }}
+  group: zpracovat-video
   cancel-in-progress: false
 
 jobs:
+  fronta:
+    runs-on: ubuntu-latest
+    outputs:
+      zapas: ${{ steps.f.outputs.zapas }}
+      klice: ${{ steps.f.outputs.klice }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: config.json
+          sparse-checkout-cone-mode: false
+      - id: f
+        env:
+          ZAPAS: ${{ github.event.client_payload.zapas || inputs.zapas }}
+          KLICE: ${{ github.event.client_payload.klice || inputs.klice }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          z, k = os.environ.get("ZAPAS", ""), os.environ.get("KLICE", "")
+          if not z:
+              api = json.load(open("config.json")).get("video_api", "")
+              if api:
+                  q = json.load(urllib.request.urlopen(api.rstrip("/") + "/fronta", timeout=30))
+                  if q:
+                      z, k = q[0]["zapas"], q[0]["klice"]
+          ok = re.fullmatch(r"\d+", z or "") and all(re.fullmatch(r"syrove/\d+/[\w.-]+", x) for x in k.split(","))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              if ok:
+                  f.write(f"zapas={z}\nklice={k}\n")
+          print("ke zpracování:", z if ok else "nic")
+          PY
   zpracovat:
+    needs: fronta
+    if: needs.fronta.outputs.zapas != ''
     runs-on: ubuntu-latest
     timeout-minutes: 300
     outputs:
       ok: ${{ steps.zapis.outputs.ok }}
     env:
-      ZAPAS: ${{ github.event.client_payload.zapas || inputs.zapas }}
-      KLICE: ${{ github.event.client_payload.klice || inputs.klice }}
-      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+      ZAPAS: ${{ needs.fronta.outputs.zapas }}
+      KLICE: ${{ needs.fronta.outputs.klice }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID || 'd2239962e0accfca3445debaa5bfc0b2' }}
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       R2_BUCKET: ${{ secrets.R2_BUCKET || 'palubovka-videa' }}
@@ -68,16 +102,30 @@ jobs:
             git reset -q --hard origin/main; sleep 5
           done
           echo "ok=true" >> "$GITHUB_OUTPUT"
-      - name: Smazat nahrané části
-        if: success()
+      - name: Uklidit frontu
+        if: always()
+        env:
+          VYSLEDEK: ${{ job.status }}
         run: |
           python3 - <<'PY'
-          import os, boto3
+          import json, os, boto3
           s3 = boto3.client("s3", region_name="auto", endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com",
                             aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"])
-          for k in filter(None, os.environ["KLICE"].split(",")):
-              if k.startswith(f"syrove/{os.environ['ZAPAS']}/"):
-                  s3.delete_object(Bucket=os.environ["R2_BUCKET"], Key=k); print("smazáno", k)
+          b, z = os.environ["R2_BUCKET"], os.environ["ZAPAS"]
+          fk = f"fronta/{z}.json"
+          if os.environ["VYSLEDEK"] == "success":
+              for k in filter(None, os.environ["KLICE"].split(",")):
+                  if k.startswith(f"syrove/{z}/"):
+                      s3.delete_object(Bucket=b, Key=k); print("smazáno", k)
+              s3.delete_object(Bucket=b, Key=fk)
+          else:  # neúspěch: zkusí se znovu, nejvýš 3×
+              try:
+                  e = json.load(s3.get_object(Bucket=b, Key=fk)["Body"])
+                  e["pokusy"] = e.get("pokusy", 0) + 1
+                  s3.put_object(Bucket=b, Key=fk, Body=json.dumps(e).encode(), ContentType="application/json")
+                  print("pokus", e["pokusy"])
+              except Exception as ex:
+                  print("fronta:", ex)
           PY
   deploy:
     needs: zpracovat

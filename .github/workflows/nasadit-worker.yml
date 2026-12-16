@@ -4,9 +4,6 @@
 name: Nasadit nahrávání videí
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ["worker/**"]
 
 permissions:
   contents: write

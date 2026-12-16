@@ -15,4 +15,4 @@ POVOLENE_ORIGINY = "https://palubovka.cz,https://www.palubovka.cz,https://stofas
 
 # Tajné hodnoty (nastavují se příkazem, nepatří do souboru):
 #   npx wrangler secret put PIN        – PIN pro nahrávání (sdílí se v týmu)
-#   npx wrangler secret put GH_TOKEN   – GitHub token, který smí spustit zpracování
+#   npx wrangler secret put GH_TOKEN   – nepovinné: s ním se zpracování spustí hned, jinak do 15 min
