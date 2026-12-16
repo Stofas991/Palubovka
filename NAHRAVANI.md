@@ -11,6 +11,9 @@ Jak to funguje:
    - Claude Haiku projde výřezy okolí obou košů (4 snímky za sekundu) a označí chvíle,
      kdy je míč u obroučky.
    - Dáno/nedáno AI neposuzuje, to posoudíte sami (je to levnější).
+   - Do úložiště se uloží i výřezy okolí košů z celého zápasu a detail každé označené chvíle
+     (`trenink/<zápas>/…`, asi 50–70 MB na zápas). Spolu s vašimi potvrzeními z nich jde
+     AI později doučit, i když se samotné video smaže.
 4. U zápasu se objeví video a tlačítko **Potvrdit akce**. Video skočí na každou označenou chvíli,
    vy dáte Koš / Nedáno / Není střela, kliknete na číslo hráče a nakonec **Uložit na web**.
 

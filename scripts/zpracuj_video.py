@@ -367,31 +367,62 @@ def cena_usd():
     return sum(CENY.get(m, (5, 25))[0] * u[0] / 1e6 + CENY.get(m, (5, 25))[1] * u[1] / 1e6 for m, u in utrata.items())
 
 
-def detail_listy(video, loc, kandidati, outdir):
+def detail_listy(video, loc, kandidati, outdir, kvalita=88):
     """Pro každého kandidáta list 8 snímků/s od 1 s před do 1,5 s po."""
+    os.makedirs(outdir, exist_ok=True)
     loc_t = np.array(sorted(loc))
     cap = cv2.VideoCapture(video)
     fps = cap.get(cv2.CAP_PROP_FPS) or 30
+    step = max(1, round(fps / FPS_DET))
     dts = 144
     for n, k in enumerate(kandidati):
         t0, t1 = max(0, k["od"] - 1.0), min(k["do"] + 1.5, k["od"] + 5.0)
+        i = int(round(t0 * fps / step)) * step
+        cap.set(cv2.CAP_PROP_POS_FRAMES, i)  # jeden skok na kandidáta, dál se čte po sobě
         tiles, ts = [], []
-        t = t0
-        while t <= t1 + 1e-6:
-            cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
-            ok, im = cap.read()
-            p = poloha(loc_t, loc, t, k["kos"])
-            if ok and p is not None:
-                c = vyrez(im, p, dts)
-                popis(c, str(len(tiles) + 1), 0.5)
-                tiles.append(c)
-                ts.append(round(t, 2))
-            t += 1 / FPS_DET
+        while i / fps <= t1 + 1e-6 and cap.grab():
+            if i % step == 0:
+                t = i / fps
+                p = poloha(loc_t, loc, t, k["kos"])
+                if p is not None:
+                    _, im = cap.retrieve()
+                    c = vyrez(im, p, dts)
+                    popis(c, str(len(tiles) + 1), 0.5)
+                    tiles.append(c)
+                    ts.append(round(t, 2))
+            i += 1
         k["soubor"] = os.path.join(outdir, f"k_{n:03d}.jpg")
         k["casy"] = ts
         if tiles:
-            cv2.imwrite(k["soubor"], mrizka(tiles, 10, dts), [cv2.IMWRITE_JPEG_QUALITY, 88])
+            cv2.imwrite(k["soubor"], mrizka(tiles, 10, dts), [cv2.IMWRITE_JPEG_QUALITY, kvalita])
     return [k for k in kandidati if k.get("casy")]
+
+
+def ulozit_trenink(prace, gid, video_key, sheets, kand, akce, loc, bez_r2):
+    """Uloží výřezy (přehledové listy celého zápasu + detail každé označené chvíle) do R2
+    pod trenink/<zápas>/<video>/. Podle nich a potvrzených akcí se dá AI později doučit,
+    i když se samotné video smaže."""
+    prefix = f"trenink/{gid}/{os.path.basename(video_key).rsplit('.', 1)[0]}"
+    index = {
+        "zapas": gid, "video": video_key, "fps_listy": FPS_LIST, "fps_detail": FPS_DET,
+        "listy": [{"soubor": os.path.basename(x["soubor"]), "dlazdice": x["dlazdice"]} for x in sheets],
+        "chvile": [{"soubor": "detail/" + os.path.basename(k["soubor"]), "kos": k["kos"], "od": k["od"], "do": k["do"],
+                    "casy": k["casy"], "t": a["t"]} for k, a in kand],
+    }
+    soubory = [(x["soubor"], f"listy/{os.path.basename(x['soubor'])}") for x in sheets]
+    soubory += [(k["soubor"], f"detail/{os.path.basename(k['soubor'])}") for k, _ in kand]
+    ip = os.path.join(prace, "trenink.json")
+    json.dump(index, open(ip, "w"), ensure_ascii=False)
+    kp = os.path.join(prace, "kose.json")
+    soubory += [(ip, "index.json"), (kp, "kose.json")]
+    velikost = sum(os.path.getsize(f) for f, _ in soubory if os.path.exists(f))
+    if bez_r2:
+        log(f"výřezy pro učení připraveny lokálně ({velikost / 1e6:.0f} MB)")
+        return
+    s3 = r2()
+    with cf.ThreadPoolExecutor(8) as ex:
+        list(ex.map(lambda x: s3.upload_file(x[0], os.environ["R2_BUCKET"], f"{prefix}/{x[1]}"), [x for x in soubory if os.path.exists(x[0])]))
+    log(f"výřezy pro učení uloženy: {prefix} ({len(soubory)} souborů, {velikost / 1e6:.0f} MB)")
 
 
 SYS_KONTROLA = (
@@ -619,9 +650,19 @@ def main():
                 akce = akce_z(kontroluj(kand))
                 log(f"střel: {len(akce)}, z toho asi dáno {sum(1 for x in akce if x['ai'] == 'dano')}")
             else:  # jen označit – dáno/nedáno posoudí tým sám
+                kand = detail_listy(video, loc, kand, os.path.join(a.prace, "detail"), kvalita=80)
                 akce = [{"t": round(k["od"] + min(1.0, (k["do"] - k["od"]) / 2), 1), "v": 0, "kos": k["kos"], "ai": "kandidat"} for k in kand]
                 modely = MODEL_HLEDANI
                 log(f"označeno chvil s míčem u koše: {len(akce)}")
+            try:
+                par = [(k, x) for k in kand for x in akce if x["kos"] == k["kos"] and k["od"] - 1 <= x["t"] <= k["do"] + 1.5]
+                seen, par1 = set(), []
+                for k, x in par:  # každá akce jednou
+                    if id(x) not in seen:
+                        seen.add(id(x)); par1.append((k, x))
+                ulozit_trenink(a.prace, a.zapas, key, sheets, par1, akce, loc, a.bez_r2)
+            except Exception as e:
+                log("uložení výřezů selhalo:", repr(e))
     except Exception as e:  # video se má na web dostat i když hledání akcí selže
         log("hledání akcí selhalo:", repr(e))
 
