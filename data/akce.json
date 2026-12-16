@@ -1,0 +1,120 @@
+{
+ "553788": {
+  "akce": [
+   {
+    "ai": "nedano",
+    "kos": "R",
+    "t": 49.6,
+    "v": 0
+   },
+   {
+    "ai": "dano",
+    "kos": "R",
+    "t": 75.1,
+    "v": 0
+   },
+   {
+    "ai": "nedano",
+    "kos": "R",
+    "t": 97.0,
+    "v": 0
+   },
+   {
+    "ai": "dano",
+    "kos": "R",
+    "t": 123.9,
+    "v": 0
+   },
+   {
+    "ai": "nedano",
+    "kos": "F",
+    "t": 132.6,
+    "v": 0
+   },
+   {
+    "ai": "nejiste",
+    "kos": "R",
+    "t": 150.5,
+    "v": 0
+   },
+   {
+    "ai": "nedano",
+    "kos": "R",
+    "t": 153.9,
+    "v": 0
+   },
+   {
+    "ai": "dano",
+    "body": 1,
+    "kos": "R",
+    "t": 180.4,
+    "typ": "TH",
+    "v": 0
+   },
+   {
+    "ai": "dano",
+    "body": 1,
+    "kos": "R",
+    "t": 190.2,
+    "typ": "TH",
+    "v": 0
+   },
+   {
+    "ai": "nedano",
+    "kos": "F",
+    "t": 208.4,
+    "v": 0
+   },
+   {
+    "ai": "nedano",
+    "kos": "F",
+    "t": 229.4,
+    "v": 0
+   },
+   {
+    "ai": "nedano",
+    "kos": "F",
+    "t": 232.9,
+    "v": 0
+   },
+   {
+    "ai": "dano",
+    "kos": "R",
+    "t": 252.7,
+    "v": 0
+   },
+   {
+    "ai": "nedano",
+    "kos": "F",
+    "t": 262.0,
+    "v": 0
+   },
+   {
+    "ai": "nejiste",
+    "kos": "R",
+    "t": 278.5,
+    "v": 0
+   },
+   {
+    "ai": "nedano",
+    "kos": "F",
+    "t": 350.1,
+    "v": 0
+   },
+   {
+    "ai": "nedano",
+    "kos": "F",
+    "t": 411.4,
+    "v": 0
+   },
+   {
+    "ai": "nejiste",
+    "kos": "R",
+    "t": 417.3,
+    "v": 0
+   }
+  ],
+  "potvrzeno": false,
+  "zdroj": "AI test (ruční kontrola výřezů)"
+ }
+}

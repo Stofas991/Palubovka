@@ -277,3 +277,45 @@ td .fb { width: 20px; height: 20px; font-size: 11px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .sw { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
 .sw.s1 { background: var(--s1); } .sw.s2 { background: var(--s2); }
+
+/* ---- vlastní video + střely z videa ---- */
+.player-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
+.events .evl { display: flex; gap: 12px; align-items: center; padding: 10px 14px; text-decoration: none; color: inherit; }
+.events .evl .play { margin-left: auto; color: var(--accent); }
+.events .made { color: var(--v); }
+.events .miss { color: var(--p); }
+.events .empty { padding: 12px 14px; }
+.pad { padding: 12px 14px; }
+.vstats { display: grid; gap: 6px; border-bottom: 1px solid var(--line); }
+.vstat { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; font-size: 14px; }
+.vstat span { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.review { display: grid; gap: 10px; }
+.rv-head { display: grid; grid-template-columns: 44px 1fr 44px; gap: 8px; align-items: center; text-align: center; }
+.rv-nav { height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-size: 22px; cursor: pointer; color: inherit; }
+.rv-nav:disabled { opacity: .35; }
+.rv-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.rv-row.three > button { flex: 1 1 0; }
+.rv-row > button, .rv-players button {
+  min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: inherit;
+  font-weight: 600; font-size: 15px; cursor: pointer; padding: 6px 10px;
+}
+.rv-st.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.rv-st.on.ok { background: var(--v); border-color: var(--v); }
+.rv-st.on.ko { background: var(--p); border-color: var(--p); }
+.rv-row.seg > button { flex: 1 1 0; font-weight: 500; font-size: 14px; }
+.rv-row.seg > button.on, .rv-pts.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.rv-players { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+.rv-players button { display: grid; justify-items: center; gap: 1px; font-weight: 500; font-size: 13px; line-height: 1.2; }
+.rv-players button b { font-size: 18px; }
+.rv-players button small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.rv-players button small.full { color: var(--v); }
+.rv-players button small.over { color: var(--p); }
+.rv-players button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.rv-players button.on small { color: #fff; }
+/* při potvrzování zůstává video nahoře, tlačítka se posouvají pod ním */
+.reviewing .player-wrap { position: sticky; top: env(safe-area-inset-top); z-index: 11; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+.rv-players { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
+.rv-players button { min-height: 0; padding: 5px 4px; }
+.rv-players button b { font-size: 17px; }
+.rv-row > button { min-height: 40px; }

@@ -1,3 +1,12 @@
 {
- "_navod": "Klíč = ID zápasu z ČBF (číslo v adrese cz.basketball/zapas/…). 'videa' = seznam YouTube videí (odkaz nebo ID). 'udalosti' = časové značky; 'video' je pořadí videa od 0, 'cas' ve tvaru m:ss nebo h:mm:ss."
+ "_navod": "Klíč = ID zápasu z ČBF (číslo v adrese cz.basketball/zapas/…). 'videa' = seznam YouTube videí (odkaz nebo ID). 'udalosti' = časové značky; 'video' je pořadí videa od 0, 'cas' ve tvaru m:ss nebo h:mm:ss.",
+ "553788": {
+  "videa": [
+   {
+    "url": "https://github.com/Stofas991/Palubovka/releases/download/test-video/WhatsApp.Video.2026-12-16.at.18.38.12.mp4",
+    "nazev": "Testovací záznam (7 min)"
+   }
+  ],
+  "udalosti": []
+ }
 }

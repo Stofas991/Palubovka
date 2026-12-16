@@ -83,7 +83,7 @@ def main():
     if pick(sec, "když už").startswith("Nahradit"):
         entry = {"videa": [], "udalosti": []}
     offset = len(entry["videa"])
-    known = {v["youtube"] for v in entry["videa"]}
+    known = {v.get("youtube") for v in entry["videa"]}
     entry["videa"] += [v for v in videos if v["youtube"] not in known]
     for ev in events:
         ev["video"] += offset

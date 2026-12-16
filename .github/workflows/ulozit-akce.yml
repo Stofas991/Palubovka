@@ -1,0 +1,55 @@
+# Uloží potvrzené akce z videa (tlačítko „Uložit na web“ u zápasu) do data/akce.json a web nasadí.
+# Přijímá jen od lidí s přístupem k repozitáři (vlastník a přizvaní spolupracovníci).
+name: Uložit akce z videa
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: data-write
+  cancel-in-progress: false
+
+jobs:
+  save:
+    if: contains(github.event.issue.body, '<!-- palubovka-akce -->') && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.save.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: save
+        name: Zapsat akce
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python3 scripts/ulozit_akce.py
+      - name: Uložit a uzavřít
+        if: steps.save.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          ZAPAS: ${{ steps.save.outputs.zapas }}
+          SOUHRN: ${{ steps.save.outputs.souhrn }}
+        run: |
+          git config user.name "basket-liga-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/akce.json
+          git diff --cached --quiet || { git commit -m "Akce z videa k zápasu $ZAPAS (#$ISSUE)"; git pull --rebase; git push; }
+          gh issue close "$ISSUE" --comment "Uloženo ✅ $SOUHRN. Na webu se to objeví do pár minut."
+      - name: Nahlásit chybu
+        if: steps.save.outputs.ok != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          ERR: ${{ steps.save.outputs.error }}
+        run: |
+          gh issue comment "$ISSUE" --body "Akce se nepodařilo uložit: $ERR"
+  deploy:
+    needs: save
+    if: needs.save.outputs.ok == 'true'
+    uses: ./.github/workflows/deploy.yml
