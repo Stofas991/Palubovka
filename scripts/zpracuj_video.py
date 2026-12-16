@@ -87,9 +87,16 @@ def spoj(vstupy, vystup, od=0.0, trvani=None):
     kod = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-r", "30",
            "-c:a", "aac", "-b:a", "128k", "-ac", "2", "-movflags", "+faststart"]
     scale = "scale=-2:'min(1080,ih)'"
-    r = subprocess.run(zaklad + vyber_in + ["-f", "concat", "-safe", "0", "-i", seznam, "-vf", scale] + kod + vyber_out + [vystup])
+    # části z různých telefonů (např. Android + iPhone) mají jiný kodek/rozlišení/fps:
+    # rychlé spojení by je slepilo špatně, rovnou se použije concat filtr
+    druhy = {parametry(p) for p in vstupy}
+    if len(druhy) > 1:
+        log("části mají různý formát:", "; ".join(sorted(druhy)))
+        r = subprocess.CompletedProcess([], 1)
+    else:
+        r = subprocess.run(zaklad + vyber_in + ["-f", "concat", "-safe", "0", "-i", seznam, "-vf", scale] + kod + vyber_out + [vystup])
     if r.returncode != 0:
-        log("concat demuxer selhal, zkouším concat filtr")
+        log("spojuji přes concat filtr (pomalejší, zvládne různé formáty)")
         ins = sum([["-i", p] for p in vstupy], [])
         n = len(vstupy)
         flt = "".join(f"[{i}:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30[v{i}];[{i}:a]aresample=48000[a{i}];" for i in range(n))
@@ -97,6 +104,17 @@ def spoj(vstupy, vystup, od=0.0, trvani=None):
         subprocess.run(zaklad + ins + ["-filter_complex", flt, "-map", "[v]", "-map", "[a]"] + kod
                        + (["-ss", f"{od:.3f}"] if od > 0 else []) + vyber_out + [vystup], check=True)
     return delky
+
+
+def parametry(p):
+    """Kodek, rozlišení, fps, pixel formát a otočení videa + vzorkování zvuku (pro kontrolu, jestli jdou části spojit rychle)."""
+    o = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
+                                            "stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate:stream_side_data=rotation",
+                                            "-of", "json", p]))
+    v = next((x for x in o.get("streams", []) if x.get("codec_type") == "video"), {})
+    a = next((x for x in o.get("streams", []) if x.get("codec_type") == "audio"), {})
+    rot = next((d.get("rotation") for d in v.get("side_data_list", []) if "rotation" in d), 0)
+    return f"{v.get('codec_name')} {v.get('width')}x{v.get('height')} {v.get('r_frame_rate')} {v.get('pix_fmt')} rot{rot} {a.get('codec_name')} {a.get('sample_rate')}"
 
 
 def delka_souboru(p):
