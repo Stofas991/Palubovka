@@ -2,191 +2,2528 @@
  "553788": {
   "akce": [
    {
-    "ai": "nedano",
-    "body": 2,
-    "hrac": "92767",
-    "kos": "R",
-    "stav": "nedano",
-    "t": 49.6,
-    "tym": "10506",
-    "v": 0
-   },
-   {
-    "ai": "dano",
-    "body": 2,
-    "hrac": "92767",
-    "kos": "R",
-    "stav": "dano",
-    "t": 75.1,
-    "tym": "10506",
-    "v": 0
-   },
-   {
-    "ai": "nedano",
-    "body": 2,
-    "hrac": "39392",
-    "kos": "R",
-    "stav": "nedano",
-    "t": 97.0,
-    "tym": "10506",
-    "v": 0
-   },
-   {
-    "ai": "dano",
-    "body": 2,
-    "hrac": "83199",
-    "kos": "R",
-    "stav": "nedano",
-    "t": 123.9,
-    "tym": "10506",
-    "v": 0
-   },
-   {
-    "ai": "nedano",
-    "body": 2,
-    "hrac": "5381",
+    "ai": "kandidat",
     "kos": "F",
-    "stav": "nedano",
-    "t": 132.6,
-    "tym": "14901",
+    "t": 1.9,
     "v": 0
    },
    {
-    "ai": "nejiste",
-    "body": 2,
-    "hrac": "4014",
-    "kos": "R",
-    "stav": "nedano",
-    "t": 150.5,
-    "tym": "10506",
-    "v": 0
-   },
-   {
-    "stav": "neni",
-    "t": 152.1,
-    "v": 0
-   },
-   {
-    "ai": "nedano",
-    "body": 2,
-    "hrac": "4014",
-    "kos": "R",
-    "stav": "nedano",
-    "t": 153.9,
-    "tym": "10506",
-    "v": 0
-   },
-   {
-    "ai": "dano",
-    "body": 1,
-    "hrac": "92767",
-    "kos": "R",
-    "stav": "dano",
-    "t": 180.4,
-    "tym": "10506",
-    "typ": "TH",
-    "v": 0
-   },
-   {
-    "ai": "dano",
-    "body": 1,
-    "hrac": "92767",
-    "kos": "R",
-    "stav": "dano",
-    "t": 190.2,
-    "tym": "10506",
-    "typ": "TH",
-    "v": 0
-   },
-   {
-    "ai": "nedano",
-    "body": 2,
+    "ai": "kandidat",
     "kos": "F",
-    "stav": "nedano",
-    "t": 208.4,
-    "tym": "14901",
+    "t": 27.3,
     "v": 0
    },
    {
-    "ai": "nedano",
-    "body": 2,
-    "hrac": "668",
-    "kos": "F",
-    "stav": "nedano",
-    "t": 229.4,
-    "tym": "14901",
-    "v": 0
-   },
-   {
-    "ai": "nedano",
-    "body": 2,
-    "hrac": "668",
-    "kos": "F",
-    "stav": "nedano",
-    "t": 232.9,
-    "tym": "14901",
-    "v": 0
-   },
-   {
-    "ai": "dano",
-    "body": 3,
-    "hrac": "4014",
+    "ai": "kandidat",
     "kos": "R",
-    "stav": "nedano",
-    "t": 252.7,
-    "tym": "10506",
+    "t": 34.0,
     "v": 0
    },
    {
-    "ai": "nedano",
-    "body": 2,
-    "hrac": "91800",
-    "kos": "F",
-    "stav": "nedano",
-    "t": 262.0,
-    "tym": "14901",
-    "v": 0
-   },
-   {
-    "ai": "nejiste",
-    "body": 2,
-    "hrac": "21137",
+    "ai": "kandidat",
     "kos": "R",
-    "stav": "nedano",
-    "t": 278.5,
-    "tym": "10506",
+    "t": 46.1,
     "v": 0
    },
    {
-    "ai": "nedano",
-    "body": 2,
-    "hrac": "6344",
-    "kos": "F",
-    "stav": "nedano",
-    "t": 350.1,
-    "tym": "14901",
-    "v": 0
-   },
-   {
-    "ai": "nedano",
-    "kos": "F",
-    "stav": "neni",
-    "t": 411.4,
-    "v": 0
-   },
-   {
-    "ai": "nejiste",
-    "body": 2,
-    "hrac": "21137",
+    "ai": "kandidat",
     "kos": "R",
-    "stav": "nedano",
-    "t": 417.3,
-    "tym": "10506",
+    "t": 62.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 64.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 66.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 71.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 98.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 101.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 104.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 108.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 136.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 140.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 156.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 160.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 171.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 176.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 189.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 193.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 196.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 202.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 204.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 206.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 210.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 214.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 223.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 229.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 231.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 234.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 243.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 247.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 274.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 279.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 283.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 288.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 299.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 313.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 316.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 333.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 340.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 346.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 353.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 359.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 372.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 389.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 402.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 405.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 407.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 415.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 431.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 432.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 437.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 440.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 443.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 446.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 472.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 476.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 490.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 493.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 520.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 524.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 530.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 532.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 535.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 558.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 569.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 572.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 576.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 580.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 590.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 592.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 594.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 598.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 602.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 618.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 620.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 629.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 632.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 634.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 640.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 692.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 695.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 708.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 711.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 714.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 718.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 723.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 757.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 768.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 773.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 777.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 782.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 793.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 800.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 805.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 809.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 821.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 845.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 859.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 865.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 869.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 884.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 893.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 904.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 911.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 917.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 936.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 941.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 948.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 951.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 958.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 962.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 967.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 996.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1022.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1037.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1042.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1046.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1058.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1077.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1079.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1082.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1116.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1120.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1132.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1134.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1148.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1151.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1175.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1181.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1185.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1189.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1201.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1212.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1217.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1220.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1229.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1237.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1255.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1260.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1273.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1277.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1307.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1311.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1315.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1317.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1344.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1366.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1369.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1394.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1414.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1416.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1422.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1424.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1442.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1446.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1452.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1469.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1471.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1473.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1497.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1503.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1520.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1525.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1540.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1579.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1594.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1596.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1600.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1602.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1623.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1627.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1665.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1668.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1683.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1693.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1710.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1715.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1719.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1746.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1749.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1756.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1760.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1765.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1785.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1788.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1800.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1803.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1815.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1824.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1838.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1856.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1882.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1900.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1902.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1912.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1919.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1921.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 1936.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1941.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1945.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1948.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1955.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1964.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1977.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1980.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 1986.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2004.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2006.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2034.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2040.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2046.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2067.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2071.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2075.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2078.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2081.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2083.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2085.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2091.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2094.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2098.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2102.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2117.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2129.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2162.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2184.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2197.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2209.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2212.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2216.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2220.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2225.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2237.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2254.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2255.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2259.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2262.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2290.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2293.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2306.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2309.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2320.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2333.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2336.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2375.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2379.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2385.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2410.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2413.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2420.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2422.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2429.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2434.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2437.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2448.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2455.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2462.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2464.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2470.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2472.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2516.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2523.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2526.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2562.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2584.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2595.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2596.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2607.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2613.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2617.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2627.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2635.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2653.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2667.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2672.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2676.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2697.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2702.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 2714.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2723.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2727.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2729.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2736.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2749.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2754.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2770.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2799.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2824.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2843.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2845.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2847.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2851.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2853.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2865.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2888.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2891.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2894.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2901.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2907.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2920.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2921.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2924.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2935.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2945.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2947.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2967.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2971.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2976.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2979.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 2998.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3008.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 3019.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 3029.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3050.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3053.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3079.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 3089.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3108.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3112.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3117.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 3126.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3140.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3144.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3147.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3150.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3154.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3157.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3160.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3163.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3166.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3168.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 3183.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3190.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3194.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3197.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3200.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 3218.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3226.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3230.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3233.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3238.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 3254.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3261.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3263.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3273.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3277.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 3294.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 3295.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 3297.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3301.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 3321.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 3348.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3398.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3405.5,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3410.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3412.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3425.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3435.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3441.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3445.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3449.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3452.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3461.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3463.9,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3466.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3499.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3503.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3506.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3509.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3526.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3532.3,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3538.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 3546.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 3549.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3553.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3572.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3576.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 3584.7,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "R",
+    "t": 3590.6,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3596.4,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3603.2,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3624.0,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3627.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3628.8,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3631.1,
+    "v": 0
+   },
+   {
+    "ai": "kandidat",
+    "kos": "F",
+    "t": 3634.4,
     "v": 0
    }
   ],
-  "potvrzeno": true,
+  "archiv": [
+   {
+    "akce": [
+     {
+      "ai": "nedano",
+      "body": 2,
+      "hrac": "92767",
+      "kos": "R",
+      "stav": "nedano",
+      "t": 49.6,
+      "tym": "10506",
+      "v": 0
+     },
+     {
+      "ai": "dano",
+      "body": 2,
+      "hrac": "92767",
+      "kos": "R",
+      "stav": "dano",
+      "t": 75.1,
+      "tym": "10506",
+      "v": 0
+     },
+     {
+      "ai": "nedano",
+      "body": 2,
+      "hrac": "39392",
+      "kos": "R",
+      "stav": "nedano",
+      "t": 97.0,
+      "tym": "10506",
+      "v": 0
+     },
+     {
+      "ai": "dano",
+      "body": 2,
+      "hrac": "83199",
+      "kos": "R",
+      "stav": "nedano",
+      "t": 123.9,
+      "tym": "10506",
+      "v": 0
+     },
+     {
+      "ai": "nedano",
+      "body": 2,
+      "hrac": "5381",
+      "kos": "F",
+      "stav": "nedano",
+      "t": 132.6,
+      "tym": "14901",
+      "v": 0
+     },
+     {
+      "ai": "nejiste",
+      "body": 2,
+      "hrac": "4014",
+      "kos": "R",
+      "stav": "nedano",
+      "t": 150.5,
+      "tym": "10506",
+      "v": 0
+     },
+     {
+      "stav": "neni",
+      "t": 152.1,
+      "v": 0
+     },
+     {
+      "ai": "nedano",
+      "body": 2,
+      "hrac": "4014",
+      "kos": "R",
+      "stav": "nedano",
+      "t": 153.9,
+      "tym": "10506",
+      "v": 0
+     },
+     {
+      "ai": "dano",
+      "body": 1,
+      "hrac": "92767",
+      "kos": "R",
+      "stav": "dano",
+      "t": 180.4,
+      "tym": "10506",
+      "typ": "TH",
+      "v": 0
+     },
+     {
+      "ai": "dano",
+      "body": 1,
+      "hrac": "92767",
+      "kos": "R",
+      "stav": "dano",
+      "t": 190.2,
+      "tym": "10506",
+      "typ": "TH",
+      "v": 0
+     },
+     {
+      "ai": "nedano",
+      "body": 2,
+      "kos": "F",
+      "stav": "nedano",
+      "t": 208.4,
+      "tym": "14901",
+      "v": 0
+     },
+     {
+      "ai": "nedano",
+      "body": 2,
+      "hrac": "668",
+      "kos": "F",
+      "stav": "nedano",
+      "t": 229.4,
+      "tym": "14901",
+      "v": 0
+     },
+     {
+      "ai": "nedano",
+      "body": 2,
+      "hrac": "668",
+      "kos": "F",
+      "stav": "nedano",
+      "t": 232.9,
+      "tym": "14901",
+      "v": 0
+     },
+     {
+      "ai": "dano",
+      "body": 3,
+      "hrac": "4014",
+      "kos": "R",
+      "stav": "nedano",
+      "t": 252.7,
+      "tym": "10506",
+      "v": 0
+     },
+     {
+      "ai": "nedano",
+      "body": 2,
+      "hrac": "91800",
+      "kos": "F",
+      "stav": "nedano",
+      "t": 262.0,
+      "tym": "14901",
+      "v": 0
+     },
+     {
+      "ai": "nejiste",
+      "body": 2,
+      "hrac": "21137",
+      "kos": "R",
+      "stav": "nedano",
+      "t": 278.5,
+      "tym": "10506",
+      "v": 0
+     },
+     {
+      "ai": "nedano",
+      "body": 2,
+      "hrac": "6344",
+      "kos": "F",
+      "stav": "nedano",
+      "t": 350.1,
+      "tym": "14901",
+      "v": 0
+     },
+     {
+      "ai": "nedano",
+      "kos": "F",
+      "stav": "neni",
+      "t": 411.4,
+      "v": 0
+     },
+     {
+      "ai": "nejiste",
+      "body": 2,
+      "hrac": "21137",
+      "kos": "R",
+      "stav": "nedano",
+      "t": 417.3,
+      "tym": "10506",
+      "v": 0
+     }
+    ],
+    "potvrzeno": true,
+    "upraveno": "2026-12-16",
+    "zdroj": "AI test (ruční kontrola výřezů)"
+   }
+  ],
+  "potvrzeno": false,
   "upraveno": "2026-12-16",
-  "zdroj": "AI test (ruční kontrola výřezů)"
+  "zdroj": "AI (claude-haiku-5-5)"
  }
 }

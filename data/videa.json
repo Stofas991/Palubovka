@@ -3,10 +3,48 @@
  "553788": {
   "videa": [
    {
-    "url": "https://github.com/Stofas991/Palubovka/releases/download/test-video/WhatsApp.Video.2026-12-16.at.18.38.12.mp4",
-    "nazev": "Testovací záznam (7 min)"
+    "url": "https://palubovka-video.palubovka-bilovice.workers.dev/v/zapasy/553788/zapas-553788-1797464377.mp4",
+    "nazev": "Celý zápas"
    }
   ],
-  "udalosti": []
+  "udalosti": [],
+  "casti": [
+   {
+    "klic": "syrove/553788/1797460577603-12226.mp4",
+    "delka": 339.891
+   },
+   {
+    "klic": "syrove/553788/1797460769242-12227.mp4",
+    "delka": 427.331
+   },
+   {
+    "klic": "syrove/553788/1797461060841-12228.mp4",
+    "delka": 104.161
+   },
+   {
+    "klic": "syrove/553788/1797462039890-12229.mp4",
+    "delka": 1034.849
+   },
+   {
+    "klic": "syrove/553788/1797462619470-12230.mp4",
+    "delka": 328.537
+   },
+   {
+    "klic": "syrove/553788/1797462788045-12231.mp4",
+    "delka": 843.152
+   },
+   {
+    "klic": "syrove/553788/1797463204963-12266.mp4",
+    "delka": 69.445
+   },
+   {
+    "klic": "syrove/553788/1797463209529-12267.mp4",
+    "delka": 163.432
+   },
+   {
+    "klic": "syrove/553788/1797463218231-12269.mp4",
+    "delka": 327.782
+   }
+  ]
  }
 }
