@@ -3,118 +3,190 @@
   "akce": [
    {
     "ai": "nedano",
+    "body": 2,
+    "hrac": "92767",
     "kos": "R",
+    "stav": "nedano",
     "t": 49.6,
+    "tym": "10506",
     "v": 0
    },
    {
     "ai": "dano",
+    "body": 2,
+    "hrac": "92767",
     "kos": "R",
+    "stav": "dano",
     "t": 75.1,
+    "tym": "10506",
     "v": 0
    },
    {
     "ai": "nedano",
+    "body": 2,
+    "hrac": "92767",
     "kos": "R",
+    "stav": "dano",
     "t": 97.0,
+    "tym": "10506",
     "v": 0
    },
    {
     "ai": "dano",
+    "body": 2,
+    "hrac": "83199",
     "kos": "R",
+    "stav": "nedano",
     "t": 123.9,
+    "tym": "10506",
     "v": 0
    },
    {
     "ai": "nedano",
+    "body": 2,
+    "hrac": "5381",
     "kos": "F",
+    "stav": "nedano",
     "t": 132.6,
+    "tym": "14901",
     "v": 0
    },
    {
     "ai": "nejiste",
+    "body": 2,
+    "hrac": "4014",
     "kos": "R",
+    "stav": "nedano",
     "t": 150.5,
+    "tym": "10506",
+    "v": 0
+   },
+   {
+    "stav": "neni",
+    "t": 152.1,
     "v": 0
    },
    {
     "ai": "nedano",
+    "body": 2,
+    "hrac": "4014",
     "kos": "R",
+    "stav": "nedano",
     "t": 153.9,
+    "tym": "10506",
     "v": 0
    },
    {
     "ai": "dano",
     "body": 1,
+    "hrac": "92767",
     "kos": "R",
+    "stav": "dano",
     "t": 180.4,
+    "tym": "10506",
     "typ": "TH",
     "v": 0
    },
    {
     "ai": "dano",
     "body": 1,
+    "hrac": "92767",
     "kos": "R",
+    "stav": "dano",
     "t": 190.2,
+    "tym": "10506",
     "typ": "TH",
     "v": 0
    },
    {
     "ai": "nedano",
+    "body": 2,
     "kos": "F",
+    "stav": "nedano",
     "t": 208.4,
+    "tym": "14901",
     "v": 0
    },
    {
     "ai": "nedano",
+    "body": 2,
+    "hrac": "668",
     "kos": "F",
+    "stav": "nedano",
     "t": 229.4,
+    "tym": "14901",
     "v": 0
    },
    {
     "ai": "nedano",
+    "body": 2,
+    "hrac": "668",
     "kos": "F",
+    "stav": "nedano",
     "t": 232.9,
+    "tym": "14901",
     "v": 0
    },
    {
     "ai": "dano",
+    "body": 3,
+    "hrac": "4014",
     "kos": "R",
+    "stav": "nedano",
     "t": 252.7,
+    "tym": "10506",
     "v": 0
    },
    {
     "ai": "nedano",
+    "body": 2,
+    "hrac": "91800",
     "kos": "F",
+    "stav": "nedano",
     "t": 262.0,
+    "tym": "14901",
     "v": 0
    },
    {
     "ai": "nejiste",
+    "body": 2,
+    "hrac": "21137",
     "kos": "R",
+    "stav": "nedano",
     "t": 278.5,
+    "tym": "10506",
     "v": 0
    },
    {
     "ai": "nedano",
+    "body": 2,
+    "hrac": "6344",
     "kos": "F",
+    "stav": "nedano",
     "t": 350.1,
+    "tym": "14901",
     "v": 0
    },
    {
     "ai": "nedano",
     "kos": "F",
+    "stav": "neni",
     "t": 411.4,
     "v": 0
    },
    {
     "ai": "nejiste",
+    "body": 2,
+    "hrac": "21137",
     "kos": "R",
+    "stav": "nedano",
     "t": 417.3,
+    "tym": "10506",
     "v": 0
    }
   ],
-  "potvrzeno": false,
+  "potvrzeno": true,
+  "upraveno": "2026-12-16",
   "zdroj": "AI test (ruční kontrola výřezů)"
  }
 }
