@@ -171,9 +171,8 @@ jobs:
           b, z = os.environ["R2_BUCKET"], os.environ["ZAPAS"]
           fk = f"fronta/{z}.json"
           if os.environ["VYSLEDEK"] == "success":
-              for k in filter(None, os.environ["KLICE"].split(",")):
-                  if k.startswith(f"syrove/{z}/"):
-                      s3.delete_object(Bucket=b, Key=k); print("smazáno", k)
+              # původní části zůstávají (smaže je pravidlo úložiště po 14 dnech), aby šlo k zápasu
+              # později doplnit další části bez nového nahrávání těch dnešních
               s3.delete_object(Bucket=b, Key=fk)
           else:  # neúspěch: zkusí se znovu, nejvýš 3×
               try:
