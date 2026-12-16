@@ -3,7 +3,8 @@
 Jak to funguje:
 
 1. Na webu **Videa → Nahrát video ze zápasu** (nebo tlačítko **Nahrát video** u zápasu) vybereš
-   části videa z telefonu. Zadáš PIN týmu a dáš **Nahrát a zpracovat**.
+   části videa z telefonu a dáš **Nahrát a zpracovat**. PIN týmu stačí zadat jednou – nebo
+   otevřít odkaz `https://palubovka.cz/#/nahrat/pin-<PIN>`, který ho v telefonu uloží sám.
 2. Video se nahraje do úložiště Cloudflare R2. Nahrává se po kouscích, takže když vypadne
    signál, stačí vybrat stejná videa znovu a nahrávání naváže.
 3. GitHub Action **Zpracovat video** části spojí do jednoho záznamu (1080p, H.264) a najde
@@ -52,7 +53,7 @@ Spoluhráče, kteří budou potvrzovat akce, pozvi přes **Settings → Collabor
 
 - **Nahrávání hlásí „Špatný PIN“.** PIN je uložený ve Workeru (Cloudflare → Workers →
   palubovka-video → Settings → Variables → `PIN`).
-- **Zpracování se nespustilo.** Fronta se kontroluje každých 15 minut. Nepovede-li se zpracování
+- **Zpracování se nespustilo.** Fronta se kontroluje každých 5 minut (GitHub to občas o pár minut zdrží). Nepovede-li se zpracování
   třikrát, zápas z fronty vypadne.
   Jinak jde zpracování spustit i ručně: **Actions → Zpracovat video → Run workflow**,
   s číslem zápasu a klíči souborů `syrove/…`.

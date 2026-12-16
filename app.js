@@ -927,6 +927,8 @@
 
   // ---------- nahrávání videa (Cloudflare Worker + R2, viz worker/) ----------
   function pageUpload(gid) {
+    const pm = /^pin-(\w+)$/.exec(gid || "");
+    if (pm) { localStorage.setItem("nahravani-pin", pm[1]); history.replaceState(null, "", "#/nahrat"); gid = undefined; }
     const api = (state.config.video_api || "").replace(/\/$/, "");
     const mine = myTeam();
     const games = state.liga.zapasy.filter((g) => [g.domaci.id, g.hoste.id].includes(mine) && g.datum <= todayStr())
@@ -949,7 +951,8 @@
       <div class="card pad up">
         <label class="up-l">Zápas
           <select id="up-g">${games.map((g) => `<option value="${g.id}" ${g === sel ? "selected" : ""}>${fmtShort(g.datum)} · ${esc(g.domaci.nazev)} – ${esc(g.hoste.nazev)}${videoFor(g.id) ? " (už má video)" : ""}</option>`).join("")}</select></label>
-        <label class="up-l">PIN týmu
+        <p id="up-pin-ok" class="muted small" ${pin ? "" : "hidden"}>${pm ? "PIN z odkazu uložen v tomto zařízení." : "PIN uložen v tomto zařízení."} <a href="#" id="up-pin-zmena">Změnit</a></p>
+        <label class="up-l" id="up-pin-l" ${pin ? "hidden" : ""}>PIN týmu
           <input id="up-pin" type="password" inputmode="numeric" autocomplete="off" value="${esc(pin)}" placeholder="PIN pro nahrávání"></label>
         <label class="btn primary up-pick">Vybrat videa z telefonu<input id="up-f" type="file" accept="video/*" multiple hidden></label>
         <p class="muted small">Klidně víc částí najednou – spojí se podle pořadí níže (podle času natočení). Kvalita: originál z telefonu, nic nezmenšuj.</p>
@@ -967,6 +970,7 @@
       </div>`;
 
     const $ = (id) => document.getElementById(id);
+    $("up-pin-zmena").addEventListener("click", (e) => { e.preventDefault(); $("up-pin-ok").hidden = true; $("up-pin-l").hidden = false; $("up-pin").focus(); });
     const draw = () => {
       $("up-list").innerHTML = files.map((f, i) => `<li><span>${esc(f.name)}<br><small class="muted">${fmtB(f.size)}${loadR()[fid(f)] ? " · rozpracováno, naváže se" : ""}</small></span>
         <span class="up-btns"><button data-u="${i}" ${i ? "" : "disabled"} aria-label="Posunout výš">↑</button><button data-d="${i}" ${i < files.length - 1 ? "" : "disabled"} aria-label="Posunout níž">↓</button><button data-x="${i}" aria-label="Odebrat">✕</button></span></li>`).join("");
@@ -1012,7 +1016,10 @@
         await call("/api/kontrola", {});
         const m = await call("/api/misto", { velikost: files.reduce((s, f) => s + f.size, 0) });
         if (!m.vejde) throw new Error(m.zprava);
-      } catch (e) { $("up-out").innerHTML = `<p class="up-err">${esc(e.message)}</p>`; return; }
+      } catch (e) {
+        if (e.status === 401) { localStorage.removeItem("nahravani-pin"); $("up-pin-ok").hidden = true; $("up-pin-l").hidden = false; }
+        $("up-out").innerHTML = `<p class="up-err">${esc(e.message)}</p>`; return;
+      }
       localStorage.setItem("nahravani-pin", pin);
       busy = true; draw(); $("up-prog").hidden = false;
       let lock = null;
@@ -1067,7 +1074,7 @@
         localStorage.setItem("nahravani-hotovo", JSON.stringify({ zapas, klice: keys }));
         const z = await retry(() => call("/api/zpracovat", { zapas, klice: keys }), 2);
         localStorage.removeItem("nahravani-hotovo");
-        $("up-out").innerHTML = `<div class="up-ok"><b>Hotovo, video je nahrané ✅</b><br>Teď ho server spojí a AI označí chvíle u koše. ${z.hned ? "Zpracování už běží" : "Zpracování začne do 15 minut"} a trvá zhruba tak dlouho jako samotný zápas.
+        $("up-out").innerHTML = `<div class="up-ok"><b>Hotovo, video je nahrané ✅</b><br>Teď ho server spojí a AI označí chvíle u koše. ${z.hned ? "Zpracování už běží" : "Zpracování začne do pár minut"} a trvá zhruba tak dlouho jako samotný zápas.
           Pak se u zápasu objeví video a tlačítko <b>Potvrdit akce</b>.<br><a href="#/zapas/${zapas}">Přejít na zápas</a>${z.sledovat ? ` · <a href="${esc(z.sledovat)}" target="_blank" rel="noopener">průběh zpracování</a>` : ""}</div>`;
         files = [];
       } catch (e) {
