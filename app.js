@@ -55,8 +55,40 @@
   }
 
   // ---------- komponenty ----------
-  function gameCard(g) {
+  // Výsledek zápasu z pohledu týmu: "V" výhra, "P" prohra, null když nehrál / neodehráno
+  function resultFor(g, teamId) {
+    if (!g.skore || !teamId) return null;
+    const [a, b] = g.skore;
+    if (g.domaci.id === teamId) return a > b ? "V" : "P";
+    if (g.hoste.id === teamId) return b > a ? "V" : "P";
+    return null;
+  }
+  const RES_LABEL = { V: "Výhra", P: "Prohra" };
+
+  // Forma: posledních n odehraných zápasů, zleva nejstarší → vpravo nejnovější
+  function formBadges(teamId, n = 5, big = false) {
+    const games = state.liga.zapasy.filter((g) => resultFor(g, teamId)).slice(-n);
+    if (!games.length) return "";
+    return `<span class="form ${big ? "big" : ""}">${games.map((g) => {
+      const r = resultFor(g, teamId);
+      const opp = g.domaci.id === teamId ? g.hoste.nazev : g.domaci.nazev;
+      return `<a class="fb ${r === "V" ? "v" : "p"}" href="#/zapas/${g.id}" title="${RES_LABEL[r]} ${g.skore[0]}:${g.skore[1]} – ${esc(opp)} (${fmtShort(g.datum)})">${r}</a>`;
+    }).join("")}</span>`;
+  }
+
+  function streak(teamId) {
+    const res = state.liga.zapasy.map((g) => resultFor(g, teamId)).filter(Boolean);
+    if (!res.length) return "";
+    const last = res[res.length - 1];
+    let n = 0;
+    for (let i = res.length - 1; i >= 0 && res[i] === last; i--) n++;
+    const word = last === "V" ? (n === 1 ? "výhra" : n < 5 ? "výhry" : "výher") : (n === 1 ? "prohra" : n < 5 ? "prohry" : "proher");
+    return `${n} ${word} v řadě`;
+  }
+
+  function gameCard(g, persp = null) {
     const mine = myTeam();
+    const res = resultFor(g, persp);
     const v = videoFor(g.id);
     const [a, b] = g.skore || [];
     const row = (t, pts, won) => `
@@ -67,8 +99,9 @@
       g.hala ? esc(g.hala) : "",
       `${g.kolo}. kolo`,
     ].filter(Boolean).join(" · ");
-    return `<a class="game" href="#/zapas/${g.id}">
+    return `<a class="game ${res ? "res-" + res.toLowerCase() : ""}" href="#/zapas/${g.id}">
       <div class="teams">${row(g.domaci, a, g.skore && a > b)}${row(g.hoste, b, g.skore && b > a)}</div>
+      ${res ? `<span class="res ${res.toLowerCase()}">${RES_LABEL[res]}</span>` : ""}
       <div class="meta">${meta}${v ? ` <span class="badge">▶ video</span>` : ""}</div>
     </a>`;
   }
@@ -99,16 +132,19 @@
     } else {
       games = games.filter((g) => g.skore).reverse();
     }
+    if (team && tab === "vysledky" && formBadges(team)) {
+      html += `<div class="card pad formrow"><span class="muted small">Forma</span>${formBadges(team)}<span class="muted small">${streak(team)}</span></div>`;
+    }
     if (!games.length) html += `<p class="empty">${tab === "program" ? "Žádné nadcházející zápasy." : "Zatím žádné výsledky."}</p>`;
     let day = null;
     for (const g of games) {
       if (g.datum !== day) { day = g.datum; html += `<h2 class="day">${fmtDay(day)}</h2>`; }
-      html += gameCard(g);
+      html += gameCard(g, team);
     }
     if (tab === "program") {
       const pending = state.liga.zapasy.filter((g) => !g.skore && g.datum < today && (!team || g.domaci.id === team || g.hoste.id === team));
       if (pending.length) {
-        html += `<h2 class="section">Čeká na výsledek / odloženo</h2>` + pending.map(gameCard).join("");
+        html += `<h2 class="section">Čeká na výsledek / odloženo</h2>` + pending.map((g) => gameCard(g, team)).join("");
       }
     }
     app.innerHTML = html + footer();
@@ -130,11 +166,12 @@
         <td>${t.poradi}.</td>
         <td class="l"><a href="#/tym/${t.id}">${esc(t.nazev)}</a></td>
         <td>${t.z}</td><td>${t.v}</td><td>${t.p}</td>
-        <td>${t.dal}:${t.dostal}</td><td><strong>${t.body}</strong></td>
+        <td class="hide-sm">${t.dal}:${t.dostal}</td><td><strong>${t.body}</strong></td>
+        <td class="l">${formBadges(t.id)}</td>
       </tr>`).join("");
     app.innerHTML = `<h2 class="section">Tabulka</h2>
       <div class="card scroll"><table>
-        <thead><tr><th>#</th><th class="l">Tým</th><th>Z</th><th>V</th><th>P</th><th>Skóre</th><th>B</th></tr></thead>
+        <thead><tr><th>#</th><th class="l">Tým</th><th>Z</th><th>V</th><th>P</th><th class="hide-sm">Skóre</th><th>B</th><th class="l">Forma</th></tr></thead>
         <tbody>${rows}</tbody></table></div>` + footer();
   }
 
@@ -147,10 +184,11 @@
     app.innerHTML = `<a class="back" href="#/tabulka">‹ Tabulka</a>
       <div class="card pad"><h2 style="margin:0">${esc(name)}</h2>
       ${t ? `<p class="muted small" style="margin:6px 0 0">${t.poradi}. místo · ${t.v} výher, ${t.p} proher · skóre ${t.dal}:${t.dostal}</p>` : ""}
+      ${formBadges(id, 5, true) ? `<div class="formrow"><span class="muted small">Forma</span>${formBadges(id, 5, true)}<span class="muted small">${streak(id)}</span></div>` : ""}
       <div class="links"><button class="btn ${myTeam() === id ? "" : "primary"}" id="setmine">${myTeam() === id ? "✓ Můj tým" : "Nastavit jako můj tým"}</button></div></div>
       <h2 class="section">Hráči v sezóně</h2><div class="card scroll" id="roster"><p class="loading">Počítám statistiky…</p></div>
-      ${upcoming.length ? `<h2 class="section">Program</h2>${upcoming.map(gameCard).join("")}` : ""}
-      ${played.length ? `<h2 class="section">Odehrané</h2>${played.slice().reverse().map(gameCard).join("")}` : ""}` + footer();
+      ${upcoming.length ? `<h2 class="section">Program</h2>${upcoming.map((g) => gameCard(g, id)).join("")}` : ""}
+      ${played.length ? `<h2 class="section">Odehrané</h2>${played.slice().reverse().map((g) => gameCard(g, id)).join("")}` : ""}` + footer();
     document.getElementById("setmine").onclick = () => { localStorage.setItem(LS_TEAM, myTeam() === id ? "" : id); pageTeam(id); };
 
     const boxes = await Promise.all(played.map((g) => box(g.id)));
