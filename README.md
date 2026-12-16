@@ -33,7 +33,28 @@ Kousky spojí bez přepočítávání: je to rychlé a bez ztráty kvality. Pot�
 
 1. *Settings → Pages → Build and deployment → Source:* **GitHub Actions**.
 2. *Settings → Actions → General → Workflow permissions:* **Read and write permissions**.
-3. Web pak běží na `https://stofas991.github.io/Palubovka/`.
+3. *Settings → Pages → Custom domain:* `palubovka.cz`, uložit, a po ověření zaškrtnout **Enforce HTTPS**.
+4. Web běží na **https://palubovka.cz** (záložní adresa `https://stofas991.github.io/Palubovka/`).
+
+### DNS u Forpsi (doména palubovka.cz)
+
+V administraci Forpsi → Domény → palubovka.cz → DNS záznamy smaž původní A/AAAA záznamy
+pro hlavní doménu (parkovací stránku) a přidej:
+
+| Typ | Název | Hodnota |
+|---|---|---|
+| A | (prázdné / @) | 185.199.108.153 |
+| A | (prázdné / @) | 185.199.109.153 |
+| A | (prázdné / @) | 185.199.110.153 |
+| A | (prázdné / @) | 185.199.111.153 |
+| AAAA | (prázdné / @) | 2606:50c0:8000::153 |
+| AAAA | (prázdné / @) | 2606:50c0:8001::153 |
+| AAAA | (prázdné / @) | 2606:50c0:8002::153 |
+| AAAA | (prázdné / @) | 2606:50c0:8003::153 |
+| CNAME | www | stofas991.github.io. |
+
+Doporučené: ověř doménu i u svého GitHub účtu (*GitHub → Settings → Pages → Add a domain*),
+GitHub vypíše TXT záznam, který přidáš u Forpsi. Tím nikdo jiný nemůže doménu „zabrat“ pro svůj web.
 
 ## Jiná soutěž / další sezóna
 
