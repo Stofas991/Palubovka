@@ -371,3 +371,4 @@ td .fb { width: 20px; height: 20px; font-size: 11px; }
 .up-err { padding: 12px; border-radius: 10px; background: rgba(220, 50, 50, .12); margin: 0; }
 .up-cta { display: block; text-align: center; margin: 12px 0 4px; }
 .up [hidden] { display: none !important; }
+.up-warn { color: #b45309; font-size: 13px; font-weight: 600; margin: 2px 0; list-style: none; }

@@ -50,7 +50,8 @@ async function api(req, env, url) {
     const key = `syrove/${zapas}/${Date.now()}-${nazev}`;
     const mpu = await env.VIDEA.createMultipartUpload(key, {
       httpMetadata: { contentType: b.typ || "video/mp4" },
-      customMetadata: { zapas, puvodni: String(b.nazev || "").slice(0, 200) },
+      customMetadata: { zapas, puvodni: String(b.nazev || "").slice(0, 200),
+        natoceno: String(b.natoceno || "").slice(0, 40), delka: String(Number(b.delka) || "") },
     });
     return { key, uploadId: mpu.uploadId, kus: KUS };
   }
@@ -79,6 +80,7 @@ async function api(req, env, url) {
     return {
       casti: l.objects.map((o) => ({
         key: o.key, velikost: o.size, nahrano: o.uploaded,
+        natoceno: (o.customMetadata && o.customMetadata.natoceno) || "", delka: Number(o.customMetadata && o.customMetadata.delka) || 0,
         nazev: (o.customMetadata && o.customMetadata.puvodni) || o.key.split("/").pop().replace(/^\d+-/, ""),
       })),
     };

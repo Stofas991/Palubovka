@@ -939,6 +939,42 @@
     }
     const sel = games.find((g) => g.id === gid) || games[0];
     const fmtB = (n) => n > 1e9 ? (n / 1e9).toFixed(2).replace(".", ",") + " GB" : Math.round(n / 1e6) + " MB";
+    // čas natočení: z hlavičky videa (mvhd – Android i iPhone ho zapisují v UTC), jinak z názvu (PXL_20261215_184500)
+    const zNazvu = (n) => { const m = /(20\d{2})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})/.exec(n || ""); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]).getTime() : null; };
+    const mp4Info = async (f) => {
+      const rd = async (o, n) => new DataView(await f.slice(o, Math.min(f.size, o + n)).arrayBuffer());
+      const typ = (d, p) => String.fromCharCode(d.getUint8(p + 4), d.getUint8(p + 5), d.getUint8(p + 6), d.getUint8(p + 7));
+      try {
+        let off = 0;
+        for (let i = 0; i < 40 && off + 8 <= f.size; i++) {
+          const h = await rd(off, 16);
+          let size = h.getUint32(0);
+          if (size === 1) size = Number(h.getBigUint64(8)); else if (size === 0) size = f.size - off;
+          if (size < 8) break;
+          if (typ(h, 0) === "moov") {
+            const m = await rd(off, Math.min(size, 65536));
+            for (let p = 8; p + 32 <= m.byteLength;) {
+              const s2 = m.getUint32(p);
+              if (typ(m, p) === "mvhd") {
+                const v1 = m.getUint8(p + 8) === 1;
+                const ct = v1 ? Number(m.getBigUint64(p + 12)) : m.getUint32(p + 12);
+                const ts = m.getUint32(p + (v1 ? 28 : 20)), du = v1 ? Number(m.getBigUint64(p + 32)) : m.getUint32(p + 24);
+                const t = (ct - 2082844800) * 1000;
+                return { od: t > Date.UTC(2020, 0, 1) ? t : null, delka: ts ? du / ts : null };
+              }
+              if (s2 < 8) break;
+              p += s2;
+            }
+            break;
+          }
+          off += size;
+        }
+      } catch {}
+      return {};
+    };
+    const hhmm = (t) => new Date(t).toLocaleTimeString("cs", { hour: "2-digit", minute: "2-digit" });
+    const datum = (t) => new Date(t).toLocaleDateString("cs", { day: "numeric", month: "numeric" });
+    const podleCasu = (arr) => [...arr].sort((a, b) => (a.od ?? Infinity) - (b.od ?? Infinity) || a.name.localeCompare(b.name, "cs", { numeric: true }));
     const fmtT = (s) => s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.round((s % 3600) / 60)} min` : s >= 60 ? `${Math.round(s / 60)} min` : `${Math.max(1, Math.round(s))} s`;
     let files = [], busy = false, pin = localStorage.getItem("nahravani-pin") || "";
     const RESUME = "nahravani-rozpracovano";
@@ -955,7 +991,8 @@
         <label class="up-l" id="up-pin-l" ${pin ? "hidden" : ""}>PIN týmu
           <input id="up-pin" type="password" inputmode="numeric" autocomplete="off" value="${esc(pin)}" placeholder="PIN pro nahrávání"></label>
         <label class="btn primary up-pick">Vybrat videa z telefonu<input id="up-f" type="file" accept="video/*" multiple hidden></label>
-        <p class="muted small">Klidně víc částí najednou – spojí se podle pořadí níže (podle času natočení). Kvalita: originál z telefonu, nic nezmenšuj.</p>
+        <p class="muted small">Klidně víc částí najednou – stránka je sama seřadí podle času natočení a spojí v pořadí níže.
+          U každé uvidíš, kdy byla natočená; šipkami jde pořadí upravit. Kvalita: originál z telefonu, nic nezmenšuj.</p>
         <p id="up-stare-info" class="muted small" hidden>K zápasu už jsou nahrané části z dřívějška (níže „už nahráno“).
           Přidej k nim nové, šipkami je seřaď podle času natočení a dej <b>Nahrát a zpracovat</b> – video se spojí znovu celé,
           už potvrzené akce zůstanou. Nechceš-li některou dřívější část použít, odeber ji ✕.</p>
@@ -975,7 +1012,17 @@
     const $ = (id) => document.getElementById(id);
     $("up-pin-zmena").addEventListener("click", (e) => { e.preventDefault(); $("up-pin-ok").hidden = true; $("up-pin-l").hidden = false; $("up-pin").focus(); });
     const draw = () => {
-      $("up-list").innerHTML = files.map((f, i) => `<li><span>${esc(f.name)}<br><small class="muted">${fmtB(f.size)}${f.stara ? " · už nahráno" : loadR()[fid(f)] ? " · rozpracováno, naváže se" : ""}</small></span>
+      const cas = (f) => f.od ? `natočeno ${datum(f.od)} ${hhmm(f.od)}${f.delka ? `–${hhmm(f.od + f.delka * 1000)} (${fmtT(f.delka)})` : ""}` : f.delka ? fmtT(f.delka) : "čas natočení neznámý";
+      const pozn = (f, i) => {
+        const p = files[i - 1];
+        if (!i || !f.od || !p?.od || !p.delka) return "";
+        const mezera = (f.od - (p.od + p.delka * 1000)) / 1000;
+        if (mezera < -10) return `<div class="up-warn">⚠ Překrývá se s předchozí částí (${fmtT(-mezera)}) – točilo se současně? Takové záběry za sebe nepatří.</div>`;
+        if (f.od < p.od) return `<div class="up-warn">⚠ Natočeno dřív než předchozí část – zkontroluj pořadí.</div>`;
+        if (mezera > 60) return `<div class="muted small">mezera ${fmtT(mezera)}</div>`;
+        return "";
+      };
+      $("up-list").innerHTML = files.map((f, i) => `${pozn(f, i)}<li><span>${esc(f.name)}<br><small class="muted">${cas(f)} · ${fmtB(f.size)}${f.stara ? " · už nahráno" : loadR()[fid(f)] ? " · rozpracováno, naváže se" : ""}</small></span>
         <span class="up-btns"><button data-u="${i}" ${i ? "" : "disabled"} aria-label="Posunout výš">↑</button><button data-d="${i}" ${i < files.length - 1 ? "" : "disabled"} aria-label="Posunout níž">↓</button><button data-x="${i}" aria-label="Odebrat">✕</button></span></li>`).join("");
       const nove = files.filter((f) => !f.stara), tot = nove.reduce((s, f) => s + f.size, 0);
       $("up-sum").textContent = nove.length ? `${nove.length} ${nove.length === 1 ? "nový soubor" : nove.length < 5 ? "nové soubory" : "nových souborů"} k nahrání · celkem ${fmtB(tot)}` : "";
@@ -985,9 +1032,12 @@
     $("up-f").addEventListener("change", (e) => {
       // soubor, který už je nahraný dřív (stejný název a velikost), se znovu nenahrává
       const add = [...e.target.files].filter((f) => !files.some((x) => fid(x) === fid(f) || (x.stara && x.name === f.name && x.size === f.size)));
-      const stare = files.filter((f) => f.stara);
-      files = [...stare, ...[...files.filter((f) => !f.stara), ...add].sort((a, b) => a.name.localeCompare(b.name, "cs", { numeric: true }) || a.lastModified - b.lastModified)];
-      e.target.value = ""; draw();
+      e.target.value = "";
+      $("up-sum").textContent = "Čtu čas natočení…";
+      Promise.all(add.map(async (f) => { const x = await mp4Info(f); f.od = x.od ?? zNazvu(f.name); f.delka = x.delka; })).then(() => {
+        files = podleCasu([...files, ...add]);
+        draw();
+      });
     });
     $("up-list").addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b || busy) return;
@@ -1004,7 +1054,8 @@
         try {
           const r = await fetch(api + "/api/casti", { method: "POST", headers: { "x-pin": p, "content-type": "application/json" }, body: JSON.stringify({ zapas }) });
           const j = await r.json();
-          if (r.ok && $("up-g").value === zapas && !busy) files = [...(j.casti || []).map((c) => ({ stara: true, key: c.key, name: c.nazev, size: c.velikost })), ...files];
+          if (r.ok && $("up-g").value === zapas && !busy) files = podleCasu([...(j.casti || []).map((c) => ({ stara: true, key: c.key, name: c.nazev, size: c.velikost,
+            od: c.natoceno ? Date.parse(c.natoceno) : zNazvu(c.nazev), delka: c.delka || null })), ...files]);
         } catch {}
       }
       draw();
@@ -1054,7 +1105,8 @@
           const R = loadR();
           let st = R[fid(f)];
           if (!st || st.zapas !== zapas) {
-            const s0 = await retry(() => call("/api/mpu/start", { zapas, nazev: f.name, typ: f.type || "video/mp4", velikost: f.size }));
+            const s0 = await retry(() => call("/api/mpu/start", { zapas, nazev: f.name, typ: f.type || "video/mp4", velikost: f.size,
+              natoceno: f.od ? new Date(f.od).toISOString() : "", delka: f.delka || 0 }));
             st = { zapas, key: s0.key, uploadId: s0.uploadId, kus: s0.kus, parts: {} };
             R[fid(f)] = st; saveR(R);
           }

@@ -17,10 +17,11 @@ web ◀──zápis── slepení úseků ─▶ AI (Claude Haiku) označí chv
    - PIN týmu stačí zadat jednou, nebo otevřít odkaz `https://palubovka.cz/#/nahrat/pin-<PIN>`,
      který ho v telefonu uloží sám. Odkaz neposílej nikam veřejně.
    - Nahrává se po kouscích po 50 MB. Když vypadne signál, vyber stejná videa znovu a nahrávání naváže.
-   - **Pořadí částí:** web je řadí podle názvu souboru. Když jsou části z víc telefonů
-     (např. `PXL_…` z Androidu a `IMG_…` z iPhonu), srovnej je šipkami ↑↓ podle času natočení.
-     Za sebe se lepí jen záběry, které na sebe časově navazují. Dva telefony točící totéž
-     současně se spojit nedají.
+   - **Pořadí částí:** stránka u každé části ukáže, kdy byla natočená (čte to z videa, Android
+     i iPhone to tam ukládají), a sama je podle toho seřadí. Mezery mezi částmi vypíše, a když se
+     dvě části časově překrývají (dva telefony točily současně), upozorní, protože takové záběry
+     za sebe nepatří. Šipkami ↑↓ jde pořadí upravit. Video poslané přes WhatsApp čas natočení
+     ztratí, proto posílat originál (AirDrop, kabel, Google Fotky v původní kvalitě).
 2. **Spuštění (hned).** Po nahrání Worker zapíše zápas do fronty a rovnou spustí zpracování na GitHubu
    (secret `GH_TOKEN` ve Workeru). Kdyby to selhalo, fronta se kontroluje každých 5 minut.
 3. **Zpracování (GitHub Actions, workflow „Zpracovat video“).**
