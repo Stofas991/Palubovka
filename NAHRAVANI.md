@@ -36,8 +36,18 @@ web ◀──zápis── slepení úseků ─▶ AI (Claude Haiku) označí chv
 4. **Potvrzení (tým).** U zápasu se objeví video a **Potvrdit akce**. Video skáče po označených
    chvílích, vy dáte Koš / Nedáno / Není střela, kliknete na hráče a **Uložit na web**.
 
-Když se k zápasu nahraje nové video, starší se na webu nahradí. Dříve potvrzené akce se odloží
-do archivu (časy v novém videu jsou jinde) a je potřeba je potvrdit znovu.
+### Doplnění částí později (např. video od dalšího člověka)
+
+Nahrané části z telefonu zůstávají v úložišti **14 dní**. Když u zápasu otevřeš nahrávání znovu,
+dřívější části se ukážou v seznamu jako „už nahráno“. Přidáš k nim jen nové, šipkami je seřadíš podle času
+a dáš **Nahrát a zpracovat**. Video se pak spojí znovu celé (znovu se nahrávají jen nové části).
+
+- Už potvrzené akce se přepočítají na časy v novém videu a zůstanou potvrzené.
+- AI označí nové chvíle jen v doplněných částech.
+- Starší verze videa se z úložiště smaže.
+
+Když se k zápasu nahraje úplně jiné video (bez dřívějších částí), starší se nahradí a dříve
+potvrzené akce se odloží do archivu. Je potřeba je pak potvrdit znovu.
 
 ## Čas
 
@@ -69,7 +79,8 @@ Přesná částka za AI je vždy v souhrnu běhu na GitHubu (Actions → Zpracov
 - Hotová videa a výřezy smí zabrat nejvýš **9 GB** (zdarma je 10 GB). Video zápasu má po převodu
   asi 1,5–2,5 GB, vejdou se tedy zhruba 4 zápasy. Když by se nové nevešlo, web nahrávání odmítne
   a napíše, že je potřeba smazat starší videa. Stav místa je vidět na stránce nahrávání.
-- Nedokončená nahrávání se samy zruší po 3 dnech, nezpracované části se smažou po 14 dnech.
+- Nedokončená nahrávání se samy zruší po 3 dnech. Nahrané části z telefonu se smažou po 14 dnech
+  (do té doby k nim jde doplňovat). Smazání hotového videa ani výřezů to neovlivní.
 - Cloudflare pošle e-mail (na adresu účtu), kdyby útrata za měsíc dosáhla 1 $.
 - AI: v console.anthropic.com → Billing jde nastavit měsíční limit a vypnout automatické dobíjení.
 

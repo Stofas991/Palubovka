@@ -942,7 +942,7 @@
     const fmtT = (s) => s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.round((s % 3600) / 60)} min` : s >= 60 ? `${Math.round(s / 60)} min` : `${Math.max(1, Math.round(s))} s`;
     let files = [], busy = false, pin = localStorage.getItem("nahravani-pin") || "";
     const RESUME = "nahravani-rozpracovano";
-    const fid = (f) => `${f.name}|${f.size}|${f.lastModified}`;
+    const fid = (f) => f.stara ? f.key : `${f.name}|${f.size}|${f.lastModified}`;
     const loadR = () => { try { return JSON.parse(localStorage.getItem(RESUME)) || {}; } catch { return {}; } };
     const saveR = (r) => localStorage.setItem(RESUME, JSON.stringify(r));
 
@@ -956,6 +956,9 @@
           <input id="up-pin" type="password" inputmode="numeric" autocomplete="off" value="${esc(pin)}" placeholder="PIN pro nahrávání"></label>
         <label class="btn primary up-pick">Vybrat videa z telefonu<input id="up-f" type="file" accept="video/*" multiple hidden></label>
         <p class="muted small">Klidně víc částí najednou – spojí se podle pořadí níže (podle času natočení). Kvalita: originál z telefonu, nic nezmenšuj.</p>
+        <p id="up-stare-info" class="muted small" hidden>K zápasu už jsou nahrané části z dřívějška (níže „už nahráno“).
+          Přidej k nim nové, šipkami je seřaď podle času natočení a dej <b>Nahrát a zpracovat</b> – video se spojí znovu celé,
+          už potvrzené akce zůstanou. Nechceš-li některou dřívější část použít, odeber ji ✕.</p>
         <ol id="up-list" class="up-list"></ol>
         <div id="up-sum" class="muted small"></div>
         <div id="up-misto" class="muted small"></div>
@@ -972,15 +975,18 @@
     const $ = (id) => document.getElementById(id);
     $("up-pin-zmena").addEventListener("click", (e) => { e.preventDefault(); $("up-pin-ok").hidden = true; $("up-pin-l").hidden = false; $("up-pin").focus(); });
     const draw = () => {
-      $("up-list").innerHTML = files.map((f, i) => `<li><span>${esc(f.name)}<br><small class="muted">${fmtB(f.size)}${loadR()[fid(f)] ? " · rozpracováno, naváže se" : ""}</small></span>
+      $("up-list").innerHTML = files.map((f, i) => `<li><span>${esc(f.name)}<br><small class="muted">${fmtB(f.size)}${f.stara ? " · už nahráno" : loadR()[fid(f)] ? " · rozpracováno, naváže se" : ""}</small></span>
         <span class="up-btns"><button data-u="${i}" ${i ? "" : "disabled"} aria-label="Posunout výš">↑</button><button data-d="${i}" ${i < files.length - 1 ? "" : "disabled"} aria-label="Posunout níž">↓</button><button data-x="${i}" aria-label="Odebrat">✕</button></span></li>`).join("");
-      const tot = files.reduce((s, f) => s + f.size, 0);
-      $("up-sum").textContent = files.length ? `${files.length} ${files.length === 1 ? "soubor" : files.length < 5 ? "soubory" : "souborů"} · celkem ${fmtB(tot)}` : "";
+      const nove = files.filter((f) => !f.stara), tot = nove.reduce((s, f) => s + f.size, 0);
+      $("up-sum").textContent = nove.length ? `${nove.length} ${nove.length === 1 ? "nový soubor" : nove.length < 5 ? "nové soubory" : "nových souborů"} k nahrání · celkem ${fmtB(tot)}` : "";
+      $("up-stare-info").hidden = !files.some((f) => f.stara);
       $("up-go").disabled = busy || !files.length;
     };
     $("up-f").addEventListener("change", (e) => {
-      const add = [...e.target.files].filter((f) => !files.some((x) => fid(x) === fid(f)));
-      files = [...files, ...add].sort((a, b) => a.name.localeCompare(b.name, "cs", { numeric: true }) || a.lastModified - b.lastModified);
+      // soubor, který už je nahraný dřív (stejný název a velikost), se znovu nenahrává
+      const add = [...e.target.files].filter((f) => !files.some((x) => fid(x) === fid(f) || (x.stara && x.name === f.name && x.size === f.size)));
+      const stare = files.filter((f) => f.stara);
+      files = [...stare, ...[...files.filter((f) => !f.stara), ...add].sort((a, b) => a.name.localeCompare(b.name, "cs", { numeric: true }) || a.lastModified - b.lastModified)];
       e.target.value = ""; draw();
     });
     $("up-list").addEventListener("click", (e) => {
@@ -990,6 +996,21 @@
       else { const j = b.dataset.u != null ? i - 1 : i + 1; [files[i], files[j]] = [files[j], files[i]]; }
       draw();
     });
+
+    const nactiStare = async () => {
+      const zapas = $("up-g").value, p = pin || $("up-pin").value.trim();
+      files = files.filter((f) => !f.stara);
+      if (p) {
+        try {
+          const r = await fetch(api + "/api/casti", { method: "POST", headers: { "x-pin": p, "content-type": "application/json" }, body: JSON.stringify({ zapas }) });
+          const j = await r.json();
+          if (r.ok && $("up-g").value === zapas && !busy) files = [...(j.casti || []).map((c) => ({ stara: true, key: c.key, name: c.nazev, size: c.velikost })), ...files];
+        } catch {}
+      }
+      draw();
+    };
+    $("up-g").addEventListener("change", nactiStare);
+    $("up-pin").addEventListener("change", () => { pin = $("up-pin").value.trim(); nactiStare(); });
 
     const call = async (path, body, method = "POST") => {
       const r = await fetch(api + path, { method, headers: { "x-pin": pin, ...(body instanceof Blob ? {} : { "content-type": "application/json" }) }, body: body instanceof Blob ? body : JSON.stringify(body) });
@@ -1014,7 +1035,7 @@
       $("up-out").innerHTML = "";
       try {
         await call("/api/kontrola", {});
-        const m = await call("/api/misto", { velikost: files.reduce((s, f) => s + f.size, 0) });
+        const m = await call("/api/misto", { velikost: files.filter((f) => !f.stara).reduce((s, f) => s + f.size, 0) });
         if (!m.vejde) throw new Error(m.zprava);
       } catch (e) {
         if (e.status === 401) { localStorage.removeItem("nahravani-pin"); $("up-pin-ok").hidden = true; $("up-pin-l").hidden = false; }
@@ -1024,11 +1045,12 @@
       busy = true; draw(); $("up-prog").hidden = false;
       let lock = null;
       try { lock = await navigator.wakeLock?.request("screen"); } catch {}
-      const total = files.reduce((s, f) => s + f.size, 0);
+      const total = files.filter((f) => !f.stara).reduce((s, f) => s + f.size, 0) || 1;
       let doneB = 0, upB = 0; const t0 = Date.now();
       const keys = [];
       try {
         for (const [fi, f] of files.entries()) {
+          if (f.stara) { keys.push(f.key); continue; }
           const R = loadR();
           let st = R[fid(f)];
           if (!st || st.zapas !== zapas) {
@@ -1091,7 +1113,7 @@
         try { await lock?.release(); } catch {}
       }
     });
-    draw();
+    nactiStare();
     fetch(api + "/stav").then((r) => r.json()).then((m) => {
       const el = $("up-misto"); if (!el || m.limit_gb == null) return;
       el.innerHTML = `Úložiště: ${String(m.pouzito_gb).replace(".", ",")} z ${String(m.limit_gb).replace(".", ",")} GB (${m.videi} ${m.videi === 1 ? "zápas" : m.videi >= 2 && m.videi <= 4 ? "zápasy" : "zápasů"}) · celý zápas zabere asi 1,5–2,5 GB`;
