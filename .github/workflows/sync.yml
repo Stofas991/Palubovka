@@ -1,0 +1,45 @@
+# Každý den stáhne rozpis, výsledky a statistiky ze svazu (ČBF) a web znovu nasadí.
+name: Synchronizace s ČBF
+on:
+  schedule:
+    - cron: "17 5,21 * * *"   # 6:17 a 22:17 našeho času (v zimě)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: data-write
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/sync_cbf.py
+      - id: commit
+        name: Uložit změny
+        run: |
+          git config user.name "basket-liga-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Aktualizace dat z ČBF"
+            git pull --rebase
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml

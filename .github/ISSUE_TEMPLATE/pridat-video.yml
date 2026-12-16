@@ -1,0 +1,41 @@
+name: Přidat video k zápasu
+description: Vlož odkazy na YouTube a video se objeví u zápasu na webu.
+title: "Video: "
+labels: ["video"]
+body:
+  - type: input
+    id: zapas
+    attributes:
+      label: Zápas
+      description: Číslo zápasu nebo odkaz (z webu ligy nebo z cz.basketball/zapas/…). Když jdeš přes tlačítko „Přidat video“ na webu, je to vyplněné.
+      placeholder: "553745"
+    validations:
+      required: true
+  - type: textarea
+    id: videa
+    attributes:
+      label: Videa
+      description: Každé video na samostatný řádek. Za odkaz můžeš napsat název části, např. „https://youtu.be/abc123xyz00 1. poločas“.
+      placeholder: |
+        https://youtu.be/xxxxxxxxxxx 1. poločas
+        https://youtu.be/yyyyyyyyyyy 2. poločas
+    validations:
+      required: true
+  - type: textarea
+    id: udalosti
+    attributes:
+      label: Časové značky (nepovinné)
+      description: |
+        Jeden moment na řádek: čas, popis, případně hráč za pomlčkou. Pokud je víc videí, začni číslem části a lomítkem (2/12:30).
+        Příklady: „12:34 trojka – Novák“, „2/5:10 smeč – Dvořák“.
+    validations:
+      required: false
+  - type: dropdown
+    id: rezim
+    attributes:
+      label: Když už u zápasu videa jsou
+      options:
+        - Přidat k existujícím
+        - Nahradit existující
+    validations:
+      required: false

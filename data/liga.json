@@ -1,0 +1,3644 @@
+{
+ "nazev": "1. Brněnská liga",
+ "kategorie": "Muži",
+ "sezona": "2026/27",
+ "soutez": 5394,
+ "faze": 10507,
+ "zapasy": [
+  {
+   "id": "553745",
+   "kolo": 1,
+   "datum": "2026-09-21",
+   "cas": "19:45",
+   "hala": "Hala Univerzity Obrany",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "hoste": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "skore": [
+    82,
+    66
+   ],
+   "ctvrtiny": [
+    [
+     21,
+     24
+    ],
+    [
+     42,
+     36
+    ],
+    [
+     63,
+     55
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553748",
+   "kolo": 1,
+   "datum": "2026-09-21",
+   "cas": "19:47",
+   "hala": "ZŠ Arménská",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "hoste": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "skore": [
+    84,
+    37
+   ],
+   "ctvrtiny": [
+    [
+     22,
+     6
+    ],
+    [
+     36,
+     15
+    ],
+    [
+     59,
+     30
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553750",
+   "kolo": 1,
+   "datum": "2026-09-21",
+   "cas": "20:20",
+   "hala": "SH ZŠ Čejkovická",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "hoste": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "skore": [
+    88,
+    35
+   ],
+   "ctvrtiny": [
+    [
+     26,
+     9
+    ],
+    [
+     47,
+     13
+    ],
+    [
+     70,
+     22
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553747",
+   "kolo": 1,
+   "datum": "2026-09-22",
+   "cas": "20:15",
+   "hala": "Hala VFU Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "hoste": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "skore": [
+    55,
+    61
+   ],
+   "ctvrtiny": [
+    [
+     10,
+     13
+    ],
+    [
+     27,
+     24
+    ],
+    [
+     43,
+     38
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553749",
+   "kolo": 1,
+   "datum": "2026-09-24",
+   "cas": "19:45",
+   "hala": "Tělocvična Purkyňova 2",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "hoste": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "skore": [
+    63,
+    54
+   ],
+   "ctvrtiny": [
+    [
+     15,
+     12
+    ],
+    [
+     34,
+     21
+    ],
+    [
+     48,
+     42
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553746",
+   "kolo": 1,
+   "datum": "2026-09-25",
+   "cas": "19:40",
+   "hala": "Hala Pod Hradem",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "hoste": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "skore": [
+    49,
+    100
+   ],
+   "ctvrtiny": [
+    [
+     10,
+     21
+    ],
+    [
+     21,
+     49
+    ],
+    [
+     31,
+     75
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553755",
+   "kolo": 2,
+   "datum": "2026-09-29",
+   "cas": "20:15",
+   "hala": "Hala VFU Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "hoste": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "skore": [
+    49,
+    75
+   ],
+   "ctvrtiny": [
+    [
+     16,
+     22
+    ],
+    [
+     28,
+     42
+    ],
+    [
+     42,
+     66
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553752",
+   "kolo": 2,
+   "datum": "2026-09-30",
+   "cas": "19:45",
+   "hala": "Sokolovna Židlochovice",
+   "mesto": "Židlochovice",
+   "domaci": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "hoste": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "skore": [
+    68,
+    73
+   ],
+   "ctvrtiny": [
+    [
+     16,
+     21
+    ],
+    [
+     31,
+     37
+    ],
+    [
+     51,
+     54
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553754",
+   "kolo": 2,
+   "datum": "2026-09-30",
+   "cas": "20:15",
+   "hala": "Sportovní hala Sokola Šlapanice",
+   "mesto": "Šlapanice",
+   "domaci": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "hoste": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "skore": [
+    38,
+    79
+   ],
+   "ctvrtiny": [
+    [
+     9,
+     22
+    ],
+    [
+     25,
+     46
+    ],
+    [
+     30,
+     69
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553753",
+   "kolo": 2,
+   "datum": "2026-10-01",
+   "cas": "19:45",
+   "hala": "Tělocvična Purkyňova 2",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "hoste": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "skore": [
+    89,
+    58
+   ],
+   "ctvrtiny": [
+    [
+     15,
+     17
+    ],
+    [
+     33,
+     34
+    ],
+    [
+     58,
+     41
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553751",
+   "kolo": 2,
+   "datum": "2026-10-05",
+   "cas": "19:15",
+   "hala": "SH Tesla Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "hoste": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "skore": [
+    84,
+    55
+   ],
+   "ctvrtiny": [
+    [
+     22,
+     13
+    ],
+    [
+     45,
+     23
+    ],
+    [
+     65,
+     34
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553759",
+   "kolo": 3,
+   "datum": "2026-10-05",
+   "cas": "19:44",
+   "hala": "ZŠ Arménská",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "hoste": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "skore": [
+    73,
+    77
+   ],
+   "ctvrtiny": [
+    [
+     22,
+     26
+    ],
+    [
+     45,
+     48
+    ],
+    [
+     60,
+     62
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553761",
+   "kolo": 3,
+   "datum": "2026-10-05",
+   "cas": "20:20",
+   "hala": "SH ZŠ Čejkovická",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "hoste": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "skore": [
+    73,
+    49
+   ],
+   "ctvrtiny": [
+    [
+     15,
+     11
+    ],
+    [
+     35,
+     27
+    ],
+    [
+     54,
+     40
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553760",
+   "kolo": 3,
+   "datum": "2026-10-08",
+   "cas": "19:45",
+   "hala": "Tělocvična Purkyňova 2",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "hoste": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "skore": [
+    72,
+    59
+   ],
+   "ctvrtiny": [
+    [
+     24,
+     9
+    ],
+    [
+     39,
+     29
+    ],
+    [
+     62,
+     52
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553757",
+   "kolo": 3,
+   "datum": "2026-10-09",
+   "cas": "19:40",
+   "hala": "Hala Pod Hradem",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "hoste": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "skore": [
+    92,
+    85
+   ],
+   "ctvrtiny": [
+    [
+     29,
+     19
+    ],
+    [
+     49,
+     45
+    ],
+    [
+     74,
+     68
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553763",
+   "kolo": 4,
+   "datum": "2026-10-12",
+   "cas": "19:15",
+   "hala": "SH Tesla Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "hoste": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "skore": [
+    75,
+    62
+   ],
+   "ctvrtiny": [
+    [
+     19,
+     21
+    ],
+    [
+     31,
+     31
+    ],
+    [
+     53,
+     43
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553767",
+   "kolo": 4,
+   "datum": "2026-10-12",
+   "cas": "19:45",
+   "hala": "Hala Univerzity Obrany",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "hoste": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "skore": [
+    70,
+    59
+   ],
+   "ctvrtiny": [
+    [
+     21,
+     13
+    ],
+    [
+     34,
+     30
+    ],
+    [
+     49,
+     45
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553764",
+   "kolo": 4,
+   "datum": "2026-10-13",
+   "cas": "19:15",
+   "hala": "Základní škola",
+   "mesto": "Bílovice nad Svitavou",
+   "domaci": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "hoste": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "skore": [
+    79,
+    69
+   ],
+   "ctvrtiny": [
+    [
+     15,
+     21
+    ],
+    [
+     36,
+     36
+    ],
+    [
+     56,
+     53
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553765",
+   "kolo": 4,
+   "datum": "2026-10-14",
+   "cas": "20:15",
+   "hala": "Sportovní hala Sokola Šlapanice",
+   "mesto": "Šlapanice",
+   "domaci": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "hoste": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "skore": [
+    62,
+    95
+   ],
+   "ctvrtiny": [
+    [
+     10,
+     20
+    ],
+    [
+     19,
+     45
+    ],
+    [
+     37,
+     70
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553766",
+   "kolo": 4,
+   "datum": "2026-10-15",
+   "cas": "19:45",
+   "hala": "Tělocvična Purkyňova 2",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "hoste": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "skore": [
+    59,
+    73
+   ],
+   "ctvrtiny": [
+    [
+     12,
+     16
+    ],
+    [
+     27,
+     30
+    ],
+    [
+     37,
+     59
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553762",
+   "kolo": 3,
+   "datum": "2026-10-15",
+   "cas": "20:15",
+   "hala": "SH Rosnička Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "hoste": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "skore": [
+    38,
+    49
+   ],
+   "ctvrtiny": [
+    [
+     13,
+     17
+    ],
+    [
+     19,
+     30
+    ],
+    [
+     26,
+     42
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553772",
+   "kolo": 5,
+   "datum": "2026-10-19",
+   "cas": "20:20",
+   "hala": "SH ZŠ Čejkovická",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "hoste": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "skore": [
+    64,
+    51
+   ],
+   "ctvrtiny": [
+    [
+     15,
+     14
+    ],
+    [
+     24,
+     28
+    ],
+    [
+     47,
+     37
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553769",
+   "kolo": 5,
+   "datum": "2026-10-20",
+   "cas": "20:15",
+   "hala": "Hala VFU Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "hoste": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "skore": [
+    70,
+    85
+   ],
+   "ctvrtiny": [
+    [
+     15,
+     24
+    ],
+    [
+     36,
+     52
+    ],
+    [
+     59,
+     66
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553774",
+   "kolo": 5,
+   "datum": "2026-10-21",
+   "cas": "19:45",
+   "hala": "Sokolovna Židlochovice",
+   "mesto": "Židlochovice",
+   "domaci": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "hoste": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "skore": [
+    59,
+    62
+   ],
+   "ctvrtiny": [
+    [
+     14,
+     15
+    ],
+    [
+     37,
+     29
+    ],
+    [
+     45,
+     40
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553771",
+   "kolo": 5,
+   "datum": "2026-10-22",
+   "cas": "19:45",
+   "hala": "Tělocvična Purkyňova 2",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "hoste": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "skore": [
+    57,
+    85
+   ],
+   "ctvrtiny": [
+    [
+     8,
+     23
+    ],
+    [
+     25,
+     37
+    ],
+    [
+     38,
+     62
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553770",
+   "kolo": 5,
+   "datum": "2026-10-23",
+   "cas": "19:40",
+   "hala": "Hala Pod Hradem",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "hoste": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "skore": [
+    74,
+    58
+   ],
+   "ctvrtiny": [
+    [
+     18,
+     12
+    ],
+    [
+     36,
+     35
+    ],
+    [
+     61,
+     50
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553775",
+   "kolo": 6,
+   "datum": "2026-10-26",
+   "cas": "19:15",
+   "hala": "SH Tesla Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "hoste": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "skore": [
+    53,
+    51
+   ],
+   "ctvrtiny": [
+    [
+     6,
+     13
+    ],
+    [
+     23,
+     24
+    ],
+    [
+     42,
+     33
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553776",
+   "kolo": 6,
+   "datum": "2026-10-26",
+   "cas": "19:30",
+   "hala": "Sokolovna Židlochovice",
+   "mesto": "Židlochovice",
+   "domaci": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "hoste": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "skore": [
+    65,
+    52
+   ],
+   "ctvrtiny": [
+    [
+     18,
+     11
+    ],
+    [
+     37,
+     19
+    ],
+    [
+     55,
+     40
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553778",
+   "kolo": 6,
+   "datum": "2026-10-26",
+   "cas": "19:45",
+   "hala": "Hala Univerzity Obrany",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "hoste": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "skore": [
+    53,
+    79
+   ],
+   "ctvrtiny": [
+    [
+     16,
+     23
+    ],
+    [
+     32,
+     47
+    ],
+    [
+     46,
+     68
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553780",
+   "kolo": 6,
+   "datum": "2026-10-27",
+   "cas": "20:15",
+   "hala": "Hala VFU Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "hoste": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "skore": [
+    44,
+    65
+   ],
+   "ctvrtiny": [
+    [
+     11,
+     18
+    ],
+    [
+     24,
+     35
+    ],
+    [
+     33,
+     50
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553777",
+   "kolo": 6,
+   "datum": "2026-10-29",
+   "cas": "20:15",
+   "hala": "SH Rosnička Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "hoste": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "skore": [
+    40,
+    83
+   ],
+   "ctvrtiny": [
+    [
+     8,
+     26
+    ],
+    [
+     16,
+     37
+    ],
+    [
+     22,
+     60
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553779",
+   "kolo": 6,
+   "datum": "2026-10-30",
+   "cas": null,
+   "hala": "Hala Pod Hradem",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "hoste": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553758",
+   "kolo": 3,
+   "datum": "2026-11-03",
+   "cas": "20:15",
+   "hala": "Hala VFU Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "hoste": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "skore": [
+    48,
+    89
+   ],
+   "ctvrtiny": [
+    [
+     15,
+     30
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     35,
+     71
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553773",
+   "kolo": 5,
+   "datum": "2026-11-05",
+   "cas": "20:15",
+   "hala": "SH Rosnička Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "hoste": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "skore": [
+    45,
+    36
+   ],
+   "ctvrtiny": [
+    [
+     11,
+     10
+    ],
+    [
+     23,
+     10
+    ],
+    [
+     28,
+     21
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553756",
+   "kolo": 2,
+   "datum": "2026-11-06",
+   "cas": "19:40",
+   "hala": "Hala Pod Hradem",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "hoste": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "skore": [
+    73,
+    78
+   ],
+   "ctvrtiny": [
+    [
+     17,
+     27
+    ],
+    [
+     37,
+     40
+    ],
+    [
+     51,
+     63
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553781",
+   "kolo": 7,
+   "datum": "2026-11-09",
+   "cas": "19:48",
+   "hala": "ZŠ Arménská",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "hoste": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "skore": [
+    85,
+    87
+   ],
+   "ctvrtiny": [
+    [
+     20,
+     21
+    ],
+    [
+     39,
+     43
+    ],
+    [
+     65,
+     73
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553786",
+   "kolo": 7,
+   "datum": "2026-11-10",
+   "cas": "19:15",
+   "hala": "Základní škola",
+   "mesto": "Bílovice nad Svitavou",
+   "domaci": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "hoste": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "skore": [
+    68,
+    55
+   ],
+   "ctvrtiny": [
+    [
+     17,
+     16
+    ],
+    [
+     35,
+     28
+    ],
+    [
+     55,
+     41
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553785",
+   "kolo": 7,
+   "datum": "2026-11-11",
+   "cas": "19:45",
+   "hala": "Sokolovna Židlochovice",
+   "mesto": "Židlochovice",
+   "domaci": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "hoste": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "skore": [
+    54,
+    72
+   ],
+   "ctvrtiny": [
+    [
+     16,
+     25
+    ],
+    [
+     35,
+     41
+    ],
+    [
+     44,
+     57
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553782",
+   "kolo": 7,
+   "datum": "2026-11-12",
+   "cas": "19:45",
+   "hala": "Tělocvična Purkyňova 2",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "hoste": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "skore": [
+    57,
+    58
+   ],
+   "ctvrtiny": [
+    [
+     14,
+     11
+    ],
+    [
+     29,
+     32
+    ],
+    [
+     38,
+     53
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553784",
+   "kolo": 7,
+   "datum": "2026-11-12",
+   "cas": "20:15",
+   "hala": "SH Rosnička Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "hoste": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "skore": [
+    50,
+    92
+   ],
+   "ctvrtiny": [
+    [
+     13,
+     18
+    ],
+    [
+     25,
+     44
+    ],
+    [
+     37,
+     74
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553783",
+   "kolo": 7,
+   "datum": "2026-11-13",
+   "cas": "19:40",
+   "hala": "Hala Pod Hradem",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "hoste": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "skore": [
+    78,
+    84
+   ],
+   "ctvrtiny": [
+    [
+     17,
+     23
+    ],
+    [
+     43,
+     39
+    ],
+    [
+     56,
+     64
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553787",
+   "kolo": 8,
+   "datum": "2026-11-16",
+   "cas": "19:15",
+   "hala": "SH Tesla Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "hoste": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "skore": [
+    76,
+    47
+   ],
+   "ctvrtiny": [
+    [
+     18,
+     12
+    ],
+    [
+     39,
+     24
+    ],
+    [
+     61,
+     30
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553791",
+   "kolo": 8,
+   "datum": "2026-11-19",
+   "cas": "19:00",
+   "hala": "Hala VFU Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "hoste": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "skore": [
+    64,
+    84
+   ],
+   "ctvrtiny": [
+    [
+     28,
+     20
+    ],
+    [
+     36,
+     49
+    ],
+    [
+     50,
+     67
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553792",
+   "kolo": 8,
+   "datum": "2026-11-19",
+   "cas": "19:19",
+   "hala": "ZŠ Arménská",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "hoste": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "skore": [
+    89,
+    75
+   ],
+   "ctvrtiny": [
+    [
+     28,
+     20
+    ],
+    [
+     48,
+     37
+    ],
+    [
+     63,
+     61
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553790",
+   "kolo": 8,
+   "datum": "2026-11-20",
+   "cas": "19:30",
+   "hala": "Hala Pod Hradem",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "hoste": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "skore": [
+    85,
+    67
+   ],
+   "ctvrtiny": [
+    [
+     34,
+     20
+    ],
+    [
+     47,
+     35
+    ],
+    [
+     70,
+     51
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553794",
+   "kolo": 9,
+   "datum": "2026-11-23",
+   "cas": "20:20",
+   "hala": "SH ZŠ Čejkovická",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "hoste": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "skore": [
+    82,
+    71
+   ],
+   "ctvrtiny": [
+    [
+     18,
+     16
+    ],
+    [
+     41,
+     45
+    ],
+    [
+     56,
+     57
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553796",
+   "kolo": 9,
+   "datum": "2026-11-25",
+   "cas": "19:45",
+   "hala": "Sokolovna Židlochovice",
+   "mesto": "Židlochovice",
+   "domaci": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "hoste": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "skore": [
+    64,
+    62
+   ],
+   "ctvrtiny": [
+    [
+     10,
+     19
+    ],
+    [
+     22,
+     40
+    ],
+    [
+     41,
+     57
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553798",
+   "kolo": 9,
+   "datum": "2026-11-25",
+   "cas": "20:15",
+   "hala": "Sportovní hala Sokola Šlapanice",
+   "mesto": "Šlapanice",
+   "domaci": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "hoste": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "skore": [
+    73,
+    78
+   ],
+   "ctvrtiny": [
+    [
+     21,
+     24
+    ],
+    [
+     33,
+     46
+    ],
+    [
+     59,
+     65
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553793",
+   "kolo": 9,
+   "datum": "2026-11-26",
+   "cas": "19:45",
+   "hala": "Tělocvična Purkyňova 2",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "hoste": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "skore": [
+    67,
+    74
+   ],
+   "ctvrtiny": [
+    [
+     12,
+     14
+    ],
+    [
+     26,
+     24
+    ],
+    [
+     46,
+     42
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553768",
+   "kolo": 4,
+   "datum": "2026-11-27",
+   "cas": "19:40",
+   "hala": "Hala Pod Hradem",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "hoste": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "skore": [
+    75,
+    46
+   ],
+   "ctvrtiny": [
+    [
+     16,
+     7
+    ],
+    [
+     37,
+     18
+    ],
+    [
+     53,
+     28
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553799",
+   "kolo": 10,
+   "datum": "2026-11-30",
+   "cas": "19:15",
+   "hala": "SH Tesla Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "hoste": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "skore": [
+    53,
+    51
+   ],
+   "ctvrtiny": [
+    [
+     14,
+     8
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     42,
+     40
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553803",
+   "kolo": 10,
+   "datum": "2026-11-30",
+   "cas": "19:48",
+   "hala": "ZŠ Arménská",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "hoste": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "skore": [
+    113,
+    79
+   ],
+   "ctvrtiny": [
+    [
+     22,
+     24
+    ],
+    [
+     51,
+     52
+    ],
+    [
+     81,
+     69
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553802",
+   "kolo": 10,
+   "datum": "2026-12-01",
+   "cas": "20:15",
+   "hala": "Hala VFU Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "hoste": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "skore": [
+    56,
+    58
+   ],
+   "ctvrtiny": [
+    [
+     17,
+     12
+    ],
+    [
+     21,
+     27
+    ],
+    [
+     36,
+     42
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553800",
+   "kolo": 10,
+   "datum": "2026-12-02",
+   "cas": "20:15",
+   "hala": "Sportovní hala Sokola Šlapanice",
+   "mesto": "Šlapanice",
+   "domaci": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "hoste": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "skore": [
+    39,
+    92
+   ],
+   "ctvrtiny": [
+    [
+     9,
+     23
+    ],
+    [
+     20,
+     52
+    ],
+    [
+     30,
+     76
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553804",
+   "kolo": 10,
+   "datum": "2026-12-03",
+   "cas": "19:45",
+   "hala": "Tělocvična Purkyňova 2",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "hoste": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "skore": [
+    65,
+    78
+   ],
+   "ctvrtiny": [
+    [
+     16,
+     20
+    ],
+    [
+     35,
+     39
+    ],
+    [
+     53,
+     64
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553801",
+   "kolo": 10,
+   "datum": "2026-12-04",
+   "cas": "19:40",
+   "hala": "Hala Pod Hradem",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "hoste": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "skore": [
+    86,
+    87
+   ],
+   "ctvrtiny": [
+    [
+     29,
+     17
+    ],
+    [
+     46,
+     42
+    ],
+    [
+     66,
+     62
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553805",
+   "kolo": 11,
+   "datum": "2026-12-07",
+   "cas": "20:20",
+   "hala": "SH ZŠ Čejkovická",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "hoste": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "skore": [
+    86,
+    70
+   ],
+   "ctvrtiny": [
+    [
+     27,
+     15
+    ],
+    [
+     48,
+     37
+    ],
+    [
+     65,
+     51
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553808",
+   "kolo": 11,
+   "datum": "2026-12-08",
+   "cas": "19:15",
+   "hala": "Základní škola",
+   "mesto": "Bílovice nad Svitavou",
+   "domaci": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "hoste": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "skore": [
+    84,
+    44
+   ],
+   "ctvrtiny": [
+    [
+     13,
+     5
+    ],
+    [
+     37,
+     16
+    ],
+    [
+     70,
+     31
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553810",
+   "kolo": 11,
+   "datum": "2026-12-09",
+   "cas": null,
+   "hala": "SH Podolí u Brna",
+   "mesto": "Podolí u Brna",
+   "domaci": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "hoste": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553807",
+   "kolo": 11,
+   "datum": "2026-12-09",
+   "cas": "19:45",
+   "hala": "Sokolovna Židlochovice",
+   "mesto": "Židlochovice",
+   "domaci": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "hoste": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "skore": [
+    80,
+    60
+   ],
+   "ctvrtiny": [
+    [
+     18,
+     12
+    ],
+    [
+     38,
+     23
+    ],
+    [
+     60,
+     39
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553806",
+   "kolo": 11,
+   "datum": "2026-12-10",
+   "cas": "20:15",
+   "hala": "SH Rosnička Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "hoste": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "skore": [
+    70,
+    55
+   ],
+   "ctvrtiny": [
+    [
+     20,
+     12
+    ],
+    [
+     40,
+     23
+    ],
+    [
+     56,
+     43
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553809",
+   "kolo": 11,
+   "datum": "2026-12-11",
+   "cas": "19:40",
+   "hala": "Hala Pod Hradem",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "hoste": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "skore": [
+    97,
+    56
+   ],
+   "ctvrtiny": [
+    [
+     30,
+     16
+    ],
+    [
+     55,
+     23
+    ],
+    [
+     74,
+     40
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553789",
+   "kolo": 8,
+   "datum": "2026-12-14",
+   "cas": "19:45",
+   "hala": "Hala Univerzity Obrany",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "hoste": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "skore": [
+    111,
+    38
+   ],
+   "ctvrtiny": [
+    [
+     24,
+     8
+    ],
+    [
+     51,
+     22
+    ],
+    [
+     82,
+     30
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553788",
+   "kolo": 8,
+   "datum": "2026-12-15",
+   "cas": "19:15",
+   "hala": "Základní škola",
+   "mesto": "Bílovice nad Svitavou",
+   "domaci": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "hoste": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "skore": [
+    67,
+    50
+   ],
+   "ctvrtiny": [
+    [
+     26,
+     15
+    ],
+    [
+     38,
+     22
+    ],
+    [
+     54,
+     39
+    ]
+   ],
+   "live": null
+  },
+  {
+   "id": "553795",
+   "kolo": 9,
+   "datum": "2026-12-17",
+   "cas": "20:15",
+   "hala": "SH Rosnička Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "hoste": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553811",
+   "kolo": 12,
+   "datum": "2027-01-04",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "hoste": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553812",
+   "kolo": 12,
+   "datum": "2027-01-04",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "hoste": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553815",
+   "kolo": 12,
+   "datum": "2027-01-04",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "hoste": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553816",
+   "kolo": 12,
+   "datum": "2027-01-04",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "hoste": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553814",
+   "kolo": 12,
+   "datum": "2027-01-05",
+   "cas": "19:15",
+   "hala": "Základní škola",
+   "mesto": "Bílovice nad Svitavou",
+   "domaci": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "hoste": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553813",
+   "kolo": 12,
+   "datum": "2027-01-06",
+   "cas": "20:15",
+   "hala": "Sportovní hala Sokola Šlapanice",
+   "mesto": "Šlapanice",
+   "domaci": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "hoste": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553817",
+   "kolo": 13,
+   "datum": "2027-01-11",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "hoste": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553820",
+   "kolo": 13,
+   "datum": "2027-01-11",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "hoste": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553821",
+   "kolo": 13,
+   "datum": "2027-01-11",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "hoste": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553822",
+   "kolo": 13,
+   "datum": "2027-01-11",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "hoste": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553818",
+   "kolo": 13,
+   "datum": "2027-01-11",
+   "cas": "20:20",
+   "hala": "SH ZŠ Čejkovická",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "hoste": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553819",
+   "kolo": 13,
+   "datum": "2027-01-12",
+   "cas": "19:15",
+   "hala": "Základní škola",
+   "mesto": "Bílovice nad Svitavou",
+   "domaci": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "hoste": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553823",
+   "kolo": 14,
+   "datum": "2027-01-18",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "hoste": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553824",
+   "kolo": 14,
+   "datum": "2027-01-18",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "hoste": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553825",
+   "kolo": 14,
+   "datum": "2027-01-18",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "hoste": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553828",
+   "kolo": 14,
+   "datum": "2027-01-18",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "hoste": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553827",
+   "kolo": 14,
+   "datum": "2027-01-19",
+   "cas": "19:15",
+   "hala": "Základní škola",
+   "mesto": "Bílovice nad Svitavou",
+   "domaci": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "hoste": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553826",
+   "kolo": 14,
+   "datum": "2027-01-20",
+   "cas": "20:15",
+   "hala": "Sportovní hala Sokola Šlapanice",
+   "mesto": "Šlapanice",
+   "domaci": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "hoste": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553829",
+   "kolo": 15,
+   "datum": "2027-01-25",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "hoste": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553830",
+   "kolo": 15,
+   "datum": "2027-01-25",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "hoste": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553832",
+   "kolo": 15,
+   "datum": "2027-01-25",
+   "cas": null,
+   "hala": "SH Podolí u Brna",
+   "mesto": "Podolí u Brna",
+   "domaci": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "hoste": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553833",
+   "kolo": 15,
+   "datum": "2027-01-25",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "hoste": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553834",
+   "kolo": 15,
+   "datum": "2027-01-25",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "hoste": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553831",
+   "kolo": 15,
+   "datum": "2027-01-25",
+   "cas": "20:20",
+   "hala": "SH ZŠ Čejkovická",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "hoste": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553835",
+   "kolo": 16,
+   "datum": "2027-02-01",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "hoste": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553836",
+   "kolo": 16,
+   "datum": "2027-02-01",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "hoste": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553837",
+   "kolo": 16,
+   "datum": "2027-02-01",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "hoste": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553838",
+   "kolo": 16,
+   "datum": "2027-02-01",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "hoste": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553840",
+   "kolo": 16,
+   "datum": "2027-02-02",
+   "cas": "19:15",
+   "hala": "Základní škola",
+   "mesto": "Bílovice nad Svitavou",
+   "domaci": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "hoste": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553839",
+   "kolo": 16,
+   "datum": "2027-02-03",
+   "cas": "20:15",
+   "hala": "Sportovní hala Sokola Šlapanice",
+   "mesto": "Šlapanice",
+   "domaci": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "hoste": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553843",
+   "kolo": 17,
+   "datum": "2027-02-08",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "hoste": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553846",
+   "kolo": 17,
+   "datum": "2027-02-08",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "hoste": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553844",
+   "kolo": 17,
+   "datum": "2027-02-08",
+   "cas": "20:20",
+   "hala": "SH ZŠ Čejkovická",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "hoste": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553841",
+   "kolo": 17,
+   "datum": "2027-02-09",
+   "cas": "19:15",
+   "hala": "Základní škola",
+   "mesto": "Bílovice nad Svitavou",
+   "domaci": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "hoste": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553842",
+   "kolo": 17,
+   "datum": "2027-02-10",
+   "cas": "20:15",
+   "hala": "Sportovní hala Sokola Šlapanice",
+   "mesto": "Šlapanice",
+   "domaci": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "hoste": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553845",
+   "kolo": 17,
+   "datum": "2027-02-12",
+   "cas": "19:45",
+   "hala": "Tělocvična Purkyňova 2",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "hoste": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553847",
+   "kolo": 18,
+   "datum": "2027-02-15",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "hoste": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553848",
+   "kolo": 18,
+   "datum": "2027-02-15",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "hoste": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553849",
+   "kolo": 18,
+   "datum": "2027-02-15",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "hoste": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553850",
+   "kolo": 18,
+   "datum": "2027-02-15",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "hoste": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553851",
+   "kolo": 18,
+   "datum": "2027-02-15",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "hoste": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553852",
+   "kolo": 18,
+   "datum": "2027-02-17",
+   "cas": "20:15",
+   "hala": "Sportovní hala Sokola Šlapanice",
+   "mesto": "Šlapanice",
+   "domaci": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "hoste": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553855",
+   "kolo": 19,
+   "datum": "2027-02-22",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "hoste": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553856",
+   "kolo": 19,
+   "datum": "2027-02-22",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "hoste": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553853",
+   "kolo": 19,
+   "datum": "2027-02-24",
+   "cas": "20:15",
+   "hala": "Sportovní hala Sokola Šlapanice",
+   "mesto": "Šlapanice",
+   "domaci": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "hoste": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553858",
+   "kolo": 19,
+   "datum": "2027-02-25",
+   "cas": "19:45",
+   "hala": "Tělocvična Purkyňova 2",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "hoste": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553857",
+   "kolo": 19,
+   "datum": "2027-03-01",
+   "cas": "20:20",
+   "hala": "SH ZŠ Čejkovická",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "hoste": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553854",
+   "kolo": 19,
+   "datum": "2027-03-02",
+   "cas": "19:15",
+   "hala": "Základní škola",
+   "mesto": "Bílovice nad Svitavou",
+   "domaci": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "hoste": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553859",
+   "kolo": 20,
+   "datum": "2027-03-08",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "hoste": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553860",
+   "kolo": 20,
+   "datum": "2027-03-08",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "hoste": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553861",
+   "kolo": 20,
+   "datum": "2027-03-08",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "hoste": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553862",
+   "kolo": 20,
+   "datum": "2027-03-08",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "hoste": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553863",
+   "kolo": 20,
+   "datum": "2027-03-08",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "hoste": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553864",
+   "kolo": 20,
+   "datum": "2027-03-08",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "hoste": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553865",
+   "kolo": 21,
+   "datum": "2027-03-15",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "hoste": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553866",
+   "kolo": 21,
+   "datum": "2027-03-15",
+   "cas": null,
+   "hala": "Hala Univerzity Obrany",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "hoste": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553868",
+   "kolo": 21,
+   "datum": "2027-03-15",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "hoste": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553869",
+   "kolo": 21,
+   "datum": "2027-03-15",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "hoste": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553870",
+   "kolo": 21,
+   "datum": "2027-03-15",
+   "cas": "20:20",
+   "hala": "SH ZŠ Čejkovická",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "hoste": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553867",
+   "kolo": 21,
+   "datum": "2027-03-16",
+   "cas": "19:15",
+   "hala": "Základní škola",
+   "mesto": "Bílovice nad Svitavou",
+   "domaci": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "hoste": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553871",
+   "kolo": 22,
+   "datum": "2027-03-22",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "hoste": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553873",
+   "kolo": 22,
+   "datum": "2027-03-22",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
+   },
+   "hoste": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553874",
+   "kolo": 22,
+   "datum": "2027-03-22",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
+   },
+   "hoste": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553875",
+   "kolo": 22,
+   "datum": "2027-03-22",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "12893",
+    "nazev": "Basket Kohouti A"
+   },
+   "hoste": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553876",
+   "kolo": 22,
+   "datum": "2027-03-22",
+   "cas": null,
+   "hala": null,
+   "mesto": null,
+   "domaci": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "hoste": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553872",
+   "kolo": 22,
+   "datum": "2027-03-25",
+   "cas": "19:45",
+   "hala": "Tělocvična Purkyňova 2",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
+   },
+   "hoste": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553797",
+   "kolo": 9,
+   "datum": "2027-11-01",
+   "cas": null,
+   "hala": "Základní škola",
+   "mesto": "Bílovice nad Svitavou",
+   "domaci": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
+   },
+   "hoste": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  }
+ ],
+ "tabulka": [
+  {
+   "poradi": 1,
+   "id": "10081",
+   "nazev": "VSK Mendelu Brno",
+   "z": 11,
+   "v": 11,
+   "p": 0,
+   "dal": 886,
+   "dostal": 666,
+   "body": 22
+  },
+  {
+   "poradi": 2,
+   "id": "14903",
+   "nazev": "TESLA Brno A",
+   "z": 11,
+   "v": 8,
+   "p": 3,
+   "dal": 808,
+   "dostal": 748,
+   "body": 19
+  },
+  {
+   "poradi": 3,
+   "id": "8092",
+   "nazev": "Slovan Černá Pole B",
+   "z": 9,
+   "v": 8,
+   "p": 1,
+   "dal": 752,
+   "dostal": 509,
+   "body": 17
+  },
+  {
+   "poradi": 4,
+   "id": "14901",
+   "nazev": "SK Renocar Podolí",
+   "z": 10,
+   "v": 7,
+   "p": 3,
+   "dal": 710,
+   "dostal": 581,
+   "body": 17
+  },
+  {
+   "poradi": 5,
+   "id": "10078",
+   "nazev": "Slezi Basket",
+   "z": 11,
+   "v": 5,
+   "p": 6,
+   "dal": 836,
+   "dostal": 743,
+   "body": 16
+  },
+  {
+   "poradi": 6,
+   "id": "10506",
+   "nazev": "Basket Bílovice",
+   "z": 10,
+   "v": 6,
+   "p": 4,
+   "dal": 642,
+   "dostal": 662,
+   "body": 16
+  },
+  {
+   "poradi": 7,
+   "id": "10498",
+   "nazev": "Sokol Židlochovice",
+   "z": 11,
+   "v": 5,
+   "p": 6,
+   "dal": 651,
+   "dostal": 724,
+   "body": 16
+  },
+  {
+   "poradi": 8,
+   "id": "10075",
+   "nazev": "VSK Univerzita Brno",
+   "z": 10,
+   "v": 5,
+   "p": 5,
+   "dal": 771,
+   "dostal": 725,
+   "body": 15
+  },
+  {
+   "poradi": 9,
+   "id": "10079",
+   "nazev": "VSK VUT Brno",
+   "z": 10,
+   "v": 3,
+   "p": 7,
+   "dal": 659,
+   "dostal": 698,
+   "body": 13
+  },
+  {
+   "poradi": 10,
+   "id": "10496",
+   "nazev": "SK Žabovřesky C",
+   "z": 10,
+   "v": 2,
+   "p": 8,
+   "dal": 548,
+   "dostal": 764,
+   "body": 12
+  },
+  {
+   "poradi": 11,
+   "id": "12893",
+   "nazev": "Basket Kohouti A",
+   "z": 11,
+   "v": 1,
+   "p": 10,
+   "dal": 578,
+   "dostal": 822,
+   "body": 12
+  },
+  {
+   "poradi": 12,
+   "id": "10076",
+   "nazev": "VSK VETUNI",
+   "z": 10,
+   "v": 1,
+   "p": 9,
+   "dal": 534,
+   "dostal": 733,
+   "body": 11
+  }
+ ],
+ "aktualizovano": "2026-12-16T16:09+00:00"
+}

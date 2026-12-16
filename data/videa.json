@@ -1,0 +1,12 @@
+{
+ "_navod": "Klíč = ID zápasu z ČBF (číslo v adrese cz.basketball/zapas/…). 'videa' = seznam YouTube videí (odkaz nebo ID). 'udalosti' = časové značky; 'video' je pořadí videa od 0, 'cas' ve tvaru m:ss nebo h:mm:ss.",
+ "553745": {
+  "videa": [
+   {"youtube": "https://www.youtube.com/watch?v=M7lc1UVf-VE", "nazev": "Ukázka – 1. poločas"}
+  ],
+  "udalosti": [
+   {"video": 0, "cas": "0:15", "text": "Ukázková značka – koš", "hrac": "Paunović", "body": 3},
+   {"video": 0, "cas": "1:05", "text": "Ukázková značka – koš", "hrac": "Koudelka", "body": 2}
+  ]
+ }
+}

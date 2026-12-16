@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Stáhne rozpis, výsledky, tabulku a statistiky hráčů z veřejných XML exportů ČBF.
+
+Výstup:
+  data/liga.json            – rozpis + tabulka (malý soubor, načítá se hned)
+  data/zapasy/<id>.json     – statistiky hráčů pro odehrané zápasy
+
+Spuštění:  python3 scripts/sync_cbf.py
+Používá jen standardní knihovnu Pythonu.
+"""
+import datetime as dt
+import json
+import pathlib
+import time
+import urllib.request
+import xml.etree.ElementTree as ET
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+GAMES_DIR = DATA / "zapasy"
+CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+
+XML = "https://www.cbf.cz/xml/"
+API = "https://www.cbf.cz/xml/api/"
+UA = "basket-liga-sync/1.0 (+https://github.com)"
+
+# Statistiky hráčů znovu stahujeme ještě tolik dní po zápase (zápis se může opravit).
+REFRESH_DAYS = 14
+
+
+def fetch(url: str, tries: int = 4) -> bytes:
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            if i == tries - 1:
+                raise
+            print(f"  chyba {e!r}, zkouším znovu…")
+            time.sleep(2 ** i)
+    raise RuntimeError("unreachable")
+
+
+def text(el, path, default=None):
+    v = el.findtext(path)
+    return v.strip() if v and v.strip() else default
+
+
+def as_int(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return 0
+
+
+def parse_schedule(xml_bytes: bytes):
+    root = ET.fromstring(xml_bytes)
+    games = []
+    for g in root.findall("game"):
+        teams = {t.get("guest"): t for t in g.findall("team")}
+        home, guest = teams.get("0"), teams.get("1")
+        a = as_int(text(g, "result/score/a"))
+        b = as_int(text(g, "result/score/b"))
+        played = (a + b) > 0
+        gtime = text(g, "gtime")
+        partials = []
+        for p in g.findall("result/partials/partial"):
+            partials.append([as_int(text(p, "a")), as_int(text(p, "b"))])
+        games.append({
+            "id": text(g, "id"),
+            "kolo": as_int(text(g, "round")),
+            "datum": text(g, "gdate"),
+            "cas": None if (not gtime or gtime.startswith("00:00")) else gtime[:5],
+            "hala": text(g, "place"),
+            "mesto": text(g, "city"),
+            "domaci": {"id": text(home, "id"), "nazev": text(home, "name")},
+            "hoste": {"id": text(guest, "id"), "nazev": text(guest, "name")},
+            "skore": [a, b] if played else None,
+            "ctvrtiny": partials if played else [],  # kumulativní stav po 1.–3. čtvrtině
+            "live": text(g, "result/urllive"),
+        })
+    games.sort(key=lambda x: (x["datum"] or "", x["cas"] or "", x["id"]))
+    return games
+
+
+def parse_table(xml_bytes: bytes):
+    root = ET.fromstring(xml_bytes)
+    rows = []
+    for t in root.findall("team"):
+        rows.append({
+            "poradi": as_int(text(t, "pos")),
+            "id": text(t, "id"),
+            "nazev": text(t, "name"),
+            "z": as_int(text(t, "gp")),
+            "v": as_int(text(t, "gw")),
+            "p": as_int(text(t, "gl")),
+            "dal": as_int(text(t, "sp")),
+            "dostal": as_int(text(t, "sm")),
+            "body": as_int(text(t, "pt")),
+        })
+    return rows
+
+
+def parse_box(js: dict):
+    """Zredukuje detail zápasu z API ČBF na to, co web potřebuje (bez kontaktů apod.)."""
+    info = (js.get("gameInfo") or [{}])[0]
+    players = []
+    for p in js.get("playerStats") or []:
+        n = lambda k: as_int(p.get(k))  # noqa: E731
+        players.append({
+            "tym": p.get("IDteam"),
+            "cislo": p.get("number"),
+            "jmeno": f"{p.get('first_name') or ''} {p.get('last_name') or ''}".strip(),
+            "hrac_id": p.get("groupby"),
+            "body": n("PTS"),
+            "tri": n("ZS3P"),
+            "dva": n("ZS2DP") + n("ZS2KP") + n("ZS2PP"),
+            "tv": n("ZS1P"),
+            "tv_pokusy": n("ZS1P") + n("ZS1M"),
+            "fauly": n("ZPF"),
+            "zakladni": p.get("STARTER") == "1",
+        })
+    players.sort(key=lambda x: (-x["body"], x["jmeno"]))
+    return {
+        "id": info.get("IDgame"),
+        "ulice": info.get("street"),
+        "gps": [info.get("lat"), info.get("lon")] if info.get("lat") else None,
+        "rozhodci": [x for x in (
+            " ".join(filter(None, [info.get("u1n1"), info.get("u1n2")])),
+            " ".join(filter(None, [info.get("u2n1"), info.get("u2n2")])),
+            " ".join(filter(None, [info.get("u3n1"), info.get("u3n2")])),
+        ) if x],
+        "hraci": players,
+    }
+
+
+def write_json(path: pathlib.Path, obj) -> bool:
+    new = json.dumps(obj, ensure_ascii=False, indent=1, sort_keys=False) + "\n"
+    if path.exists() and path.read_text(encoding="utf-8") == new:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(new, encoding="utf-8")
+    return True
+
+
+def main():
+    phase = CONFIG["faze"]
+    print(f"Stahuji rozpis fáze {phase}…")
+    games = parse_schedule(fetch(f"{XML}sched.php?p={phase}"))
+    print(f"  {len(games)} zápasů")
+    table = parse_table(fetch(f"{XML}table.php?p={phase}"))
+
+    today = dt.date.today()
+    changed = 0
+    for g in games:
+        if not g["skore"]:
+            continue
+        path = GAMES_DIR / f"{g['id']}.json"
+        age = (today - dt.date.fromisoformat(g["datum"])).days if g["datum"] else 999
+        if path.exists() and age > REFRESH_DAYS:
+            continue
+        print(f"  statistiky zápasu {g['id']}")
+        box = parse_box(json.loads(fetch(f"{API}game.php?json=1&game={g['id']}")))
+        changed += write_json(path, box)
+        time.sleep(0.3)
+
+    liga = {
+        "nazev": CONFIG["nazev"],
+        "kategorie": CONFIG.get("kategorie"),
+        "sezona": CONFIG.get("sezona"),
+        "soutez": CONFIG["soutez"],
+        "faze": phase,
+        "zapasy": games,
+        "tabulka": table,
+    }
+    old = DATA / "liga.json"
+    prev = json.loads(old.read_text(encoding="utf-8")) if old.exists() else {}
+    prev.pop("aktualizovano", None)
+    if prev != liga:
+        liga["aktualizovano"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
+        write_json(old, liga)
+        changed += 1
+    print(f"Hotovo, změněných souborů: {changed}")
+
+
+if __name__ == "__main__":
+    main()

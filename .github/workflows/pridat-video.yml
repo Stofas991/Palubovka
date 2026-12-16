@@ -1,0 +1,53 @@
+# Zpracuje formulář „Přidat video“ (GitHub issue), zapíše video do data/videa.json a web nasadí.
+# Přijímá jen od lidí s přístupem k repozitáři (vlastník a přizvaní spolupracovníci).
+name: Přidat video
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: data-write
+  cancel-in-progress: false
+
+jobs:
+  add:
+    if: contains(github.event.issue.body, '### Videa') && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.add.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: add
+        name: Zapsat video
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python3 scripts/pridat_video.py
+      - name: Uložit a uzavřít
+        if: steps.add.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          ZAPAS: ${{ steps.add.outputs.zapas }}
+        run: |
+          git config user.name "basket-liga-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/videa.json
+          git diff --cached --quiet || { git commit -m "Video k zápasu $ZAPAS (#$ISSUE)"; git pull --rebase; git push; }
+          gh issue close "$ISSUE" --comment "Hotovo ✅ Video je přidané u zápasu, na webu se objeví do pár minut."
+      - name: Nahlásit chybu
+        if: steps.add.outputs.ok != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          ERR: ${{ steps.add.outputs.error }}
+        run: gh issue comment "$ISSUE" --body "Nepodařilo se přidat video: $ERR. Uprav prosím formulář (Edit) a zkusím to znovu."
+  deploy:
+    needs: add
+    if: needs.add.outputs.ok == 'true'
+    uses: ./.github/workflows/deploy.yml
