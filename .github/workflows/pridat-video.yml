@@ -46,7 +46,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event.issue.number }}
           ERR: ${{ steps.add.outputs.error }}
-        run: gh issue comment "$ISSUE" --body "Nepodařilo se přidat video: $ERR. Uprav prosím formulář (Edit) a zkusím to znovu."
+        run: |
+          gh issue comment "$ISSUE" --body "Nepodařilo se přidat video: $ERR. Uprav prosím formulář (Edit) a zkusím to znovu."
   deploy:
     needs: add
     if: needs.add.outputs.ok == 'true'
