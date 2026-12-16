@@ -1,8 +1,11 @@
 {
+  "aplikace": "Palubovka",
+  "tym_nazev": "Basket Bílovice",
   "nazev": "1. Brněnská liga",
   "kategorie": "Muži",
   "sezona": "2026/27",
   "soutez": 5394,
   "faze": 10507,
-  "github_repo": "VLASTNIK/basket-liga"
+  "github_repo": "Stofas991/Palubovka",
+  "vychozi_tym": "10506"
 }

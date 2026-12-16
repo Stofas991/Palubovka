@@ -1,6 +1,6 @@
 {
-  "name": "Basket liga – zápasy a videa",
-  "short_name": "Basket liga",
+  "name": "Palubovka – zápasy a videa",
+  "short_name": "Palubovka",
   "lang": "cs",
   "start_url": "./",
   "scope": "./",
@@ -8,8 +8,20 @@
   "background_color": "#f5f4f1",
   "theme_color": "#e8622a",
   "icons": [
-    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml"}
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }

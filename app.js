@@ -1,4 +1,4 @@
-/* Basket liga – jednoduchá webová aplikace bez build kroku.
+/* Palubovka – jednoduchá webová aplikace bez build kroku.
  * Data: data/liga.json (rozpis + tabulka, ze svazu ČBF), data/zapasy/<id>.json (statistiky),
  *       data/videa.json (odkazy na YouTube a časové značky), config.json.
  */
@@ -18,7 +18,7 @@
   const fmtDay = (d) => { const x = parseDate(d); return `${DNY[x.getDay()]} ${x.getDate()}. ${MES[x.getMonth()]}${x.getFullYear() !== new Date().getFullYear() ? " " + x.getFullYear() : ""}`; };
   const fmtShort = (d) => { const x = parseDate(d); return `${x.getDate()}. ${x.getMonth() + 1}.`; };
   const todayStr = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; };
-  const myTeam = () => localStorage.getItem(LS_TEAM) || "";
+  const myTeam = () => localStorage.getItem(LS_TEAM) ?? (state.config.vychozi_tym || "");
 
   function ytId(s) {
     if (!s) return null;
@@ -325,9 +325,10 @@
         getJSON("config.json").catch(() => ({})),
       ]);
       state.liga = liga; state.videa = videa; state.config = config;
-      document.getElementById("liga-nazev").textContent = liga.nazev;
-      document.getElementById("liga-sezona").textContent = [liga.kategorie, liga.sezona].filter(Boolean).join(" · ");
-      document.title = `${liga.nazev} – zápasy a videa`;
+      const appName = config.aplikace || liga.nazev;
+      document.getElementById("liga-nazev").textContent = appName;
+      document.getElementById("liga-sezona").textContent = [config.tym_nazev, liga.nazev, liga.sezona].filter(Boolean).join(" · ");
+      document.title = `${appName} – zápasy a videa`;
       window.addEventListener("hashchange", route);
       route();
     } catch (e) {

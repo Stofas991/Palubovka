@@ -1,6 +1,6 @@
-# Basket liga – zápasy a videa
+# Palubovka
 
-Mobilní web s rozpisem, výsledky, tabulkou a **videi ze zápasů** naší ligy
+Zápasy a videa **Basket Bílovice**. Mobilní web s rozpisem, výsledky, tabulkou a **videi ze zápasů** naší ligy
 (1. Brněnská liga mužů 2026/27). Rozpis a statistiky se samy stahují ze
 svazu (ČBF / cz.basketball), videa jsou neveřejná na YouTube.
 
@@ -33,8 +33,7 @@ Kousky spojí bez přepočítávání: je to rychlé a bez ztráty kvality. Pot�
 
 1. *Settings → Pages → Build and deployment → Source:* **GitHub Actions**.
 2. *Settings → Actions → General → Workflow permissions:* **Read and write permissions**.
-3. V `config.json` vyplň `github_repo` (např. `muj-ucet/basket-liga`), aby fungovalo tlačítko „Přidat video“.
-4. Web pak běží na `https://<muj-ucet>.github.io/basket-liga/`.
+3. Web pak běží na `https://stofas991.github.io/Palubovka/`.
 
 ## Jiná soutěž / další sezóna
 

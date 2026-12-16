@@ -1,6 +1,6 @@
 // Jednoduchý service worker: aplikace funguje i při slabém signálu v hale.
 // Data (JSON) se berou nejdřív ze sítě, při výpadku z mezipaměti.
-const CACHE = "basket-liga-v1";
+const CACHE = "palubovka-v1";
 const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "assets/icon.svg"];
 
 self.addEventListener("install", (e) => {
