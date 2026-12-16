@@ -129,7 +129,7 @@ jobs:
                   s3.put_object(Bucket=b, Key=fk, Body=json.dumps(e).encode(), ContentType="application/json")
                   print("pokus", e["pokusy"])
               except Exception as ex:
-                  print("fronta:", ex)
+                  print(f"::error title=Fronta::{type(ex).__name__}: {ex}")
           PY
   deploy:
     needs: zpracovat

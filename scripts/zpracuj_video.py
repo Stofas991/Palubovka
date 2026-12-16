@@ -680,4 +680,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:  # chyba viditelná i v přehledu běhu na GitHubu
+        msg = f"{type(e).__name__}: {e}".replace("\n", " ")[:600]
+        print(f"::error title=Zpracování videa selhalo::{msg}", flush=True)
+        raise
