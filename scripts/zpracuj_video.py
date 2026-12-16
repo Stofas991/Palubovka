@@ -402,7 +402,7 @@ def ulozit_trenink(prace, gid, video_key, sheets, kand, akce, loc, bez_r2):
     """Uloží výřezy (přehledové listy celého zápasu + detail každé označené chvíle) do R2
     pod trenink/<zápas>/<video>/. Podle nich a potvrzených akcí se dá AI později doučit,
     i když se samotné video smaže."""
-    prefix = f"trenink/{gid}/{os.path.basename(video_key).rsplit('.', 1)[0]}"
+    prefix = f"{'test/' if video_key.startswith('test/') else ''}trenink/{gid}/{os.path.basename(video_key).rsplit('.', 1)[0]}"
     index = {
         "zapas": gid, "video": video_key, "fps_listy": FPS_LIST, "fps_detail": FPS_DET,
         "listy": [{"soubor": os.path.basename(x["soubor"]), "dlazdice": x["dlazdice"]} for x in sheets],
@@ -576,6 +576,7 @@ def main():
     ap.add_argument("--prace", default="prace")
     ap.add_argument("--bez-ai", action="store_true")
     ap.add_argument("--bez-r2", action="store_true")
+    ap.add_argument("--test", action="store_true", help="zkušební běh: ukládá pod test/, na web nic")
     ap.add_argument("--zapsat", help="jen zapsat hotový výsledek (JSON) do data/")
     ap.add_argument("--hotove-video", help="přeskočit spojování (pro testy)")
     a = ap.parse_args()
@@ -615,7 +616,7 @@ def main():
     log(f"hotové video: {delka / 60:.1f} min, {os.path.getsize(video) / 1e9:.2f} GB")
 
     # 2. nahrát do R2
-    key = f"zapasy/{a.zapas}/zapas-{a.zapas}-{int(time.time())}.mp4"
+    key = f"{'test/' if a.test else ''}zapasy/{a.zapas}/zapas-{a.zapas}-{int(time.time())}.mp4"
     url = f"{cfg.get('video_api', '').rstrip('/')}/v/{key}"
     if not a.bez_r2:
         from boto3.s3.transfer import TransferConfig

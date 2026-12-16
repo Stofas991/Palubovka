@@ -31,6 +31,7 @@ jobs:
     outputs:
       zapas: ${{ steps.f.outputs.zapas }}
       klice: ${{ steps.f.outputs.klice }}
+      test: ${{ steps.f.outputs.test }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,17 +44,17 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, re, urllib.request
-          z, k = os.environ.get("ZAPAS", ""), os.environ.get("KLICE", "")
+          z, k, test = os.environ.get("ZAPAS", ""), os.environ.get("KLICE", ""), False
           if not z:
               api = json.load(open("config.json")).get("video_api", "")
               if api:
                   q = json.load(urllib.request.urlopen(api.rstrip("/") + "/fronta", timeout=30))
                   if q:
-                      z, k = q[0]["zapas"], q[0]["klice"]
+                      z, k, test = q[0]["zapas"], q[0]["klice"], bool(q[0].get("test"))
           ok = re.fullmatch(r"\d+", z or "") and all(re.fullmatch(r"syrove/\d+/[\w.-]+", x) for x in k.split(","))
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               if ok:
-                  f.write(f"zapas={z}\nklice={k}\n")
+                  f.write(f"zapas={z}\nklice={k}\ntest={'1' if test else ''}\n")
           print("ke zpracování:", z if ok else "nic")
           PY
   zpracovat:
@@ -66,6 +67,7 @@ jobs:
     env:
       ZAPAS: ${{ needs.fronta.outputs.zapas }}
       KLICE: ${{ needs.fronta.outputs.klice }}
+      TEST: ${{ needs.fronta.outputs.test }}
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID || 'fb6b5c487b6865d086e1601de5020a6f' }}
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -87,9 +89,10 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q anthropic opencv-python-headless numpy boto3
       - name: Zpracovat
-        run: python3 scripts/zpracuj_video.py --zapas "$ZAPAS" --klice "$KLICE" --prace prace
+        run: python3 scripts/zpracuj_video.py --zapas "$ZAPAS" --klice "$KLICE" --prace prace ${TEST:+--test}
       - name: Zapsat na web
         id: zapis
+        if: env.TEST != '1'
         run: |
           git config user.name "basket-liga-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
