@@ -70,29 +70,37 @@ def r2():
 
 
 # ---------- 1. spojení ----------
-def spoj(vstupy, vystup):
-    """Spojí části do jednoho MP4 (H.264, max 1080p, rychlé přetáčení na webu)."""
+def spoj(vstupy, vystup, od=0.0, trvani=None):
+    """Spojí části do jednoho MP4 (H.264, max 1080p, rychlé přetáčení na webu).
+    S od/trvani převede jen úsek (pro souběžné zpracování po částech)."""
     seznam = vystup + ".txt"
     with open(seznam, "w") as f:
         for p in vstupy:
             f.write("file '%s'\n" % os.path.abspath(p).replace("'", "'\\''"))
-    delky = [float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip() or 0) for p in vstupy]
+    delky = [delka_souboru(p) for p in vstupy]
     log("části:", ", ".join(f"{d / 60:.1f} min" for d in delky))
+    vyber_in = ["-ss", f"{od:.3f}"] if od > 0 else []
+    vyber_out = ["-t", f"{trvani:.3f}"] if trvani else []
     # concat demuxer předpokládá stejné parametry částí (z jednoho telefonu ano);
     # jinak se použije pomalejší concat filtr
     zaklad = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning", "-stats"]
     kod = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-r", "30",
            "-c:a", "aac", "-b:a", "128k", "-ac", "2", "-movflags", "+faststart"]
     scale = "scale=-2:'min(1080,ih)'"
-    r = subprocess.run(zaklad + ["-f", "concat", "-safe", "0", "-i", seznam, "-vf", scale] + kod + [vystup])
+    r = subprocess.run(zaklad + vyber_in + ["-f", "concat", "-safe", "0", "-i", seznam, "-vf", scale] + kod + vyber_out + [vystup])
     if r.returncode != 0:
         log("concat demuxer selhal, zkouším concat filtr")
         ins = sum([["-i", p] for p in vstupy], [])
         n = len(vstupy)
         flt = "".join(f"[{i}:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30[v{i}];[{i}:a]aresample=48000[a{i}];" for i in range(n))
         flt += "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
-        subprocess.run(zaklad + ins + ["-filter_complex", flt, "-map", "[v]", "-map", "[a]"] + kod + [vystup], check=True)
+        subprocess.run(zaklad + ins + ["-filter_complex", flt, "-map", "[v]", "-map", "[a]"] + kod
+                       + (["-ss", f"{od:.3f}"] if od > 0 else []) + vyber_out + [vystup], check=True)
     return delky
+
+
+def delka_souboru(p):
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip() or 0)
 
 
 # ---------- 3. koše ----------
@@ -229,7 +237,7 @@ def mrizka(tiles, cols, ts):
 
 
 # ---------- 4. přehledové listy ----------
-def listy(video, loc, outdir):
+def listy(video, loc, outdir, predpona="l"):
     os.makedirs(outdir, exist_ok=True)
     loc_t = np.array(sorted(loc))
     kose = sorted({k for v in loc.values() for k in v})
@@ -242,7 +250,7 @@ def listy(video, loc, outdir):
         nonlocal tiles, meta
         if not tiles:
             return
-        p = os.path.join(outdir, f"l_{len(sheets):03d}.jpg")
+        p = os.path.join(outdir, f"{predpona}_{len(sheets):03d}.jpg")
         cv2.imwrite(p, mrizka(tiles, COLS, TS), [cv2.IMWRITE_JPEG_QUALITY, 85])
         sheets.append({"soubor": p, "dlazdice": meta})
         tiles, meta = [], []
@@ -557,6 +565,97 @@ def auto_reference(video, delka, ref_dir):
     return len(items)
 
 
+# ---------- souběžné zpracování po úsecích ----------
+def klice_casti(a):
+    keys = [k for k in a.klice.split(",") if k]
+    for k in keys:
+        if not re.fullmatch(rf"syrove/{a.zapas}/[\w.-]+", k):
+            sys.exit(f"podezřelý klíč {k}")
+    if not keys:
+        sys.exit("žádné části videa")
+    return keys
+
+
+def zpracuj_usek(a, g):
+    """Jeden z N souběžných běhů: převede svůj úsek zápasu a najde v něm koše + připraví listy.
+    Stáhne jen ty části videa, které do úseku zasahují."""
+    k, n = (int(x) for x in a.usek.split("/"))
+    os.makedirs(a.prace, exist_ok=True)
+    lokal = {}
+    if a.soubory:  # zkouška bez R2
+        keys, delky = a.soubory, [delka_souboru(x) for x in a.soubory]
+    else:
+        keys, s3, b = klice_casti(a), r2(), os.environ["R2_BUCKET"]
+        try:  # délky částí z hlavičky přímo v R2 (stahovat celé není potřeba)
+            delky = [delka_souboru(s3.generate_presigned_url("get_object", Params={"Bucket": b, "Key": x}, ExpiresIn=3600)) for x in keys]
+        except Exception as e:
+            log("délky z R2 nezjištěny, stahuji vše:", repr(e))
+            delky = None
+
+    def stahni(i):
+        if a.soubory:
+            return keys[i]
+        if i not in lokal:
+            lokal[i] = os.path.join(a.prace, f"cast{i}.mp4")
+            log("stahuji", keys[i])
+            s3.download_file(b, keys[i], lokal[i])
+        return lokal[i]
+    if delky is None:
+        delky = [delka_souboru(stahni(i)) for i in range(len(keys))]
+    zac = [sum(delky[:i]) for i in range(len(keys))]
+    D = sum(delky)
+    t0, t1 = D * k / n, D * (k + 1) / n
+    pouzit = [i for i in range(len(keys)) if zac[i] < t1 and zac[i] + delky[i] > t0] or [len(keys) - 1]
+    with cf.ThreadPoolExecutor(4) as ex:
+        casti = list(ex.map(stahni, pouzit))
+    log(f"úsek {k + 1}/{n}: {t0 / 60:.1f}–{t1 / 60:.1f} min z {D / 60:.1f} min")
+    video = os.path.join(a.prace, "usek.mp4")
+    spoj(casti, video, od=t0 - zac[pouzit[0]], trvani=None if k == n - 1 else t1 - t0)
+    for p in lokal.values():
+        os.remove(p)
+    delka = delka_souboru(video)
+    info = {"k": k, "n": n, "delka": delka, "loc": None, "listy": []}
+    hala = slug(f"{g.get('hala') or ''} {g.get('mesto') or ''}")
+    ref_dir = os.path.join(ROOT, "haly", hala)
+    if os.path.exists(os.path.join(ref_dir, "ref.json")):
+        log("hledám koše v hale", hala)
+        loc = lokalizuj(video, ref_dir, delka, os.cpu_count() or 2)
+        sheets = listy(video, loc, os.path.join(a.prace, "listy"), predpona=f"l{k}")
+        info["loc"] = {str(t): v for t, v in loc.items()}
+        info["listy"] = [{"soubor": os.path.basename(x["soubor"]), "dlazdice": x["dlazdice"]} for x in sheets]
+    else:
+        log("hala", hala, "nemá reference – koše se najdou až po spojení")
+    json.dump(info, open(os.path.join(a.prace, "usek.json"), "w"))
+
+
+def spoj_useky(adr, prace):
+    """Slepí převedené úseky bez nového převodu a sloučí jejich nálezy (časy posune)."""
+    dirs = sorted((d for d in os.listdir(adr) if os.path.exists(os.path.join(adr, d, "usek.json"))),
+                  key=lambda d: json.load(open(os.path.join(adr, d, "usek.json")))["k"])
+    infos = [json.load(open(os.path.join(adr, d, "usek.json"))) for d in dirs]
+    if not infos or len(infos) != infos[0]["n"]:
+        sys.exit(f"chybí úseky: mám {len(infos)} z {infos[0]['n'] if infos else '?'}")
+    video = os.path.join(prace, "zapas.mp4")
+    seznam = video + ".txt"
+    with open(seznam, "w") as f:
+        for d in dirs:
+            f.write("file '%s'\n" % os.path.abspath(os.path.join(adr, d, "usek.mp4")).replace("'", "'\\''"))
+    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning", "-f", "concat", "-safe", "0", "-i", seznam,
+                    "-c", "copy", "-movflags", "+faststart", video], check=True)
+    if any(i["loc"] is None for i in infos):
+        return video, None, None
+    loc, sheets, off = {}, [], 0.0
+    for d, i in zip(dirs, infos):
+        for t, v in i["loc"].items():
+            loc[round(float(t) + off, 3)] = v
+        for x in i["listy"]:
+            sheets.append({"soubor": os.path.join(adr, d, "listy", x["soubor"]),
+                           "dlazdice": [dict(m, t=round(m["t"] + off, 2)) for m in x["dlazdice"]]})
+        off += i["delka"]
+    log(f"spojeno {len(infos)} úseků, přehledových listů: {len(sheets)}")
+    return video, loc, sheets
+
+
 # ---------- zápis na web ----------
 def zapis(vysledek):
     gid = vysledek["zapas"]
@@ -590,6 +689,8 @@ def main():
     ap.add_argument("--test", action="store_true", help="zkušební běh: ukládá pod test/, na web nic")
     ap.add_argument("--zapsat", help="jen zapsat hotový výsledek (JSON) do data/")
     ap.add_argument("--hotove-video", help="přeskočit spojování (pro testy)")
+    ap.add_argument("--usek", help="K/N: zpracovat jen K-tý z N úseků (souběžné běhy)")
+    ap.add_argument("--useky", help="složka s hotovými úseky: slepit je a dokončit (AI, zápis)")
     a = ap.parse_args()
     if a.zapsat:
         return zapis(json.load(open(a.zapsat)))
@@ -601,10 +702,16 @@ def main():
         sys.exit(f"zápas {a.zapas} není v data/liga.json")
     cfg = json.load(open(os.path.join(ROOT, "config.json")))
     os.makedirs(a.prace, exist_ok=True)
-    t_start = time.time()
+    t_start = float(os.environ.get("ZACATEK") or time.time())  # u souběžného běhu čas od začátku celého zpracování
+    if a.usek:
+        return zpracuj_usek(a, g)
+    loc = sheets = None
 
     # 1. stáhnout a spojit
-    if a.soubory or a.hotove_video:
+    if a.useky:
+        casti = []
+        video, loc, sheets = spoj_useky(a.useky, a.prace)
+    elif a.soubory or a.hotove_video:
         casti = a.soubory or [a.hotove_video]
     else:
         s3, casti = r2(), []
@@ -615,12 +722,14 @@ def main():
             log("stahuji", k)
             s3.download_file(os.environ["R2_BUCKET"], k, p)
             casti.append(p)
-    if not casti:
+    if not casti and not a.useky:
         sys.exit("žádné části videa")
-    video = os.path.join(a.prace, "zapas.mp4")
-    if a.hotove_video:
+    if a.useky:
+        pass
+    elif a.hotove_video:
         video = a.hotove_video
     else:
+        video = os.path.join(a.prace, "zapas.mp4")
         log("spojuji", len(casti), "částí")
         spoj(casti, video)
     delka = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]).strip())
@@ -639,18 +748,19 @@ def main():
     akce = None
     modely = f"{MODEL_HLEDANI} + {MODEL_KONTROLA}"
     try:
-        hala = slug(f"{g.get('hala') or ''} {g.get('mesto') or ''}")
-        ref_dir = os.path.join(ROOT, "haly", hala)
-        if not os.path.exists(os.path.join(ref_dir, "ref.json")):
-            if a.bez_ai:
-                raise RuntimeError(f"hala {hala} nemá reference a AI je vypnutá")
-            log("neznámá hala", hala, "– koše označí AI")
-            if not auto_reference(video, delka, ref_dir):
-                raise RuntimeError("AI nenašla koše")
-        log("hledám koše v hale", hala)
-        loc = lokalizuj(video, ref_dir, delka, os.cpu_count() or 2)
+        if loc is None:
+            hala = slug(f"{g.get('hala') or ''} {g.get('mesto') or ''}")
+            ref_dir = os.path.join(ROOT, "haly", hala)
+            if not os.path.exists(os.path.join(ref_dir, "ref.json")):
+                if a.bez_ai:
+                    raise RuntimeError(f"hala {hala} nemá reference a AI je vypnutá")
+                log("neznámá hala", hala, "– koše označí AI")
+                if not auto_reference(video, delka, ref_dir):
+                    raise RuntimeError("AI nenašla koše")
+            log("hledám koše v hale", hala)
+            loc = lokalizuj(video, ref_dir, delka, os.cpu_count() or 2)
+            sheets = listy(video, loc, os.path.join(a.prace, "listy"))
         json.dump(loc, open(os.path.join(a.prace, "kose.json"), "w"))
-        sheets = listy(video, loc, os.path.join(a.prace, "listy"))
         if a.bez_ai:
             log("AI vypnutá – končím po přípravě listů")
         else:

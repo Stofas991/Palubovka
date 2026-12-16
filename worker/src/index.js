@@ -77,8 +77,10 @@ async function api(req, env, url) {
     const klice = (b.klice || []).map(klic);
     if (!klice.length || klice.length > 20) throw chyba("Chybí nahrané části", 400);
     for (const k of klice) if (!k.startsWith(`syrove/${zapas}/`) || !(await env.VIDEA.head(k))) throw chyba(`Soubor ${k} nenalezen`, 400);
-    // zápas se zařadí do fronty; GitHub Action ji kontroluje každých 15 minut
-    await env.VIDEA.put(`fronta/${zapas}.json`, JSON.stringify({ zapas, klice: klice.join(","), cas: new Date().toISOString(), pokusy: 0 }),
+    // zápas se zařadí do fronty; GitHub Action ji kontroluje každých 5 minut
+    // test: zpracuje se celé, ale výsledek se uloží jen pod test/ a na web nepůjde
+    const test = b.test === true;
+    await env.VIDEA.put(`fronta/${zapas}.json`, JSON.stringify({ zapas, klice: klice.join(","), cas: new Date().toISOString(), pokusy: 0, ...(test ? { test } : {}) }),
       { httpMetadata: { contentType: "application/json" } });
     const sledovat = `https://github.com/${env.GH_REPO}/actions/workflows/zpracovat-video.yml`;
     if (!env.GH_TOKEN) return { ok: true, fronta: true, sledovat };
@@ -90,7 +92,7 @@ async function api(req, env, url) {
         accept: "application/vnd.github+json",
         "user-agent": "palubovka-video",
       },
-      body: JSON.stringify({ event_type: "zpracovat-video", client_payload: { zapas, klice: klice.join(",") } }),
+      body: JSON.stringify({ event_type: "zpracovat-video", client_payload: { zapas, klice: klice.join(","), test } }),
     });
     return { ok: true, fronta: true, hned: r.ok, sledovat };
   }

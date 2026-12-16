@@ -1,5 +1,7 @@
 # Zpracuje video nahrané z webu (stránka „Nahrát video“): spojí části, najde střely (AI)
-# a výsledek zapíše na web. Každých 15 minut se podívá do fronty nahraných videí
+# a výsledek zapíše na web. Zápas se rozdělí na 6 úseků, které se převádějí souběžně
+# (každý na vlastním počítači), pak se slepí bez dalšího převodu – stejný výsledek, ~4× rychleji.
+# Každých 5 minut se podívá do fronty nahraných videí
 # (Cloudflare Worker /fronta); jde spustit i ručně (Actions → Zpracovat video → Run workflow).
 name: Zpracovat video
 on:
@@ -32,6 +34,7 @@ jobs:
       zapas: ${{ steps.f.outputs.zapas }}
       klice: ${{ steps.f.outputs.klice }}
       test: ${{ steps.f.outputs.test }}
+      zacatek: ${{ steps.f.outputs.zacatek }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,10 +44,11 @@ jobs:
         env:
           ZAPAS: ${{ github.event.client_payload.zapas || inputs.zapas }}
           KLICE: ${{ github.event.client_payload.klice || inputs.klice }}
+          TEST: ${{ github.event.client_payload.test && '1' || '' }}
         run: |
           python3 - <<'PY'
-          import json, os, re, urllib.request
-          z, k, test = os.environ.get("ZAPAS", ""), os.environ.get("KLICE", ""), False
+          import json, os, re, time, urllib.request
+          z, k, test = os.environ.get("ZAPAS", ""), os.environ.get("KLICE", ""), os.environ.get("TEST") == "1"
           if not z:
               api = json.load(open("config.json")).get("video_api", "")
               if api:
@@ -55,20 +59,51 @@ jobs:
           ok = re.fullmatch(r"\d+", z or "") and all(re.fullmatch(r"syrove/\d+/[\w.-]+", x) for x in k.split(","))
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               if ok:
-                  f.write(f"zapas={z}\nklice={k}\ntest={'1' if test else ''}\n")
+                  f.write(f"zapas={z}\nklice={k}\ntest={'1' if test else ''}\nzacatek={int(time.time())}\n")
           print("ke zpracování:", z if ok else "nic")
           PY
-  zpracovat:
+  useky:
     needs: fronta
     if: needs.fronta.outputs.zapas != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        k: [0, 1, 2, 3, 4, 5]
+    env:
+      ZAPAS: ${{ needs.fronta.outputs.zapas }}
+      KLICE: ${{ needs.fronta.outputs.klice }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID || 'fb6b5c487b6865d086e1601de5020a6f' }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET || 'palubovka-videa' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Nástroje
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q opencv-python-headless numpy boto3
+      - name: Převést úsek a najít koše
+        run: python3 scripts/zpracuj_video.py --zapas "$ZAPAS" --klice "$KLICE" --usek "${{ matrix.k }}/6" --prace usek
+      - uses: actions/upload-artifact@v4
+        with:
+          name: usek_${{ matrix.k }}
+          path: usek/
+          retention-days: 1
+          compression-level: 0
+  zpracovat:
+    needs: [fronta, useky]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
     outputs:
       ok: ${{ steps.zapis.outputs.ok }}
     env:
       ZAPAS: ${{ needs.fronta.outputs.zapas }}
-      KLICE: ${{ needs.fronta.outputs.klice }}
       TEST: ${{ needs.fronta.outputs.test }}
+      ZACATEK: ${{ needs.fronta.outputs.zacatek }}
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID || 'fb6b5c487b6865d086e1601de5020a6f' }}
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -89,8 +124,12 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q anthropic opencv-python-headless numpy boto3
-      - name: Zpracovat
-        run: python3 scripts/zpracuj_video.py --zapas "$ZAPAS" --klice "$KLICE" --prace prace ${TEST:+--test}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: usek_*
+          path: useky
+      - name: Spojit a najít akce
+        run: python3 scripts/zpracuj_video.py --zapas "$ZAPAS" --useky useky --prace prace ${TEST:+--test}
       - name: Zapsat na web
         id: zapis
         if: env.TEST != '1'
@@ -106,11 +145,25 @@ jobs:
             git reset -q --hard origin/main; sleep 5
           done
           echo "ok=true" >> "$GITHUB_OUTPUT"
+  uklid:
+    needs: [fronta, useky, zpracovat]
+    if: always() && needs.fronta.outputs.zapas != ''
+    runs-on: ubuntu-latest
+    env:
+      ZAPAS: ${{ needs.fronta.outputs.zapas }}
+      KLICE: ${{ needs.fronta.outputs.klice }}
+      VYSLEDEK: ${{ needs.zpracovat.result }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID || 'fb6b5c487b6865d086e1601de5020a6f' }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET || 'palubovka-videa' }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Uklidit frontu
-        if: always()
-        env:
-          VYSLEDEK: ${{ job.status }}
         run: |
+          pip install -q boto3
           python3 - <<'PY'
           import json, os, boto3
           s3 = boto3.client("s3", region_name="auto", endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com",
