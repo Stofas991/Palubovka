@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.pokus1.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,5 +35,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # GitHub občas nahraný balíček hned nenajde („No artifacts named github-pages“) –
+      # pak se po chvíli zkusí nasadit znovu
+      - id: pokus1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.pokus1.outcome == 'failure'
+        run: sleep 30
       - id: deployment
+        if: steps.pokus1.outcome == 'failure'
         uses: actions/deploy-pages@v4
