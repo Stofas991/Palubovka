@@ -302,3 +302,15 @@
 .beta .leaders li.me a { background: var(--accent-soft); }
 .b-rank td.x { white-space: nowrap; }
 .b-more[hidden] { display: none; } .b-list > .b-full { margin-top: 0; }
+/* graf průběhu: najetí/klepnutí ukáže stav po čtvrtině */
+.b-prog .b-hit { fill: transparent; cursor: pointer; }
+.b-prog .b-guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; pointer-events: none; }
+.b-prog .dot { pointer-events: none; transition: r .1s; }
+.b-prog .dot.on { r: 6; }
+.b-prog-info { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 12px; min-height: 44px; padding: 6px 10px; margin: 6px 0 8px; border-radius: 10px; background: var(--bg); font-size: 13px; text-align: center; }
+.b-pi-h { font-weight: 700; font-size: 13px; }
+.b-pi-s { display: inline-flex; align-items: center; gap: 6px; font-size: 20px; font-variant-numeric: tabular-nums; }
+.b-pi-s b { font-weight: 500; color: var(--muted); } .b-pi-s b.w { font-weight: 800; color: var(--text); }
+.b-prog-info .muted b { font-weight: 500; } .b-prog-info .muted b.w { font-weight: 800; color: var(--text); }
+.b-pi-s i { width: 8px; height: 8px; border-radius: 50%; }
+.b-pi-s i.s1 { background: var(--s1); } .b-pi-s i.s2 { background: var(--s2); }

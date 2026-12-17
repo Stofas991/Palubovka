@@ -559,12 +559,15 @@
     };
     const ya = y(g.skore[0]), yb = y(g.skore[1]);
     const sep = Math.abs(ya - yb) < 14 ? (ya < yb ? [-7, 7] : [7, -7]) : [0, 0];
-    return `<div class="card pad prog">
+    const hit = BETA ? `<line class="b-guide" x1="${x(4)}" x2="${x(4)}" y1="${T}" y2="${H - B}"/>` +
+      pts.map((_, i) => `<rect class="b-hit" data-i="${i}" x="${i ? x(i) - (W - L - R) / 8 : L - 10}" y="0" width="${(W - L - R) / 4}" height="${H}"/>`).join("") : "";
+    return `<div class="card pad prog ${BETA ? "b-prog" : ""}" ${BETA ? `data-pts='${JSON.stringify(pts)}' data-xs='${JSON.stringify(pts.map((_, i) => x(i)))}'` : ""}>
       <div class="legend"><span><i class="sw s1"></i>${esc(g.domaci.nazev)}</span><span><i class="sw s2"></i>${esc(g.hoste.nazev)}</span></div>
+      ${BETA ? `<div class="b-prog-info" aria-live="polite"></div>` : ""}
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Průběh skóre po čtvrtinách">${grid.join("")}${xs}
         ${line(0, "s1", g.domaci)}${line(1, "s2", g.hoste)}
         <text x="${x(4) + 8}" y="${ya + 4 + sep[0]}" class="lbl">${g.skore[0]}</text>
-        <text x="${x(4) + 8}" y="${yb + 4 + sep[1]}" class="lbl">${g.skore[1]}</text>
+        <text x="${x(4) + 8}" y="${yb + 4 + sep[1]}" class="lbl">${g.skore[1]}</text>${hit}
       </svg></div>`;
   }
 
@@ -1676,6 +1679,25 @@
     app.querySelectorAll(".b-tabs button").forEach((x) => x.onclick = () => show(x.dataset.p));
     app.querySelectorAll("[data-go]").forEach((x) => x.onclick = () => { show(x.dataset.go); app.querySelector(".b-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" }); });
     show(cur);
+    const pr = app.querySelector(".b-prog");
+    if (pr) {
+      const pts = JSON.parse(pr.dataset.pts), xs = JSON.parse(pr.dataset.xs);
+      const info = pr.querySelector(".b-prog-info"), guide = pr.querySelector(".b-guide");
+      const sk = (a, b) => `<b class="${a > b ? "w" : ""}">${a}</b>:<b class="${b > a ? "w" : ""}">${b}</b>`;
+      const set = (i) => {
+        guide.setAttribute("x1", xs[i]); guide.setAttribute("x2", xs[i]);
+        pr.querySelectorAll(".dot").forEach((d, k) => d.classList.toggle("on", (k % 4) + 1 === i));
+        const [a, b] = pts[i], d = a - b;
+        const lead = d === 0 ? "nerozhodně" : `vede ${esc((d > 0 ? g.domaci : g.hoste).nazev)} o ${Math.abs(d)}`;
+        const q = i ? [pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]] : null;
+        info.innerHTML = i === 0 ? `<span class="muted">Začátek zápasu · 0:0</span>` :
+          `<span class="b-pi-h">${i === 4 ? "Konec zápasu" : `Po ${i}. čtvrtině`}</span>
+           <span class="b-pi-s"><i class="s1"></i>${sk(a, b)}<i class="s2"></i></span>
+           <span class="muted">${lead} · ${i}. čtvrtina ${sk(q[0], q[1])}</span>`;
+      };
+      pr.querySelectorAll(".b-hit").forEach((r) => { const f = () => set(Number(r.dataset.i)); r.onmouseenter = f; r.onclick = f; });
+      set(4);
+    }
     if (v) renderVideo(v, g, jm ? { v: Number(jm[1]), t: Number(jm[2]) } : sm ? { hrac: sm[1], vysl: sm[2] ? (sm[2] === "vse" ? "" : sm[2]) : undefined } : null);
     if (!g.skore) return;
 
