@@ -688,23 +688,27 @@ def spoj_useky(adr, prace):
 
 
 # ---------- zápis na web ----------
-def doplnene_akce(stare, stare_casti, nove_casti, nove_akce):
-    """Když se k zápasu doplní další části, už potvrzené akce se přepočítají na časy
-    v novém videu (podle části, ve které byly) a AI chvíle se přidají jen z nových částí."""
+def doplnene_akce(stare, stare_casti, nove_casti, nove_akce, odstup=3.0):
+    """Při novém zpracování (doplněné části nebo lepší hledání košů) se už prošlé akce
+    přepočítají na časy v novém videu (podle části, ve které byly). Neprošlé návrhy AI
+    se nahradí novými; z nových se přidají jen ty, které nejsou do `odstup` s od
+    prošlé akce na stejném koši."""
     if not (stare and stare.get("akce") and stare_casti and nove_casti):
         return nove_akce, 0
     zac = lambda cc: {c["klic"]: (sum(x["delka"] for x in cc[:i]), c["delka"]) for i, c in enumerate(cc)}
     zs, zn = zac(stare_casti), zac(nove_casti)
     prevzate = []
     for x in stare["akce"]:
+        if x.get("ai") and not x.get("stav"):
+            continue  # neprošlý návrh AI – nahradí ho nové hledání
         for k, (z, d) in zs.items():
             if z <= x["t"] < z + d + 0.5 and k in zn:
                 prevzate.append(dict(x, t=round(zn[k][0] + x["t"] - z, 1)))
                 break
     if not prevzate:
         return nove_akce, 0
-    v_novych = [(z, z + d) for k, (z, d) in zn.items() if k not in zs]
-    pridane = [x for x in nove_akce if any(a <= x["t"] < b for a, b in v_novych)]
+    pridane = [x for x in nove_akce
+               if not any(a.get("kos") == x.get("kos") and abs(a["t"] - x["t"]) < odstup for a in prevzate)]
     return sorted(prevzate + pridane, key=lambda x: x["t"]), len(prevzate)
 
 
