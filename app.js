@@ -631,7 +631,36 @@
       const mvp = bx.hraci.slice().sort((x, y) => y.body - x.body || y.tri - x.tri)[0];
       const mvpHtml = mvp ? `<a class="card pad mvp" href="#/hrac/${encodeURIComponent(mvp.hrac_id || mvp.jmeno)}"><span class="muted small">Hráč zápasu (nejvíc bodů)</span>
         <strong>${esc(mvp.jmeno)}</strong><span>${mvp.body} bodů${mvp.tri ? ` · ${mvp.tri}× trojka` : ""} · ${esc(mvp.tym === g.domaci.id ? g.domaci.nazev : g.hoste.nazev)}</span></a>` : "";
-      el.innerHTML = mvpHtml + team(g.domaci) + team(g.hoste) +
+      // střelba z potvrzených akcí na videu: pokusy oficiální statistika nemá (kromě TH)
+      const vAkce = ((state.akce[id] || {}).akce || []).filter((a) => (a.stav === "dano" || a.stav === "nedano") && a.tym);
+      const vTeam = (t) => {
+        const sh = vAkce.filter((a) => a.tym === t.id);
+        if (!sh.length) return "";
+        const k = (a) => (a.body === 1 || a.typ === "TH" ? "tv" : a.body === 3 ? "tri" : "dva");
+        const sum = (arr) => {
+          const o = { dva: [0, 0], tri: [0, 0], tv: [0, 0], body: 0 };
+          for (const a of arr) { const x = o[k(a)]; x[1]++; if (a.stav === "dano") { x[0]++; o.body += a.body || (k(a) === "tv" ? 1 : k(a) === "tri" ? 3 : 2); } }
+          return o;
+        };
+        const pc = (m, n) => (n ? `${Math.round((m / n) * 100)} %` : "–");
+        const cell = (x) => (x[1] ? `${x[0]}/${x[1]}` : `<span class="muted">–</span>`);
+        const row = (label, o, ofic) => {
+          const fm = o.dva[0] + o.tri[0], fa = o.dva[1] + o.tri[1];
+          return `<tr><td class="l">${label}</td><td>${cell(o.dva)}</td><td>${cell(o.tri)}</td><td>${cell(o.tv)}</td><td><strong>${pc(fm, fa)}</strong></td><td>${o.body}<span class="muted">/${ofic}</span></td></tr>`;
+        };
+        const ps = bx.hraci.filter((p) => p.tym === t.id && sh.some((a) => a.hrac === p.hrac_id));
+        const bez = sh.filter((a) => !a.hrac || !ps.some((p) => p.hrac_id === a.hrac));
+        const ofTeam = bx.hraci.filter((p) => p.tym === t.id).reduce((x, p) => x + (p.body || 0), 0);
+        return `<h3 class="kt-h">${esc(t.nazev)}</h3><div class="card scroll"><table class="vtab">
+          <thead><tr><th class="l">Hráč</th><th>Za 2</th><th>3b</th><th>TH</th><th>Pole</th><th>Body</th></tr></thead><tbody>${
+          ps.map((p) => row(`<span class="muted">${esc(p.cislo)}</span> <a href="#/hrac/${encodeURIComponent(p.hrac_id)}">${esc(p.jmeno)}</a>`, sum(sh.filter((a) => a.hrac === p.hrac_id)), p.body || 0)).join("")}
+          ${bez.length ? row(`<span class="muted">hráč neurčen</span>`, sum(bez), "–") : ""}
+          ${row("<strong>Tým celkem</strong>", sum(sh), ofTeam)}</tbody></table></div>`;
+      };
+      const vHtml = vAkce.length ? `<h2 class="section">Střelba z videa</h2>
+        <p class="muted small" style="margin:0 0 8px">Dané/pokusy z potvrzených akcí na videu. Body: z videa / oficiálně. Video nemusí zachytit celý zápas, takže procenta jsou odhad.</p>
+        ${vTeam(g.domaci)}${vTeam(g.hoste)}` : "";
+      el.innerHTML = mvpHtml + team(g.domaci) + team(g.hoste) + vHtml +
         (bx.rozhodci && bx.rozhodci.length ? `<p class="muted small">Rozhodčí: ${bx.rozhodci.map(esc).join(", ")}</p>` : "");
     }
   }
