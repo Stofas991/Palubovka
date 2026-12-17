@@ -428,3 +428,7 @@ td .fb { width: 20px; height: 20px; font-size: 11px; }
 .rv-leg i.d { background: var(--v); border-color: var(--v); } .rv-leg i.n { background: var(--p); border-color: var(--p); } .rv-leg i.x { background: var(--muted); border-color: var(--muted); }
 .rv-chip { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); vertical-align: 2px; margin-left: 4px; }
 .rv-chip.ok { background: var(--v-soft); color: var(--win); }
+.shots-box > summary { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; cursor: pointer; list-style: none; border-top: 1px solid var(--line); font-weight: 600; }
+.shots-box > summary::-webkit-details-marker { display: none; }
+.shots-box .sb-close, .shots-box[open] .sb-open { display: none; }
+.shots-box[open] .sb-close { display: inline; }

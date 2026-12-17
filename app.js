@@ -914,6 +914,7 @@
         host.querySelector("#reel-go").disabled = !rows.length;
         host.querySelector("#reel-info").textContent = rows.length ? `${rows.length} ${rows.length === 1 ? "střela" : rows.length < 5 ? "střely" : "střel"}${pts ? `, ${pts} b.` : ""} · ~${Math.round((rows.length * 6.5) / 60) || 1} min` : "";
         let lastQ = -1;
+        host.querySelector("#shots-sum").innerHTML = `<span>Seznam střel <b>(${rows.length})</b></span><span class="muted small sb-open">rozbalit ▾</span><span class="muted small sb-close">sbalit ▴</span>`;
         host.querySelector("#shots").innerHTML = rows.length ? rows.map((a) => {
           const q = qs.length ? ctvrtinaOf(qs, a) : -1;
           const head = q !== lastQ && q > 0 ? `<li class="q-head">${qTxt(q)}</li>` : "";
@@ -935,7 +936,7 @@
           <div id="reel"></div>
           <div id="osa"></div>
         </div>
-        <ul class="events" id="shots"></ul>` : `<p class="pad muted" style="margin:0">${waiting ? `AI našla ${waiting} ${waiting === 1 ? "možnou akci" : waiting < 5 ? "možné akce" : "možných akcí"} u košů. Projdi je a ke každé klikni, kdo střílel – trvá to pár minut.` : "Zatím žádné potvrzené střely."}</p>`}
+        <details class="shots-box" id="shots-box"><summary id="shots-sum"></summary><ul class="events" id="shots"></ul></details>` : `<p class="pad muted" style="margin:0">${waiting ? `AI našla ${waiting} ${waiting === 1 ? "možnou akci" : waiting < 5 ? "možné akce" : "možných akcí"} u košů. Projdi je a ke každé klikni, kdo střílel – trvá to pár minut.` : "Zatím žádné potvrzené střely."}</p>`}
         <div class="pad"><button class="btn ${waiting ? "primary" : ""}" id="review">${waiting ? `Potvrdit akce (${waiting} čeká)` : "Upravit akce"}</button></div></div>`;
       if (shots.length) {
         draw();
