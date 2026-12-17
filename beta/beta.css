@@ -252,3 +252,52 @@
 .b-nx-team.lose .b-crest { opacity: .55; }
 .b-last-btn { padding-top: 8px; }
 .b-last-btn .b-wide { margin-top: 0; justify-content: center; }
+.b-nx-date strong { font-size: 26px; white-space: nowrap; }
+.b-nx-time { margin-top: 6px; font-size: 15px; font-weight: 700; padding: 3px 12px; border-radius: 20px; background: var(--accent-soft); color: var(--accent); }
+
+/* statistiky: celé pořadí */
+.b-st-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.b-st-bar .seg { margin: 0; }
+.b-ja { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.b-ja select { font: inherit; color: var(--text); padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); max-width: 220px; }
+.b-ja-note { margin: 0 2px 10px; }
+.b-lead-card .leaders li.mine .nm { color: var(--navy); }
+.leaders li.me, .b-rank tr.me td { background: var(--accent-soft) !important; }
+.leaders li.me .nm, .b-rank tr.me td.l a { color: var(--accent) !important; font-weight: 800; }
+.b-mepos { margin-top: 0 !important; }
+.b-mepos .b-gap { text-align: center; color: var(--muted); padding: 0; line-height: 1; }
+.b-full { display: block; width: 100%; margin-top: 8px; padding: 10px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; text-align: center; }
+.b-full:hover { background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+.b-noscroll { overflow: hidden; }
+.b-sheet { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+.b-sheet-bg { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+.b-sheet-in { position: relative; width: 100%; max-width: 640px; max-height: 88vh; display: flex; flex-direction: column; background: var(--card); color: var(--text); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,.25); animation: bUp .2s ease-out; }
+@keyframes bUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.b-sheet-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 16px 16px 8px; }
+.b-sheet-h b { display: block; font-size: 19px; }
+.b-sheet-h small { display: block; margin-top: 2px; }
+.b-sheet-h button { border: 0; background: var(--bg); color: var(--text); width: 36px; height: 36px; border-radius: 50%; font-size: 16px; cursor: pointer; flex: none; }
+.b-sheet-me { margin: 0 16px 8px; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.b-sheet-me button { margin-left: auto; font: inherit; font-size: 13px; font-weight: 700; border: 0; border-radius: 8px; padding: 5px 10px; background: var(--accent); color: #fff; cursor: pointer; }
+.b-sheet-q { margin: 0 16px 8px; font: inherit; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+.b-sheet-list { overflow-y: auto; padding-bottom: env(safe-area-inset-bottom); }
+.b-rank { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 15px; }
+.b-rank th { position: sticky; top: 0; background: var(--card); font-size: 11px; text-transform: uppercase; color: var(--muted); padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--line); }
+.b-rank td { padding: 8px; border-top: 1px solid var(--line); text-align: right; }
+.b-rank .l { text-align: left; }
+.b-rank td.l a { color: var(--text); text-decoration: none; font-weight: 600; }
+.b-rank td.l small { display: block; font-size: 12px; color: var(--muted); }
+.b-rank td.rk { color: var(--muted); width: 36px; padding-left: 16px; }
+.b-rank td.v { font-weight: 800; font-size: 17px; }
+.b-rank td.x { color: var(--muted); font-size: 13px; }
+.b-rank td:last-child, .b-rank th:last-child { padding-right: 16px; color: var(--muted); }
+.b-rank tr.mine td.l a { color: var(--navy); }
+@media (min-width: 900px) {
+  .b-sheet { align-items: center; }
+  .b-sheet-in { border-radius: 18px; max-height: 84vh; }
+  .beta main[data-page="statistiky"] { max-width: 1200px; }
+  .beta main[data-page="statistiky"] .lead-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.beta .leaders li.mine a, .b-rank tr.mine td { background: color-mix(in srgb, var(--navy) 8%, transparent); }
+.beta .leaders li.me a { background: var(--accent-soft); }
+.b-rank td.x { white-space: nowrap; }
