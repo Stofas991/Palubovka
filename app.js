@@ -1541,11 +1541,19 @@
       const pr = prev && resultFor(prev, team);
       const my = isMyClub({ id: team });
       const prevTxt = prev ? `${pr === "V" ? (my ? "minule jsme vyhráli" : "minule vyhráli") : (my ? "minule jsme prohráli" : "minule prohráli")} ${prev.domaci.id === team ? `${prev.skore[0]}:${prev.skore[1]}` : `${prev.skore[1]}:${prev.skore[0]}`}` : "";
-      main += `<a class="card b-next" href="#/zapas/${next.id}">
+      const place = [next.hala, next.mesto].filter(Boolean).join(", ");
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
+      const side = (t) => `<a class="b-nx-team" href="#/tym/${t.id}">${crest(t, 52)}<span>${esc(t.nazev)}</span></a>`;
+      main += `<section class="card b-next">
         <div class="b-cardh soft"><span>Příští zápas</span><span>${zaKdy(dnyDo(next.datum))}</span></div>
-        <div class="pad"><div class="muted"><b class="ink">${fmtDay(next.datum)}${next.cas ? " · " + next.cas : ""}</b> · ${home ? "doma" : "venku"}${next.hala ? ", " + esc(next.hala) : ""}</div>
-        <div class="b-vs"><b>${esc(home ? next.domaci.nazev : next.hoste.nazev)}</b> <span class="muted">vs</span> <b>${esc(opp.nazev)}</b></div>
-        <div class="muted small">${[ot ? `soupeř je ${ot.poradi}. v tabulce` : "", prevTxt].filter(Boolean).join(" · ")}</div></div></a>`;
+        <div class="b-nx">
+          ${side(next.domaci)}
+          <a class="b-nx-mid" href="#/zapas/${next.id}"><b>${fmtDay(next.datum)}</b><strong>${next.cas || "–"}</strong></a>
+          ${side(next.hoste)}
+        </div>
+        ${place ? `<a class="b-nx-place" href="${mapUrl}" target="_blank" rel="noopener">📍 ${esc(place)}</a>` : ""}
+        <div class="b-nx-foot muted small">${[home ? "doma" : "venku", ot ? `soupeř je ${ot.poradi}. v tabulce` : "", prevTxt].filter(Boolean).join(" · ")}</div>
+      </section>`;
     }
     if (last) {
       const home = last.domaci.id === team, opp = home ? last.hoste : last.domaci, r = resultFor(last, team);
