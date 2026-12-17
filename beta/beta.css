@@ -7,17 +7,9 @@
 .b-top { padding: calc(env(safe-area-inset-top) + 8px) 16px 8px; }
 .b-top-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 20px; }
 .b-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
-.b-logo { flex: none; display: flex; text-decoration: none; }
+.b-logo { flex: none; display: flex; }
 .b-logo img { width: 48px; height: auto; }
 .b-bn { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
-.b-name { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; cursor: pointer; }
-.b-name strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.b-name i { font-style: normal; font-size: 14px; color: var(--muted); flex: none; }
-.b-name select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
-.b-name:hover i, .b-name:focus-within i { color: var(--accent); }
-.b-backhome { flex: none; margin-left: 4px; font: inherit; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 20px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; white-space: nowrap; }
-.b-top.other .b-small, .b-top.other #b-small { color: var(--accent); }
-.b-top.other .b-name strong { font-size: 22px; }
 .b-brand small { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); }
 .b-brand strong { font-size: 26px; letter-spacing: -.02em; }
 .b-brand em { font-style: normal; font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -150,9 +142,7 @@
   .beta .tabbar { display: none; }
   .beta .topnav { display: flex; }
   .b-top { padding-top: 6px; padding-bottom: 0; }
-  .b-logo img { width: 54px; } .b-top.other .b-name strong { font-size: 26px; }
-  .b-brand strong { font-size: 28px; }
-  .beta main { max-width: 900px; padding: 20px 20px 0; }
+  .b-logo img { width: 54px; }   .beta main { max-width: 900px; padding: 20px 20px 0; }
   .beta main[data-page="domu"], .beta main[data-page="zapas"] { max-width: 1200px; }
   .b-home { grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
   .b-main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -235,3 +225,6 @@
   .b-pgrid > div, .b-pgrid > aside { display: contents; }
   .b-pvid { order: 1; } .b-plog { order: 2; } .b-pmain > section:not(.b-plog) { order: 3; } .b-pmore { order: 4; }
 }
+
+.b-tabhint { margin: 2px 14px 6px; }
+.b-tab tr:not(.mine) td.l a { color: var(--text); }
