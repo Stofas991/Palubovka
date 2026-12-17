@@ -301,3 +301,4 @@
 .beta .leaders li.mine a, .b-rank tr.mine td { background: color-mix(in srgb, var(--navy) 8%, transparent); }
 .beta .leaders li.me a { background: var(--accent-soft); }
 .b-rank td.x { white-space: nowrap; }
+.b-more[hidden] { display: none; } .b-list > .b-full { margin-top: 0; }

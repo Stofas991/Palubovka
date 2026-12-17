@@ -1580,7 +1580,7 @@
     main += `<div class="seg b-seg" role="tablist">
         <button data-tab="vysledky" class="${tab === "vysledky" ? "on" : ""}">Výsledky</button>
         <button data-tab="program" class="${tab === "program" ? "on" : ""}">Program${upcoming.length ? ` (${upcoming.length})` : ""}</button></div>
-      <div class="card b-list">${list.length ? list.map((g) => bRow(g, team)).join("") : `<p class="empty">${tab === "program" ? "Žádné nadcházející zápasy." : "Zatím žádné výsledky."}</p>`}</div>
+      <div class="card b-list">${list.length ? list.map((g, i) => (i === 4 ? `<div class="b-more" hidden>` : "") + bRow(g, team)).join("") + (list.length > 4 ? `</div><button class="b-full" data-more>Zobrazit vše (${list.length}) ▾</button>` : "") : `<p class="empty">${tab === "program" ? "Žádné nadcházející zápasy." : "Zatím žádné výsledky."}</p>`}</div>
       ${tab === "program" && pending.length ? `<h2 class="section">Čeká na výsledek / odloženo</h2><div class="card b-list">${pending.map((g) => bRow(g, team)).join("")}</div>` : ""}
 `;
 
@@ -1595,6 +1595,13 @@
     app.innerHTML = `<div class="b-home"><div class="b-main">${strip}${main}</div>
       <aside class="b-side">${tab8}<section class="card pad b-lead" id="b-lead" hidden></section></aside></div>` + footer();
     app.querySelectorAll(".b-seg button").forEach((b) => b.onclick = () => { localStorage.setItem(LS_TAB, b.dataset.tab); pageHomeBeta(); });
+    const mb = app.querySelector("[data-more]");
+    if (mb) mb.onclick = () => {
+      const box = app.querySelector(".b-more"), open = box.hidden;
+      box.hidden = !open;
+      mb.textContent = open ? "Skrýt ▴" : `Zobrazit vše (${list.length}) ▾`;
+      if (!open && mb.getBoundingClientRect().top < 0) app.querySelector(".b-list").scrollIntoView({ block: "start" });
+    };
     if (team) stats().then((st) => {
       const el = document.getElementById("b-lead");
       if (!st || !el) return;
