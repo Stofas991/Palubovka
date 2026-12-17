@@ -178,7 +178,7 @@
   function pageTable() {
     const mine = myTeam();
     const rows = state.liga.tabulka.map((t) => `
-      <tr class="${t.id === mine ? "mine" : ""}">
+      <tr class="${t.id === mine ? "mine" : ""}" data-team="${t.id}">
         <td>${t.poradi}.</td>
         <td class="l"><a href="#/tym/${t.id}">${esc(t.nazev)}</a></td>
         <td>${t.z}</td><td>${t.v}</td><td>${t.p}</td>
@@ -1671,7 +1671,7 @@
         <span><b>${tt.v}–${tt.p}</b> <small>V–P</small></span><i></i>
         ${formBadges(team).replace(/<a /g, "<span ").replace(/<\/a>/g, "</span>")}<em>›</em></a>` : "";
     const tab8 = `<section class="card b-tab"><div class="b-cardh"><span>Tabulka</span><a href="#/tabulka">Celá ›</a></div><p class="muted small b-tabhint">Klikni na tým a uvidíš jeho zápasy – a můžeš si ho nastavit jako svůj.</p><table><tbody>${
-      state.liga.tabulka.map((t) => `<tr class="${t.id === team ? "mine" : ""}"><td>${t.poradi}</td><td class="l"><a href="#/tym/${t.id}">${esc(t.nazev)}</a></td><td>${t.v}–${t.p}</td><td><b>${t.body}</b></td></tr>`).join("")}</tbody></table></section>`;
+      state.liga.tabulka.map((t) => `<tr class="${t.id === team ? "mine" : ""}" data-team="${t.id}"><td>${t.poradi}</td><td class="l"><a href="#/tym/${t.id}">${esc(t.nazev)}</a></td><td>${t.v}–${t.p}</td><td><b>${t.body}</b></td></tr>`).join("")}</tbody></table></section>`;
     const tObj = state.liga.tabulka.find((t) => t.id === team) || { id: team, nazev: teamName(team) };
     const head = isOther ? `<a class="back" href="#/tabulka" onclick="if(history.length>1){history.back();return false}">‹ Zpět</a>
       <div class="card b-thead">${crest(tObj, 52)}<div class="b-thead-n"><small class="muted">Tým · ${esc(state.liga.nazev || "")}</small><h1>${esc(tObj.nazev)}</h1></div>
@@ -2025,6 +2025,13 @@
     if (open) sheet(open);
   }
   let sheetClose = null;
+
+  // beta: v tabulkách vede na tým kliknutí kamkoli do řádku (odkazy uvnitř, např. forma, mají přednost)
+  if (BETA) app.addEventListener("click", (e) => {
+    const tr = e.target.closest("tr[data-team]");
+    if (!tr || e.target.closest("a, button")) return;
+    location.hash = `#/tym/${tr.dataset.team}`;
+  });
 
   // ---------- router ----------
   function route() {
