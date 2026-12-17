@@ -830,5 +830,1477 @@
    }
   ],
   "kdy": "2026-12-17 10:04"
+ },
+ {
+  "model": "claude-sonnet-5-5",
+  "usili": "low",
+  "vlastni_prompt": true,
+  "chvil": 388,
+  "strel_zachyceno": 114,
+  "strel_ztraceno": 9,
+  "planych_vyrazeno": 92,
+  "planych_zustalo": 173,
+  "dano_nedano_spravne": "28/30",
+  "cena_kc": 18.9,
+  "minut": 0.6,
+  "chyby": [
+   {
+    "t": 1.9,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_000.jpg"
+   },
+   {
+    "t": 27.3,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_001.jpg"
+   },
+   {
+    "t": 46.1,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_003.jpg"
+   },
+   {
+    "t": 64.8,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_005.jpg"
+   },
+   {
+    "t": 71.7,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_007.jpg"
+   },
+   {
+    "t": 101.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_008.jpg"
+   },
+   {
+    "t": 171.7,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_016.jpg"
+   },
+   {
+    "t": 193.1,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_019.jpg"
+   },
+   {
+    "t": 202.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_021.jpg"
+   },
+   {
+    "t": 204.3,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_022.jpg"
+   },
+   {
+    "t": 206.8,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_023.jpg"
+   },
+   {
+    "t": 214.0,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_025.jpg"
+   },
+   {
+    "t": 223.1,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_026.jpg"
+   },
+   {
+    "t": 288.5,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_035.jpg"
+   },
+   {
+    "t": 316.7,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_038.jpg"
+   },
+   {
+    "t": 353.1,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_042.jpg"
+   },
+   {
+    "t": 402.7,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_046.jpg"
+   },
+   {
+    "t": 405.9,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_047.jpg"
+   },
+   {
+    "t": 443.1,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_054.jpg"
+   },
+   {
+    "t": 446.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_055.jpg"
+   },
+   {
+    "t": 476.5,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_057.jpg"
+   },
+   {
+    "t": 524.0,
+    "kos": "R",
+    "stav": "dano",
+    "ai": "nejiste",
+    "strela": false,
+    "soubor": "k_061.jpg"
+   },
+   {
+    "t": 530.1,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_062.jpg"
+   },
+   {
+    "t": 532.8,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_063.jpg"
+   },
+   {
+    "t": 535.3,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_064.jpg"
+   },
+   {
+    "t": 558.9,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_065.jpg"
+   },
+   {
+    "t": 576.5,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_068.jpg"
+   },
+   {
+    "t": 594.9,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_072.jpg"
+   },
+   {
+    "t": 598.9,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_073.jpg"
+   },
+   {
+    "t": 620.8,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_076.jpg"
+   },
+   {
+    "t": 629.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_077.jpg"
+   },
+   {
+    "t": 632.3,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_078.jpg"
+   },
+   {
+    "t": 634.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_079.jpg"
+   },
+   {
+    "t": 640.8,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_080.jpg"
+   },
+   {
+    "t": 692.3,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_081.jpg"
+   },
+   {
+    "t": 695.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_082.jpg"
+   },
+   {
+    "t": 708.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_083.jpg"
+   },
+   {
+    "t": 718.1,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_086.jpg"
+   },
+   {
+    "t": 723.0,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_087.jpg"
+   },
+   {
+    "t": 773.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_090.jpg"
+   },
+   {
+    "t": 782.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_092.jpg"
+   },
+   {
+    "t": 809.2,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_096.jpg"
+   },
+   {
+    "t": 821.2,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_097.jpg"
+   },
+   {
+    "t": 869.9,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_101.jpg"
+   },
+   {
+    "t": 893.4,
+    "kos": "R",
+    "stav": "nedano",
+    "ai": "nedano",
+    "strela": false,
+    "soubor": "k_103.jpg"
+   },
+   {
+    "t": 1022.0,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_115.jpg"
+   },
+   {
+    "t": 1037.0,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_116.jpg"
+   },
+   {
+    "t": 1042.7,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_117.jpg"
+   },
+   {
+    "t": 1046.0,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_118.jpg"
+   },
+   {
+    "t": 1077.0,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_120.jpg"
+   },
+   {
+    "t": 1079.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_121.jpg"
+   },
+   {
+    "t": 1082.2,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_122.jpg"
+   },
+   {
+    "t": 1120.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_124.jpg"
+   },
+   {
+    "t": 1134.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_126.jpg"
+   },
+   {
+    "t": 1201.8,
+    "kos": "R",
+    "stav": "nedano",
+    "ai": "nejiste",
+    "strela": false,
+    "soubor": "k_133.jpg"
+   },
+   {
+    "t": 1217.4,
+    "kos": "F",
+    "stav": "dano",
+    "ai": "nejiste",
+    "strela": false,
+    "soubor": "k_135.jpg"
+   },
+   {
+    "t": 1220.5,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "dano",
+    "strela": true,
+    "soubor": "k_136.jpg"
+   },
+   {
+    "t": 1229.1,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_137.jpg"
+   },
+   {
+    "t": 1260.2,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_140.jpg"
+   },
+   {
+    "t": 1273.1,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_141.jpg"
+   },
+   {
+    "t": 1277.3,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_142.jpg"
+   },
+   {
+    "t": 1307.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_143.jpg"
+   },
+   {
+    "t": 1344.7,
+    "kos": "R",
+    "stav": "nedano",
+    "ai": "nedano",
+    "strela": false,
+    "soubor": "k_147.jpg"
+   },
+   {
+    "t": 1369.9,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_149.jpg"
+   },
+   {
+    "t": 1446.2,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_156.jpg"
+   },
+   {
+    "t": 1452.9,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_157.jpg"
+   },
+   {
+    "t": 1469.0,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_158.jpg"
+   },
+   {
+    "t": 1473.7,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_160.jpg"
+   },
+   {
+    "t": 1497.8,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_161.jpg"
+   },
+   {
+    "t": 1579.3,
+    "kos": "R",
+    "stav": "nedano",
+    "ai": "nedano",
+    "strela": false,
+    "soubor": "k_166.jpg"
+   },
+   {
+    "t": 1596.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_168.jpg"
+   },
+   {
+    "t": 1600.1,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_169.jpg"
+   },
+   {
+    "t": 1602.5,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_170.jpg"
+   },
+   {
+    "t": 1749.7,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_181.jpg"
+   },
+   {
+    "t": 1756.1,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_182.jpg"
+   },
+   {
+    "t": 1765.9,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_184.jpg"
+   },
+   {
+    "t": 1785.0,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_185.jpg"
+   },
+   {
+    "t": 1800.7,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_187.jpg"
+   },
+   {
+    "t": 1803.4,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_188.jpg"
+   },
+   {
+    "t": 1921.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_198.jpg"
+   },
+   {
+    "t": 1936.1,
+    "kos": "R",
+    "stav": "nedano",
+    "ai": "nejiste",
+    "strela": false,
+    "soubor": "k_199.jpg"
+   },
+   {
+    "t": 1941.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_200.jpg"
+   },
+   {
+    "t": 1945.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_201.jpg"
+   },
+   {
+    "t": 1955.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_203.jpg"
+   },
+   {
+    "t": 1964.2,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_204.jpg"
+   },
+   {
+    "t": 1977.7,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_205.jpg"
+   },
+   {
+    "t": 1986.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_207.jpg"
+   },
+   {
+    "t": 2046.5,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_212.jpg"
+   },
+   {
+    "t": 2067.8,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_213.jpg"
+   },
+   {
+    "t": 2071.8,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_213.jpg"
+   },
+   {
+    "t": 2075.3,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_215.jpg"
+   },
+   {
+    "t": 2078.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_216.jpg"
+   },
+   {
+    "t": 2081.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_217.jpg"
+   },
+   {
+    "t": 2083.8,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_218.jpg"
+   },
+   {
+    "t": 2085.7,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_219.jpg"
+   },
+   {
+    "t": 2091.8,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_220.jpg"
+   },
+   {
+    "t": 2094.8,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_221.jpg"
+   },
+   {
+    "t": 2098.8,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_222.jpg"
+   },
+   {
+    "t": 2102.9,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_223.jpg"
+   },
+   {
+    "t": 2129.3,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_225.jpg"
+   },
+   {
+    "t": 2162.1,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_226.jpg"
+   },
+   {
+    "t": 2209.8,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_229.jpg"
+   },
+   {
+    "t": 2306.9,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_241.jpg"
+   },
+   {
+    "t": 2309.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_242.jpg"
+   },
+   {
+    "t": 2375.3,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_246.jpg"
+   },
+   {
+    "t": 2379.0,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_247.jpg"
+   },
+   {
+    "t": 2385.2,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_248.jpg"
+   },
+   {
+    "t": 2410.9,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_249.jpg"
+   },
+   {
+    "t": 2413.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_250.jpg"
+   },
+   {
+    "t": 2422.8,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_252.jpg"
+   },
+   {
+    "t": 2434.8,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_254.jpg"
+   },
+   {
+    "t": 2437.3,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_255.jpg"
+   },
+   {
+    "t": 2448.5,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_256.jpg"
+   },
+   {
+    "t": 2455.7,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_257.jpg"
+   },
+   {
+    "t": 2462.4,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_258.jpg"
+   },
+   {
+    "t": 2667.3,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_275.jpg"
+   },
+   {
+    "t": 2702.8,
+    "kos": "R",
+    "stav": "dano",
+    "ai": "nedano",
+    "strela": false,
+    "soubor": "k_279.jpg"
+   },
+   {
+    "t": 2714.7,
+    "kos": "R",
+    "stav": "nedano",
+    "ai": "nedano",
+    "strela": false,
+    "soubor": "k_280.jpg"
+   },
+   {
+    "t": 2727.1,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_282.jpg"
+   },
+   {
+    "t": 2729.5,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_283.jpg"
+   },
+   {
+    "t": 2736.5,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_284.jpg"
+   },
+   {
+    "t": 2843.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_290.jpg"
+   },
+   {
+    "t": 2845.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_291.jpg"
+   },
+   {
+    "t": 2847.9,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_292.jpg"
+   },
+   {
+    "t": 2907.9,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_300.jpg"
+   },
+   {
+    "t": 2920.1,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_301.jpg"
+   },
+   {
+    "t": 2921.7,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_302.jpg"
+   },
+   {
+    "t": 2924.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_303.jpg"
+   },
+   {
+    "t": 2935.5,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_304.jpg"
+   },
+   {
+    "t": 2947.3,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_306.jpg"
+   },
+   {
+    "t": 2967.2,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_307.jpg"
+   },
+   {
+    "t": 2971.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_308.jpg"
+   },
+   {
+    "t": 2976.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_309.jpg"
+   },
+   {
+    "t": 2979.1,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_310.jpg"
+   },
+   {
+    "t": 3029.1,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_314.jpg"
+   },
+   {
+    "t": 3079.3,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_317.jpg"
+   },
+   {
+    "t": 3108.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_319.jpg"
+   },
+   {
+    "t": 3112.9,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_319.jpg"
+   },
+   {
+    "t": 3144.7,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_324.jpg"
+   },
+   {
+    "t": 3147.9,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_325.jpg"
+   },
+   {
+    "t": 3150.8,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_326.jpg"
+   },
+   {
+    "t": 3154.3,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_327.jpg"
+   },
+   {
+    "t": 3157.2,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_328.jpg"
+   },
+   {
+    "t": 3163.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_330.jpg"
+   },
+   {
+    "t": 3166.0,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_331.jpg"
+   },
+   {
+    "t": 3168.7,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_332.jpg"
+   },
+   {
+    "t": 3190.5,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_334.jpg"
+   },
+   {
+    "t": 3194.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_334.jpg"
+   },
+   {
+    "t": 3197.0,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_336.jpg"
+   },
+   {
+    "t": 3226.2,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_339.jpg"
+   },
+   {
+    "t": 3230.0,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_340.jpg"
+   },
+   {
+    "t": 3233.1,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_341.jpg"
+   },
+   {
+    "t": 3261.2,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_344.jpg"
+   },
+   {
+    "t": 3263.5,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_345.jpg"
+   },
+   {
+    "t": 3277.0,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_347.jpg"
+   },
+   {
+    "t": 3295.6,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_349.jpg"
+   },
+   {
+    "t": 3297.8,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_350.jpg"
+   },
+   {
+    "t": 3301.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_351.jpg"
+   },
+   {
+    "t": 3348.0,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_353.jpg"
+   },
+   {
+    "t": 3398.8,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_354.jpg"
+   },
+   {
+    "t": 3405.5,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_355.jpg"
+   },
+   {
+    "t": 3412.3,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_357.jpg"
+   },
+   {
+    "t": 3425.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_358.jpg"
+   },
+   {
+    "t": 3435.1,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_359.jpg"
+   },
+   {
+    "t": 3441.7,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_360.jpg"
+   },
+   {
+    "t": 3445.2,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_361.jpg"
+   },
+   {
+    "t": 3449.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_362.jpg"
+   },
+   {
+    "t": 3463.9,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_365.jpg"
+   },
+   {
+    "t": 3466.8,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_366.jpg"
+   },
+   {
+    "t": 3499.0,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_367.jpg"
+   },
+   {
+    "t": 3506.8,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_369.jpg"
+   },
+   {
+    "t": 3509.8,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_370.jpg"
+   },
+   {
+    "t": 3526.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_371.jpg"
+   },
+   {
+    "t": 3532.3,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_372.jpg"
+   },
+   {
+    "t": 3576.2,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_378.jpg"
+   },
+   {
+    "t": 3584.7,
+    "kos": "R",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_379.jpg"
+   },
+   {
+    "t": 3596.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_381.jpg"
+   },
+   {
+    "t": 3624.0,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_383.jpg"
+   },
+   {
+    "t": 3627.1,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_384.jpg"
+   },
+   {
+    "t": 3628.8,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_385.jpg"
+   },
+   {
+    "t": 3631.1,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_386.jpg"
+   },
+   {
+    "t": 3634.4,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_387.jpg"
+   }
+  ],
+  "kdy": "2026-12-17 10:10"
  }
 ]
