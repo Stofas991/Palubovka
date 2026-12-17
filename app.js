@@ -51,6 +51,10 @@
     if (!r.ok) throw new Error(url + " " + r.status);
     return r.json();
   }
+  // Úpravy (potvrzování akcí, nahrávání, odkazy) jen pro toho, kdo má uložený PIN
+  // (otevřel odkaz #/nahrat/pin-… nebo PIN zadal při nahrávání). Ostatní web jen prohlíží.
+  const editor = () => !!localStorage.getItem("nahravani-pin");
+
   async function box(id) {
     if (!state.boxes.has(id)) state.boxes.set(id, getJSON(`data/zapasy/${id}.json`).catch(() => null));
     return state.boxes.get(id);
@@ -156,7 +160,7 @@
 
   function pageVideos() {
     const games = state.liga.zapasy.filter((g) => videoFor(g.id)).reverse();
-    let html = state.config.video_api ? `<a class="btn primary up-cta" href="#/nahrat">＋ Nahrát video ze zápasu</a>` : "";
+    let html = state.config.video_api && editor() ? `<a class="btn primary up-cta" href="#/nahrat">＋ Nahrát video ze zápasu</a>` : "";
     html += `<h2 class="section">Zápasy se záznamem</h2>`;
     html += games.length ? games.map((g) => gameCard(g, myTeam())).join("") : `<p class="empty">Zatím tu nejsou žádná videa.</p>`;
     app.innerHTML = html + footer();
@@ -608,8 +612,8 @@
       <div class="links">
         <a class="btn" href="https://cz.basketball/zapas/${id}" target="_blank" rel="noopener">Na CZ.BASKETBALL</a>
         ${g.live ? `<a class="btn" href="${esc(g.live)}" target="_blank" rel="noopener">Živě</a>` : ""}
-        ${state.config.video_api && g.datum <= todayStr() && [g.domaci.id, g.hoste.id].includes(myTeam()) ? `<a class="btn ${v ? "" : "primary"}" href="#/nahrat/${g.id}">⬆ Nahrát video</a>` : ""}
-        ${addUrl ? `<a class="btn" href="${addUrl}" target="_blank" rel="noopener">＋ Odkaz na YouTube</a>` : ""}
+        ${editor() && state.config.video_api && g.datum <= todayStr() && [g.domaci.id, g.hoste.id].includes(myTeam()) ? `<a class="btn ${v ? "" : "primary"}" href="#/nahrat/${g.id}">⬆ Nahrát video</a>` : ""}
+        ${addUrl && editor() ? `<a class="btn" href="${addUrl}" target="_blank" rel="noopener">＋ Odkaz na YouTube</a>` : ""}
       </div>
       <div id="box"></div>` + footer();
 
@@ -976,8 +980,8 @@
           <div id="reel"></div>
           <div id="osa"></div>
         </div>
-        <ul class="events shots-list" id="shots"></ul>` : `<p class="pad muted" style="margin:0">${waiting ? `AI našla ${waiting} ${waiting === 1 ? "možnou akci" : waiting < 5 ? "možné akce" : "možných akcí"} u košů. Projdi je a ke každé klikni, kdo střílel – trvá to pár minut.` : "Zatím žádné potvrzené střely."}</p>`}
-        <div class="pad"><button class="btn ${waiting ? "primary" : ""}" id="review">${waiting ? `Potvrdit akce (${waiting} čeká)` : "Upravit akce"}</button></div></div>`;
+        <ul class="events shots-list" id="shots"></ul>` : `<p class="pad muted" style="margin:0">${!editor() ? "Střely z videa se teprve připravují." : waiting ? `AI našla ${waiting} ${waiting === 1 ? "možnou akci" : waiting < 5 ? "možné akce" : "možných akcí"} u košů. Projdi je a ke každé klikni, kdo střílel – trvá to pár minut.` : "Zatím žádné potvrzené střely."}</p>`}
+        ${editor() ? `<div class="pad"><button class="btn ${waiting ? "primary" : ""}" id="review">${waiting ? `Potvrdit akce (${waiting} čeká)` : "Upravit akce"}</button></div>` : ""}</div>`;
       if (shots.length) {
         draw();
         host.querySelectorAll("[data-k]").forEach((b) => b.onclick = () => { f[b.dataset.k] = b.dataset.v; stopReel(); draw(); });
@@ -990,7 +994,7 @@
         if (pv && !pv.duration) pv.addEventListener("loadedmetadata", draw, { once: true });
         if (f.hrac) host.querySelector("#reel-go").scrollIntoView({ block: "center" });
       }
-      host.querySelector("#review").onclick = () => { stopReel(); review(); };
+      const rb = host.querySelector("#review"); if (rb) rb.onclick = () => { stopReel(); review(); };
     };
 
     // ---- potvrzování: přeskakuje mezi akcemi, u každé klik na výsledek a hráče ----
@@ -1210,7 +1214,7 @@
     };
 
     if (saved && saved.akce && saved.akce.length) summary();
-    else host.innerHTML = `<div class="pad"><button class="btn" id="review">＋ Značit střely ručně</button></div>`, host.querySelector("#review").onclick = review;
+    else if (editor()) host.innerHTML = `<div class="pad"><button class="btn" id="review">＋ Značit střely ručně</button></div>`, host.querySelector("#review").onclick = review;
   }
 
   function footer() {
