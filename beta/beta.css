@@ -314,3 +314,5 @@
 .b-prog-info .muted b { font-weight: 500; } .b-prog-info .muted b.w { font-weight: 800; color: var(--text); }
 .b-pi-s i { width: 8px; height: 8px; border-radius: 50%; }
 .b-pi-s i.s1 { background: var(--s1); } .b-pi-s i.s2 { background: var(--s2); }
+.b-isme { margin-top: 10px; font: inherit; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; cursor: pointer; }
+.b-isme.on { background: #ff9a5c; border-color: #ff9a5c; color: #062c57; }

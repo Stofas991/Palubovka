@@ -1802,7 +1802,7 @@
           <a class="b-phero-team" href="#/tym/${p.tym}">${p.cislo ? `#${esc(p.cislo)} · ` : ""}${esc(tn)}</a>
           <h1>${nameHtml}</h1>
           ${badges.length ? `<div class="b-phero-badges">${badges.map((b) => `<span>${b}</span>`).join("")}</div>` : ""}
-          ${p.tym === state.config.vychozi_tym ? `<button class="b-isme ${localStorage.getItem(LS_JA) === p.id ? "on" : ""}" data-isme>${localStorage.getItem(LS_JA) === p.id ? "★ To jsem já" : "☆ To jsem já"}</button>` : ""}
+          ${p.tym === state.config.vychozi_tym ? `<button class="b-isme ${localStorage.getItem(LS_JA) === p.id ? "on" : ""}" data-isme>${localStorage.getItem(LS_JA) === p.id ? "★ Hledaný hráč" : "☆ Hledat ve statistikách"}</button>` : ""}
           <div class="b-kpi">${kpi.map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>
         </div>
       </section>
@@ -1821,7 +1821,7 @@
     if (im) im.onclick = () => {
       const on = localStorage.getItem(LS_JA) === p.id;
       if (on) localStorage.removeItem(LS_JA); else localStorage.setItem(LS_JA, p.id);
-      im.classList.toggle("on", !on); im.textContent = on ? "☆ To jsem já" : "★ To jsem já";
+      im.classList.toggle("on", !on); im.textContent = on ? "☆ Hledat ve statistikách" : "★ Hledaný hráč";
     };
     const all = app.querySelector("[data-all]");
     if (all) all.onclick = () => { app.querySelectorAll(".b-plog tr.more").forEach((tr) => (tr.hidden = false)); all.remove(); };
@@ -1875,9 +1875,9 @@
       };
       el.innerHTML = `<div class="b-st-bar">
           <div class="seg"><button data-s="liga" class="${scope === "liga" ? "on" : ""}">Celá liga</button><button data-s="tym" class="${scope === "tym" ? "on" : ""}">${esc(teamName(mine))}</button></div>
-          <label class="b-ja"><span>Kdo jsi?</span><select id="b-ja"><option value="">– vyber se –</option>${myPs.map((p) => `<option value="${esc(p.id)}" ${p.id === ja ? "selected" : ""}>${esc(p.cislo || "")} ${esc(p.jmeno)}</option>`).join("")}</select></label>
+          <label class="b-ja"><span>Hledaný hráč</span><select id="b-ja"><option value="">– nikdo –</option>${myPs.map((p) => `<option value="${esc(p.id)}" ${p.id === ja ? "selected" : ""}>${esc(p.cislo || "")} ${esc(p.jmeno)}</option>`).join("")}</select></label>
         </div>
-        ${ja && st.byPid.get(ja) ? `<p class="muted small b-ja-note">Tvoje řádky jsou zvýrazněné oranžově, hráči ${esc(teamName(mine))} modře.</p>` : `<p class="muted small b-ja-note">Vyber se v „Kdo jsi?“ a v každém pořadí uvidíš, kolikátý jsi.</p>`}
+        ${ja && st.byPid.get(ja) ? `<p class="muted small b-ja-note">${esc(st.byPid.get(ja).jmeno)} je zvýrazněný oranžově, ostatní hráči ${esc(teamName(mine))} modře.</p>` : `<p class="muted small b-ja-note">Vyber hledaného hráče a v každém pořadí uvidíš, kolikátý je.</p>`}
         <div class="lead-grid">${kats.map(card).join("")}</div>` + recordsHtml(scope, mine);
       el.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => { scope = b.dataset.s; localStorage.setItem("statsScope", scope); draw(); });
       el.querySelector("#b-ja").onchange = (e) => { if (e.target.value) localStorage.setItem(LS_JA, e.target.value); else localStorage.removeItem(LS_JA); pageStatsBeta(); };
@@ -1894,7 +1894,7 @@
       box.className = "b-sheet";
       box.innerHTML = `<div class="b-sheet-bg" data-close></div><div class="b-sheet-in" role="dialog" aria-label="${kat.t}">
         <div class="b-sheet-h"><div><b>${kat.t}</b><small class="muted">${scope === "liga" ? "celá liga" : esc(teamName(mine))} · ${r.length} hráčů${kat.note ? " · " + kat.note : ""}</small></div><button data-close aria-label="Zavřít">✕</button></div>
-        ${me ? `<div class="b-sheet-me">Jsi <b>${me.rk}.</b> z ${r.length} · ${kat.f(me.p)} <button data-me>Ukaž mě</button></div>` : ""}
+        ${me ? `<div class="b-sheet-me"><span>${esc(me.p.jmeno)} je <b>${me.rk}.</b> z ${r.length} · ${kat.f(me.p)}</span><button data-me>Najít</button></div>` : ""}
         <input class="b-sheet-q" type="search" placeholder="Hledat hráče nebo tým…" aria-label="Hledat">
         <div class="b-sheet-list"><table class="b-rank"><thead><tr><th>#</th><th class="l">Hráč</th><th>${kat.k === "th" ? "TH %" : "Hodnota"}</th><th class="x">${kat.k === "th" ? "dáno" : ""}</th><th>Z</th></tr></thead><tbody>
         ${r.map(({ p, rk }) => `<tr class="${cls(p)}" data-q="${esc((p.jmeno + " " + teamName(p.tym)).toLowerCase())}" data-pid="${esc(p.id)}"><td class="rk">${rk}.</td>
