@@ -1911,7 +1911,9 @@
     const el = document.getElementById("stats");
     if (!el) return;
     if (!st) { el.innerHTML = `<p class="empty">Statistiky se nepodařilo načíst.</p>`; return; }
-    const ja = localStorage.getItem(LS_JA) || "";
+    // hledaný hráč platí jen pro hráče aktuálního „mého týmu“ (jinak by zůstal zvýrazněný, i když ho výběr neukazuje)
+    const jaUlozeny = localStorage.getItem(LS_JA) || "";
+    const ja = st.byPid.get(jaUlozeny)?.tym === mine ? jaUlozeny : "";
     const myPs = st.players.filter((p) => p.tym === mine).sort((a, b) => a.jmeno.localeCompare(b.jmeno, "cs"));
     const cls = (p) => [p.tym === mine ? "mine" : "", p.id === ja ? "me" : ""].join(" ");
     const draw = () => {
