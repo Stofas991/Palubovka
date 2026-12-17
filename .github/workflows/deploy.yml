@@ -29,7 +29,7 @@ jobs:
       - name: Připravit soubory webu
         run: |
           mkdir _site
-          cp -r index.html app.js style.css sw.js manifest.webmanifest config.json assets data _site/
+          cp -r index.html app.js style.css sw.js manifest.webmanifest config.json assets data beta _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
