@@ -2,2330 +2,2734 @@
  "553788": {
   "akce": [
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "21137",
     "kos": "R",
+    "stav": "nedano",
     "t": 11.9,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 30.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 35.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "5381",
     "kos": "F",
+    "stav": "nedano",
     "t": 39.2,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "21137",
     "kos": "R",
+    "stav": "nedano",
     "t": 48.3,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 62.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 66.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 70.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 72.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 76.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 79.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "6344",
     "kos": "F",
+    "stav": "nedano",
     "t": 82.4,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 85.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 88.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 90.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "4014",
     "kos": "R",
+    "stav": "dano",
     "t": 105.2,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 112.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 116.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 119.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "668",
     "kos": "F",
+    "stav": "dano",
     "t": 122.7,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "19504",
     "kos": "R",
+    "stav": "dano",
     "t": 140.3,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 148.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 152.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 155.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "668",
     "kos": "F",
+    "stav": "nedano",
     "t": 160.5,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "92767",
     "kos": "R",
+    "stav": "nedano",
     "t": 176.5,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 183.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 185.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "8108",
     "kos": "F",
+    "stav": "dano",
     "t": 195.9,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 199.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "19504",
     "kos": "R",
+    "stav": "dano",
     "t": 216.1,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 217.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 219.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 223.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "83199",
     "kos": "R",
+    "stav": "dano",
     "t": 243.6,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 270.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 320.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 327.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "6344",
     "kos": "F",
+    "stav": "nedano",
     "t": 332.3,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 334.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 347.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 357.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 363.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 367.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 371.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "93979",
     "kos": "F",
+    "stav": "nedano",
     "t": 374.1,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "93979",
     "kos": "F",
+    "stav": "dano",
     "t": 383.7,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 386.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 388.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 421.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "5381",
     "kos": "F",
+    "stav": "nedano",
     "t": 425.9,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 428.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 431.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 448.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 454.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 460.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "92767",
     "kos": "R",
+    "stav": "dano",
     "t": 468.1,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 471.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 475.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "9135",
     "kos": "F",
+    "stav": "nedano",
     "t": 494.7,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 498.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 506.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "21137",
     "kos": "R",
+    "stav": "dano",
     "t": 512.7,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 518.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "9135",
     "kos": "F",
+    "stav": "nedano",
     "t": 525.3,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 546.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 549.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 550.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 553.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 556.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 562.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 588.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "19504",
     "kos": "R",
+    "stav": "dano",
     "t": 594.7,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 606.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "19504",
     "kos": "R",
+    "stav": "nedano",
     "t": 623.6,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 625.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 627.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 632.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 3,
+    "hrac": "5381",
     "kos": "F",
+    "stav": "nedano",
     "t": 659.0,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 662.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "19504",
     "kos": "R",
+    "stav": "nedano",
     "t": 665.6,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "9487",
     "kos": "R",
+    "stav": "dano",
     "t": 668.7,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "39392",
     "kos": "R",
+    "stav": "dano",
     "t": 697.4,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 701.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 717.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 721.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 732.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 737.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "42924",
     "kos": "R",
+    "stav": "nedano",
     "t": 750.4,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 753.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 757.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 763.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 765.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 767.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "8108",
     "kos": "F",
+    "stav": "nedano",
     "t": 771.2,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 774.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 783.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 790.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 791.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 795.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "19504",
     "kos": "R",
+    "stav": "nedano",
     "t": 804.0,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 807.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 835.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 840.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "8108",
     "kos": "F",
+    "stav": "dano",
     "t": 844.2,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 849.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 3,
+    "hrac": "39392",
     "kos": "R",
+    "stav": "nedano",
     "t": 860.6,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 873.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 877.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 893.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 901.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 907.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 913.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 920.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 933.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "92767",
     "kos": "R",
+    "stav": "nedano",
     "t": 950.3,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 963.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 966.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 968.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "92767",
     "kos": "R",
+    "stav": "dano",
     "t": 976.0,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 991.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 993.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 3,
+    "hrac": "39392",
     "kos": "R",
+    "stav": "nedano",
     "t": 997.8,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1000.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1003.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1007.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 3,
+    "hrac": "5381",
     "kos": "F",
+    "stav": "nedano",
     "t": 1033.1,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1037.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "4014",
     "kos": "R",
+    "stav": "nedano",
     "t": 1051.2,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "4014",
     "kos": "R",
+    "stav": "nedano",
     "t": 1054.2,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "92767",
     "kos": "R",
+    "stav": "dano",
     "t": 1081.2,
+    "tym": "10506",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "92767",
     "kos": "R",
+    "stav": "dano",
     "t": 1084.7,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 1090.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 1093.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1096.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 1119.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "668",
     "kos": "F",
+    "stav": "nedano",
     "t": 1129.7,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "668",
     "kos": "F",
+    "stav": "nedano",
     "t": 1133.4,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1137.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 1140.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 1150.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 3,
+    "hrac": "4014",
     "kos": "R",
+    "stav": "nedano",
     "t": 1153.4,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 1155.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1159.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "91800",
     "kos": "F",
+    "stav": "nedano",
     "t": 1162.8,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "21137",
     "kos": "R",
+    "stav": "nedano",
     "t": 1179.0,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 1181.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1190.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1193.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1195.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1201.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1253.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1256.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1269.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 1271.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 1274.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 1278.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 1283.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "21137",
     "kos": "R",
+    "stav": "nedano",
     "t": 1317.8,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "668",
     "kos": "F",
+    "stav": "dano",
     "t": 1329.2,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
     "kos": "F",
+    "stav": "neni",
     "t": 1334.1,
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "668",
     "kos": "F",
+    "stav": "dano",
     "t": 1338.3,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1343.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 1354.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 3,
+    "hrac": "19504",
     "kos": "R",
+    "stav": "nedano",
     "t": 1361.3,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 1366.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 1369.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 1381.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 3,
+    "hrac": "668",
     "kos": "F",
+    "stav": "nedano",
     "t": 1406.6,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1419.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 3,
+    "hrac": "8108",
     "kos": "F",
+    "stav": "nedano",
     "t": 1426.0,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1430.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "21137",
     "kos": "F",
+    "stav": "nedano",
     "t": 1445.5,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 3,
+    "hrac": "93979",
     "kos": "R",
+    "stav": "nedano",
     "t": 1454.1,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "9487",
     "kos": "F",
+    "stav": "nedano",
     "t": 1465.4,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "21137",
     "kos": "F",
+    "stav": "dano",
     "t": 1471.7,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1478.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1497.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1502.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1509.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1512.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1519.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "21137",
     "kos": "F",
+    "stav": "dano",
     "t": 1523.0,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1528.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "4014",
     "kos": "F",
+    "stav": "dano",
     "t": 1556.9,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1582.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1597.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1603.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1606.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "19504",
     "kos": "F",
+    "stav": "dano",
     "t": 1619.0,
+    "tym": "10506",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1637.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1640.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1642.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 3,
+    "hrac": "8108",
     "kos": "R",
+    "stav": "nedano",
     "t": 1676.7,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1681.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "19504",
     "kos": "F",
+    "stav": "dano",
     "t": 1692.7,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1695.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1708.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "19504",
     "kos": "F",
+    "stav": "dano",
     "t": 1711.9,
+    "tym": "10506",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1736.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1741.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1746.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1750.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 3,
+    "hrac": "668",
     "kos": "R",
+    "stav": "nedano",
     "t": 1762.5,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "4014",
     "kos": "F",
+    "stav": "nedano",
     "t": 1773.0,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "21137",
     "kos": "F",
+    "stav": "dano",
     "t": 1778.1,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1781.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1789.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 1798.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "9135",
     "kos": "R",
+    "stav": "nedano",
     "t": 1816.6,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1820.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1833.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1838.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1868.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "21137",
     "kos": "F",
+    "stav": "nedano",
     "t": 1871.8,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "4014",
     "kos": "F",
+    "stav": "nedano",
     "t": 1876.0,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1878.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "668",
     "kos": "R",
+    "stav": "nedano",
     "t": 1905.4,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1927.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1930.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "19504",
     "kos": "F",
+    "stav": "nedano",
     "t": 1954.8,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1975.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1977.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "42924",
     "kos": "F",
+    "stav": "nedano",
     "t": 1983.3,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 1985.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2002.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2006.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2013.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2029.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "42924",
     "kos": "F",
+    "stav": "nedano",
     "t": 2032.5,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2034.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2058.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "92767",
     "kos": "F",
+    "stav": "nedano",
     "t": 2063.7,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2081.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "4014",
     "kos": "F",
+    "stav": "nedano",
     "t": 2086.1,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "21137",
     "kos": "F",
+    "stav": "dano",
     "t": 2101.0,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "668",
     "kos": "R",
+    "stav": "nedano",
     "t": 2140.0,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "21137",
     "kos": "F",
+    "stav": "dano",
     "t": 2154.8,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2157.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2160.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2163.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2184.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2188.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2226.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2228.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "4014",
     "kos": "F",
+    "stav": "nedano",
     "t": 2243.7,
+    "tym": "10506",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "4014",
     "kos": "F",
+    "stav": "nedano",
     "t": 2254.5,
+    "tym": "10506",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "21137",
     "kos": "F",
+    "stav": "nedano",
     "t": 2271.3,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2276.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2280.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2307.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2310.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2316.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "668",
     "kos": "R",
+    "stav": "nedano",
     "t": 2320.9,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2326.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2345.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 3,
+    "hrac": "8108",
     "kos": "R",
+    "stav": "nedano",
     "t": 2348.8,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2361.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2364.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2375.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "8108",
     "kos": "R",
+    "stav": "nedano",
     "t": 2385.6,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "8108",
     "kos": "R",
+    "stav": "dano",
     "t": 2399.1,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "21137",
     "kos": "F",
+    "stav": "nedano",
     "t": 2417.1,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2443.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "4014",
     "kos": "F",
+    "stav": "nedano",
     "t": 2461.5,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2463.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2472.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "92767",
     "kos": "F",
+    "stav": "nedano",
     "t": 2480.0,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2482.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "6344",
     "kos": "R",
+    "stav": "nedano",
     "t": 2496.8,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2502.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2506.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "9487",
     "kos": "F",
+    "stav": "nedano",
     "t": 2509.3,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2516.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2524.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2538.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2541.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2547.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2564.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2567.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "5381",
     "kos": "R",
+    "stav": "dano",
     "t": 2595.5,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2600.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
     "kos": "R",
+    "stav": "neni",
     "t": 2607.2,
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2628.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2632.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2636.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2639.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2642.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2644.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2646.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2652.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2655.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2659.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2663.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "668",
     "kos": "R",
+    "stav": "nedano",
     "t": 2678.4,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2690.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2722.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "668",
     "kos": "R",
+    "stav": "nedano",
     "t": 2745.3,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "668",
     "kos": "R",
+    "stav": "dano",
     "t": 2757.9,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2770.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2773.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2777.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 3,
+    "hrac": "4014",
     "kos": "F",
+    "stav": "nedano",
     "t": 2780.9,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2786.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2798.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2814.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2816.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "21137",
     "kos": "F",
+    "stav": "nedano",
     "t": 2820.3,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2822.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2850.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "14100",
     "kos": "F",
+    "stav": "nedano",
     "t": 2853.7,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2867.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2870.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "4014",
     "kos": "F",
+    "stav": "dano",
     "t": 2881.2,
+    "tym": "10506",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "4014",
     "kos": "F",
+    "stav": "nedano",
     "t": 2893.9,
+    "tym": "10506",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "9487",
     "kos": "F",
+    "stav": "nedano",
     "t": 2897.5,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2936.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2939.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2945.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2971.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2974.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "14100",
     "kos": "F",
+    "stav": "nedano",
     "t": 2980.7,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 2983.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2989.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2995.5,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 2998.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 3009.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 3016.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 3023.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "668",
     "kos": "R",
+    "stav": "nedano",
     "t": 3025.0,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 3,
+    "hrac": "668",
     "kos": "R",
+    "stav": "nedano",
     "t": 3031.0,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "8108",
     "kos": "R",
+    "stav": "nedano",
     "t": 3033.4,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3076.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "21137",
     "kos": "F",
+    "stav": "dano",
     "t": 3084.0,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "14100",
     "kos": "F",
+    "stav": "dano",
     "t": 3087.4,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "6344",
     "kos": "R",
+    "stav": "nedano",
     "t": 3123.0,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "21137",
     "kos": "F",
+    "stav": "nedano",
     "t": 3145.6,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3155.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 3156.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3167.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "19504",
     "kos": "F",
+    "stav": "nedano",
     "t": 3174.4,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3178.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 3,
+    "hrac": "668",
     "kos": "R",
+    "stav": "nedano",
     "t": 3187.8,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 3,
+    "hrac": "8108",
     "kos": "R",
+    "stav": "dano",
     "t": 3196.6,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "92767",
+    "stav": "dano",
+    "t": 3213.5,
+    "tym": "10506",
+    "v": 0
+   },
+   {
+    "body": 2,
+    "hrac": "4014",
     "kos": "F",
+    "stav": "nedano",
     "t": 3214.1,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3228.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3233.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "92767",
     "kos": "F",
+    "stav": "nedano",
     "t": 3237.0,
+    "tym": "10506",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 3257.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "668",
     "kos": "R",
+    "stav": "dano",
     "t": 3263.5,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "668",
     "kos": "R",
+    "stav": "nedano",
     "t": 3275.4,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3284.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3287.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3290.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3297.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3310.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "4014",
     "kos": "F",
+    "stav": "nedano",
     "t": 3315.4,
+    "tym": "10506",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 1,
+    "hrac": "4014",
     "kos": "F",
+    "stav": "nedano",
     "t": 3331.1,
+    "tym": "10506",
+    "typ": "TH",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "92767",
     "kos": "F",
+    "stav": "dano",
     "t": 3359.9,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "19504",
     "kos": "F",
+    "stav": "dano",
     "t": 3385.5,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3404.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3406.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3408.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "19504",
     "kos": "F",
+    "stav": "dano",
     "t": 3411.8,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3414.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "4014",
     "kos": "F",
+    "stav": "dano",
     "t": 3426.4,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3448.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3452.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3454.7,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3461.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3468.6,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3480.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3482.4,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3485.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3496.2,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "14100",
     "kos": "F",
+    "stav": "nedano",
     "t": 3505.9,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3508.0,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3527.9,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3532.3,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3537.1,
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3539.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "14100",
     "kos": "F",
+    "stav": "nedano",
     "t": 3559.0,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "92767",
     "kos": "F",
+    "stav": "nedano",
     "t": 3568.7,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 3,
+    "hrac": "5381",
     "kos": "R",
+    "stav": "nedano",
     "t": 3579.9,
+    "tym": "14901",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "R",
+    "stav": "neni",
     "t": 3589.8,
     "v": 0
    },
    {
-    "ai": "kandidat",
+    "body": 2,
+    "hrac": "4014",
     "kos": "F",
+    "stav": "nedano",
     "t": 3610.9,
+    "tym": "10506",
     "v": 0
    },
    {
-    "ai": "kandidat",
     "kos": "F",
+    "stav": "neni",
     "t": 3614.2,
     "v": 0
    }
@@ -4857,7 +5261,7 @@
     "zdroj": "AI (claude-haiku-5-5)"
    }
   ],
-  "potvrzeno": false,
+  "potvrzeno": true,
   "upraveno": "2026-12-17",
   "zdroj": "AI (claude-haiku-5-5), převzato 388 dřívějších akcí"
  }
