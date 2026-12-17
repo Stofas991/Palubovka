@@ -337,7 +337,7 @@
         ${badges.length ? `<div class="chips">${badges.map((b) => `<span class="badge">${b}</span>`).join("")}</div>` : ""}
       </div>
       <div class="tiles">${tiles.map(([l, v, d]) => `<div class="tile"><span class="tl">${l}</span><span class="tv">${esc(v)}</span><span class="td">${esc(d)}</span></div>`).join("")}</div>
-      ${videoShots(pid)}
+      ${videoShots(pid, p)}
       <h2 class="section">Body v zápasech</h2>
       <div class="card pad">${pointsChart(p)}</div>
       <h2 class="section">Zápasy</h2>
@@ -353,7 +353,7 @@
   }
 
   // Střelba z potvrzených akcí na videích: úspěšnost + odkazy přímo na situace
-  function videoShots(pid) {
+  function videoShots(pid, p) {
     const shots = [];
     for (const [gid, e] of Object.entries(state.akce || {})) {
       const g = state.liga.zapasy.find((x) => x.id === gid);
@@ -367,12 +367,21 @@
       return `<div class="tile"><span class="tl">${label}</span><span class="tv">${arr.length ? Math.round((m / arr.length) * 100) + " %" : "–"}</span><span class="td">${m} z ${arr.length}</span></div>`;
     };
     const list = shots.slice().sort((a, b) => b.g.datum.localeCompare(a.g.datum) || a.t - b.t);
+    const perGame = [...new Set(list.map((a) => a.g.id))].map((gid) => {
+      const s = list.filter((a) => a.g.id === gid), g = s[0].g;
+      const vb = s.filter((a) => a.stav === "dano").reduce((x, a) => x + (a.body || (isFT(a) ? 1 : 2)), 0);
+      const ob = p?.rows.find((r) => r.g.id === gid)?.body;
+      return `<li class="reel-g"><div><strong>${fmtShort(g.datum)} proti ${esc(oppOf(g, s[0].tym).nazev)}</strong><br>
+        <span class="who">${s.length} ${s.length === 1 ? "střela" : s.length < 5 ? "střely" : "střel"} · video zachytilo ${vb}${ob != null ? ` z ${ob}` : ""} bodů</span></div>
+        <a class="btn primary" href="#/zapas/${gid}/s-${encodeURIComponent(pid)}">▶ Sestřih</a></li>`;
+    }).join("");
     return `<h2 class="section">Střelba z videa</h2>
+      <div class="card"><ul class="events">${perGame}</ul></div>
       <div class="tiles">${tile("Z pole", shots.filter((a) => !isFT(a)))}${tile("Trojky", shots.filter((a) => a.body === 3))}${tile("Trestné hody", shots.filter(isFT))}</div>
       <div class="card"><ul class="events">${list.slice(0, 30).map((a) => `<li><a class="evl" href="${clipHash(a.g.id, a)}"><span class="t">${fmtSec(a.t)}</span>
         <span><span class="${a.stav === "dano" ? "made" : "miss"}">${a.stav === "dano" ? "●" : "○"}</span> ${a.stav === "dano" ? "koš" : "nedáno"} · ${a.body === 1 || a.typ === "TH" ? "trestný hod" : a.body === 3 ? "trojka" : "za 2"}<br>
         <span class="who">${fmtShort(a.g.datum)} proti ${esc(oppOf(a.g, a.tym).nazev)}</span></span><span class="play">▶</span></a></li>`).join("")}</ul></div>
-      <p class="muted small">Z potvrzených akcí na videu (${games} ${games === 1 ? "zápas" : games < 5 ? "zápasy" : "zápasů"}). Klepni pro přehrání situace.</p>`;
+      <p class="muted small">Z potvrzených akcí na videu (${games} ${games === 1 ? "zápas" : games < 5 ? "zápasy" : "zápasů"}). Video nemusí zachytit celý zápas, procenta jsou jen z toho, co na něm je. Klepni pro přehrání situace.</p>`;
   }
 
   // Sloupcový graf bodů po zápasech (jedna řada → bez legendy; čárkovaně průměr)
@@ -604,8 +613,8 @@
       </div>
       <div id="box"></div>` + footer();
 
-    const jm = sub && /^t(\d+)-([\d.]+)$/.exec(sub);
-    if (v) renderVideo(v, g, jm ? { v: Number(jm[1]), t: Number(jm[2]) } : null);
+    const jm = sub && /^t(\d+)-([\d.]+)$/.exec(sub), sm = sub && /^s-(.+)$/.exec(sub);
+    if (v) renderVideo(v, g, jm ? { v: Number(jm[1]), t: Number(jm[2]) } : sm ? { hrac: sm[1] } : null);
 
     if (g.skore) {
       const bx = await box(id);
@@ -673,6 +682,7 @@
       part: () => Math.max(0, cur),
       time: () => (kind === "mp4" ? video.currentTime : yt && yt.getCurrentTime ? yt.getCurrentTime() : 0),
       pause: () => (kind === "mp4" ? video.pause() : yt && yt.pauseVideo && yt.pauseVideo()),
+      duration: () => (kind === "mp4" ? video.duration || 0 : yt && yt.getDuration ? yt.getDuration() : 0),
     };
   }
 
@@ -724,8 +734,8 @@
       seekTo(e.v, e.s - 3); // 3 s před akcí
     });
 
-    await (jump ? select(jump.v, Math.max(0, jump.t - 4), true) : select(0));
-    renderAkce(g, vids, P, seekTo);
+    await (jump && jump.t != null ? select(jump.v, Math.max(0, jump.t - 4), true) : select(0));
+    renderAkce(g, vids, P, seekTo, jump && jump.hrac);
   }
 
   // ---------- střely z videa (data/akce.json) ----------
@@ -734,7 +744,7 @@
   const typTxt = (a) => (a.body === 1 || a.typ === "TH" ? "trestný hod" : a.body === 3 ? "trojka" : "za 2");
   const LS_DRAFT = (id) => `akce-koncept-${id}`;
 
-  async function renderAkce(g, vids, P, seekTo) {
+  async function renderAkce(g, vids, P, seekTo, startHrac) {
     const host = document.getElementById("akce");
     if (!host) return;
     const saved = state.akce[g.id];
@@ -812,39 +822,134 @@
       return out;
     };
 
+    // Začátky čtvrtin se označí při potvrzování (akce se stav "q", body = číslo čtvrtiny)
+    const ctvrtiny = (list) => list.filter((a) => a.stav === "q").sort((x, y) => (x.v || 0) - (y.v || 0) || x.t - y.t);
+    const ctvrtinaOf = (qs, a) => {
+      let q = 0;
+      for (const m of qs) if ((m.v || 0) < (a.v || 0) || ((m.v || 0) === (a.v || 0) && m.t <= a.t)) q = m.body || q + 1;
+      return q;
+    };
+    const qTxt = (n) => (n >= 5 ? "prodloužení" : `${n}. čtvrtina`);
+
     const summary = () => {
       const list = (saved && saved.akce) || [];
       const shots = list.filter((a) => a.stav === "dano" || a.stav === "nedano");
       const waiting = list.filter((a) => !a.stav && a.ai !== "nic").length;
-      let filter = "kose";
-      const shooters = [...new Set(shots.filter((a) => a.hrac).map((a) => a.hrac))].sort((x, y) => (people.get(x)?.jmeno || "").localeCompare(people.get(y)?.jmeno || "", "cs"));
+      const qs = ctvrtiny(list);
+      const isFT = (a) => a.body === 1 || a.typ === "TH";
+      const f = { hrac: startHrac && shots.some((a) => a.hrac === startHrac) ? startHrac : "", vysl: "dano", typ: "", q: "" };
+      let reel = null; // {items, i, timer}
+      const shooters = [...new Set(shots.filter((a) => a.hrac).map((a) => a.hrac))];
       const teamLine = (t) => {
         const s = shots.filter((a) => a.tym === t.id);
         if (!s.length) return "";
-        const fg = s.filter((a) => a.body !== 1 && a.typ !== "TH"), ft = s.filter((a) => a.body === 1 || a.typ === "TH");
+        const fg = s.filter((a) => !isFT(a)), ft = s.filter(isFT);
         const m = (arr) => arr.filter((a) => a.stav === "dano").length;
         return `<div class="vstat"><strong>${esc(t.nazev)}</strong><span>z pole ${m(fg)}/${fg.length}${fg.length ? ` (${Math.round((m(fg) / fg.length) * 100)} %)` : ""}</span>${ft.length ? `<span>TH ${m(ft)}/${ft.length}</span>` : ""}</div>`;
       };
+      const vyber = () => shots.filter((a) =>
+        (!f.hrac || a.hrac === f.hrac) &&
+        (!f.vysl || a.stav === f.vysl) &&
+        (!f.typ || (f.typ === "TH" ? isFT(a) : !isFT(a) && (a.body || 2) === Number(f.typ))) &&
+        (!f.q || ctvrtinaOf(qs, a) === Number(f.q)));
+      const seg = (key, opts) => `<div class="seg reel-seg">${opts.map(([v, l]) => `<button data-k="${key}" data-v="${v}" class="${f[key] === v ? "on" : ""}">${l}</button>`).join("")}</div>`;
+      const playerOpts = () => [g.domaci, g.hoste].map((t) => {
+        const ps = shooters.filter((h) => shots.find((a) => a.hrac === h).tym === t.id)
+          .sort((x, y) => Number(people.get(x)?.cislo || 99) - Number(people.get(y)?.cislo || 99));
+        return ps.length ? `<optgroup label="${esc(t.nazev)}">${ps.map((h) => `<option value="${esc(h)}" ${f.hrac === h ? "selected" : ""}>${esc(people.get(h)?.cislo || "")} ${esc(people.get(h)?.jmeno || h)}</option>`).join("")}</optgroup>` : "";
+      }).join("");
+      // časová osa: čtvrtiny + tečky vybraných střel (jen pro jedno video)
+      const osa = (rows) => {
+        if (vids.length !== 1) return "";
+        const dur = Math.max(P.duration() || 0, ...list.map((a) => a.t + 5));
+        const pct = (t) => `${Math.min(100, (t / dur) * 100).toFixed(2)}%`;
+        const hranice = qs.map((m, i) => `<span class="osa-q" style="left:${pct(m.t)}">${m.body >= 5 ? "P" : m.body || i + 1}</span>`).join("");
+        const tecky = rows.map((a) => `<button class="osa-d ${a.stav === "dano" ? "d" : "n"} ${a.tym === g.domaci.id ? "h" : "a"}" style="left:${pct(a.t)}" data-a="${list.indexOf(a)}" title="${fmtSec(a.t)}"></button>`).join("");
+        return `<div class="osa" aria-label="Časová osa zápasu">${hranice}${tecky}</div>
+          <div class="osa-leg muted small"><span><i class="h"></i>${esc(g.domaci.nazev)}</span><span><i class="a"></i>${esc(g.hoste.nazev)}</span>${qs.length ? "" : "<span>čtvrtiny zatím neoznačené</span>"}</div>`;
+      };
+      const reelBar = () => {
+        const el = host.querySelector("#reel");
+        if (!el) return;
+        if (!reel) { el.innerHTML = ""; return; }
+        const a = reel.items[reel.i];
+        el.innerHTML = `<div class="reel-bar"><span><b>Sestřih ${reel.i + 1}/${reel.items.length}</b> · ${pname(a) || "neurčeno"} · ${a.stav === "dano" ? "koš" : "nedáno"} ${typTxt(a)} · ${fmtSec(a.t)}</span>
+          <span><button data-r="prev" ${reel.i ? "" : "disabled"}>⏮</button><button data-r="next">⏭</button><button data-r="stop">⏹</button></span></div>`;
+        el.querySelectorAll("[data-r]").forEach((b) => b.onclick = () => (b.dataset.r === "stop" ? stopReel() : krok(b.dataset.r === "next" ? 1 : -1)));
+      };
+      const hrajReel = () => {
+        const a = reel.items[reel.i];
+        reel.konec = a.t + 2.5;
+        seekTo(a.v || 0, a.t - 4);
+        reelBar();
+      };
+      const krok = (d) => {
+        if (!reel) return;
+        reel.i += d;
+        if (reel.i < 0) reel.i = 0;
+        if (reel.i >= reel.items.length) return stopReel(true);
+        hrajReel();
+      };
+      const stopReel = (pause) => {
+        if (reel) clearInterval(reel.timer);
+        if (pause) P.pause();
+        reel = null; reelBar();
+      };
+      const startReel = () => {
+        const items = vyber().slice().sort((x, y) => (x.v || 0) - (y.v || 0) || x.t - y.t);
+        if (!items.length) return;
+        stopReel();
+        reel = { items, i: 0, konec: 0 };
+        reel.timer = setInterval(() => {
+          if (!document.body.contains(host) || document.getElementById("video")?.classList.contains("reviewing")) return stopReel();
+          if (reel && P.time() >= reel.konec && P.part() === (reel.items[reel.i].v || 0)) krok(1);
+        }, 250);
+        hrajReel();
+      };
       const draw = () => {
-        const rows = shots.filter((a) => filter === "vse" ? true : filter === "kose" ? a.stav === "dano" : a.hrac === filter);
-        host.querySelector("#shots").innerHTML = rows.length ? rows.map((a) => `
-          <li><button data-a="${list.indexOf(a)}"><span class="t">${fmtSec(a.t)}</span>
+        const rows = vyber();
+        const pts = rows.filter((a) => a.stav === "dano").reduce((x, a) => x + (a.body || (isFT(a) ? 1 : 2)), 0);
+        host.querySelector("#osa").innerHTML = osa(rows);
+        host.querySelector("#reel-go").textContent = rows.length ? `▶ Přehrát sestřih (${rows.length})` : "Nic nevybráno";
+        host.querySelector("#reel-go").disabled = !rows.length;
+        host.querySelector("#reel-info").textContent = rows.length ? `${rows.length} ${rows.length === 1 ? "střela" : rows.length < 5 ? "střely" : "střel"}${pts ? `, ${pts} b.` : ""} · ~${Math.round((rows.length * 6.5) / 60) || 1} min` : "";
+        let lastQ = -1;
+        host.querySelector("#shots").innerHTML = rows.length ? rows.map((a) => {
+          const q = qs.length ? ctvrtinaOf(qs, a) : -1;
+          const head = q !== lastQ && q > 0 ? `<li class="q-head">${qTxt(q)}</li>` : "";
+          lastQ = q;
+          return `${head}<li><button data-a="${list.indexOf(a)}"><span class="t">${fmtSec(a.t)}</span>
           <span><span class="${a.stav === "dano" ? "made" : "miss"}">${a.stav === "dano" ? "●" : "○"}</span> ${pname(a) || "<span class='muted'>neurčeno</span>"}<br>
-          <span class="who">${a.stav === "dano" ? "koš" : "nedáno"} · ${typTxt(a)}${vids.length > 1 ? ` · ${esc(vids[a.v]?.nazev || `část ${(a.v || 0) + 1}`)}` : ""}</span></span></button></li>`).join("")
-          : `<li class="empty small">Nic tu není.</li>`;
+          <span class="who">${a.stav === "dano" ? "koš" : "nedáno"} · ${typTxt(a)}${vids.length > 1 ? ` · ${esc(vids[a.v]?.nazev || `část ${(a.v || 0) + 1}`)}` : ""}</span></span></button></li>`;
+        }).join("") : `<li class="empty small">Nic tu není.</li>`;
+        host.querySelectorAll("[data-k]").forEach((b) => b.classList.toggle("on", f[b.dataset.k] === b.dataset.v));
       };
       host.innerHTML = `<h2 class="section">Střely z videa</h2><div class="card">
         ${shots.length ? `<div class="pad vstats">${teamLine(g.domaci)}${teamLine(g.hoste)}</div>
-        <div class="filter-chips"><button class="chip on" data-f="kose">Koše</button><button class="chip" data-f="vse">Všechny pokusy</button>
-          ${shooters.map((h) => `<button class="chip" data-f="${esc(h)}">${esc(people.get(h)?.jmeno.split(" ").slice(-1)[0] || h)}</button>`).join("")}</div>
+        <div class="pad reel-f">
+          <select id="reel-hrac" aria-label="Hráč"><option value="">Všichni hráči</option>${playerOpts()}</select>
+          ${seg("vysl", [["dano", "Koše"], ["nedano", "Nedané"], ["", "Vše"]])}
+          ${seg("typ", [["", "Vše"], ["2", "Za 2"], ["3", "Trojky"], ["TH", "TH"]])}
+          ${qs.length ? seg("q", [["", "Vše"], ...[...new Set(qs.map((m, i) => m.body || i + 1))].map((n) => [String(n), n >= 5 ? "Prodl." : `${n}. Q`])]) : ""}
+          <div class="reel-go"><button class="btn primary" id="reel-go"></button><span class="muted small" id="reel-info"></span></div>
+          <div id="reel"></div>
+          <div id="osa"></div>
+        </div>
         <ul class="events" id="shots"></ul>` : `<p class="pad muted" style="margin:0">${waiting ? `AI našla ${waiting} ${waiting === 1 ? "možnou akci" : waiting < 5 ? "možné akce" : "možných akcí"} u košů. Projdi je a ke každé klikni, kdo střílel – trvá to pár minut.` : "Zatím žádné potvrzené střely."}</p>`}
         <div class="pad"><button class="btn ${waiting ? "primary" : ""}" id="review">${waiting ? `Potvrdit akce (${waiting} čeká)` : "Upravit akce"}</button></div></div>`;
       if (shots.length) {
         draw();
-        host.querySelectorAll(".chip[data-f]").forEach((c) => c.onclick = () => { filter = c.dataset.f; host.querySelectorAll(".chip[data-f]").forEach((x) => x.classList.toggle("on", x === c)); draw(); });
-        host.querySelector("#shots").onclick = (ev) => { const b = ev.target.closest("[data-a]"); if (b) { const a = list[Number(b.dataset.a)]; seekTo(a.v || 0, a.t - 4); } };
+        host.querySelectorAll("[data-k]").forEach((b) => b.onclick = () => { f[b.dataset.k] = b.dataset.v; stopReel(); draw(); });
+        host.querySelector("#reel-hrac").onchange = (e) => { f.hrac = e.target.value; stopReel(); draw(); };
+        host.querySelector("#reel-go").onclick = startReel;
+        const jdi = (ev) => { const b = ev.target.closest("[data-a]"); if (b) { stopReel(); const a = list[Number(b.dataset.a)]; seekTo(a.v || 0, a.t - 4); } };
+        host.querySelector("#shots").onclick = jdi;
+        host.querySelector("#osa").onclick = jdi;
+        const pv = document.querySelector("#pw video");
+        if (pv && !pv.duration) pv.addEventListener("loadedmetadata", draw, { once: true });
+        if (f.hrac) host.querySelector("#reel-go").scrollIntoView({ block: "center" });
       }
-      host.querySelector("#review").onclick = review;
+      host.querySelector("#review").onclick = () => { stopReel(); review(); };
     };
 
     // ---- potvrzování: přeskakuje mezi akcemi, u každé klik na výsledek a hráče ----
@@ -865,6 +970,7 @@
       let last = null, flash = false;
       const descr = (a) => {
         if (a.stav === "neni") return "není střela";
+        if (a.stav === "q") return `začátek – ${qTxt(a.body || 1)}`;
         const p = a.hrac && people.get(a.hrac);
         const who = p ? `${p.cislo} ${p.jmeno}` : `${teamOf(a.tym)?.nazev || ""} (hráč neurčen)`;
         return `${a.stav === "dano" ? "Koš" : "Nedáno"} · ${typTxt(a)} · ${who}`;
@@ -910,12 +1016,14 @@
           ${sus.size ? `<div class="rv-sus"><span>⚠ ${sus.size} ${sus.size === 1 ? "akce asi nesedí" : sus.size < 5 ? "akce asi nesedí" : "akcí asi nesedí"}</span><button data-sus="${dalsiSus}">Projít další ›</button></div>` : ""}
           ${nic ? `<div class="rv-nic"><span>AI kontrola vyřadila ${nic} ${nic === 1 ? "chvíli" : nic < 5 ? "chvíle" : "chvil"} jako „asi nic“ – ${showNic ? "procházíš je také" : "přeskakují se"}.</span><button data-nic>${showNic ? "Přeskakovat" : "Projít i ty"}</button></div>` : ""}
           ${la && la.stav ? `<div class="rv-last ${flash ? "flash" : ""}" role="status"><span>✓ Uloženo: akce ${last + 1} (${fmtSec(la.t)}) – ${esc(descr(la))}</span><button data-fix>Opravit</button></div>` : ""}
-          <div class="rv-dots" aria-label="Přehled akcí">${list.map((x, i) => `<button data-i="${i}" class="${x.stav === "dano" ? "d" : x.stav === "nedano" ? "n" : x.stav === "neni" ? "x" : x.ai === "nic" ? "z" : ""} ${i === cur ? "cur" : ""} ${sus.has(i) ? "sus" : ""}" title="${i + 1}. ${fmtSec(x.t)}${x.stav ? " – " + esc(descr(x)) : " – čeká"}"></button>`).join("")}</div>
+          <div class="rv-dots" aria-label="Přehled akcí">${list.map((x, i) => `<button data-i="${i}" class="${x.stav === "dano" ? "d" : x.stav === "nedano" ? "n" : x.stav === "neni" ? "x" : x.stav === "q" ? "q" : x.ai === "nic" ? "z" : ""} ${i === cur ? "cur" : ""} ${sus.has(i) ? "sus" : ""}" title="${i + 1}. ${fmtSec(x.t)}${x.stav ? " – " + esc(descr(x)) : " – čeká"}"></button>`).join("")}</div>
           ${a ? `<div class="rv-head">
             <button class="rv-nav" data-go="-1" ${cur === 0 ? "disabled" : ""}>‹</button>
             <div><strong>Akce ${cur + 1} / ${list.length}</strong> · ${fmtSec(a.t)}${vids.length > 1 ? ` · ${esc(vids[a.v || 0]?.nazev || "")}` : ""}<br>
               <span class="muted small">${a.stav ? `<b class="rv-done">✓ ${esc(descr(a))}</b>` : a.ai ? `AI: ${a.ai === "dano" ? "asi koš" : a.ai === "nedano" ? "asi nedáno" : a.ai === "kandidat" ? "míč u koše" : a.ai === "nic" ? "asi nic (vyřazeno)" : "nejisté"}${a.typ === "TH" ? " · trestný hod" : ""}` : "přidáno ručně"} · hotovo ${done}/${list.length}${nic ? ` · ${nic} vyřadila AI` : ""}</span></div>
             <button class="rv-nav" data-go="1" ${cur >= list.length - 1 ? "disabled" : ""}>›</button></div>
+          ${a.stav === "q" ? `<p class="rv-qinfo">⏱ Značka: ${esc(descr(a))}. Podle značek se střely řadí do čtvrtin a dá se z nich pouštět sestřih.</p>
+          <div class="rv-row"><button class="btn" data-delq>Smazat značku</button></div>` : `
           ${sus.has(cur) ? `<p class="rv-sus-why">⚠ ${esc(sus.get(cur))}</p>` : ""}
           <div class="rv-row three">
             <button class="rv-st ${a.stav === "dano" ? "on ok" : ""}" data-s="dano">✓ Koš</button>
@@ -933,8 +1041,9 @@
           <div class="rv-players">${roster.map((p) => {
             const vp = videoPts(p.hrac_id), op = officialPts(p.hrac_id);
             return `<button data-h="${p.hrac_id}" class="${a.hrac === p.hrac_id ? "on" : ""}"><b>${esc(p.cislo)}</b> ${esc(p.jmeno.split(" ").slice(-1)[0])}<small class="${vp > op ? "over" : vp === op && op ? "full" : ""}">${vp}/${op}</small></button>`;
-          }).join("")}<button data-h="" class="${a.stav && !a.hrac && a.tym === team ? "on" : ""}"><b>?</b> nevím</button></div>` : `<p class="muted">Žádné akce.</p>`}
+          }).join("")}<button data-h="" class="${a.stav && !a.hrac && a.tym === team ? "on" : ""}"><b>?</b> nevím</button></div>`}` : `<p class="muted">Žádné akce.</p>`}
           <div class="rv-row"><button class="btn" id="rv-replay">↺ Přehrát znovu</button><button class="btn" id="rv-add">＋ Akce v aktuálním čase</button></div>
+          <div class="rv-row"><button class="btn" id="rv-q">⏱ Tady začíná čtvrtina</button><span class="muted small">pusť video na rozskok / první míč čtvrtiny a klikni</span></div>
           ${done ? kontrolaHtml(list).replace("<details", !zbyva ? "<details open" : "<details") : ""}
           <div class="rv-row"><button class="btn primary" id="rv-send">Uložit na web</button><button class="btn" id="rv-close">Zavřít</button></div>
           <p class="muted small kbd-hint" style="margin:4px 0 0">Klávesy: <kbd>K</kbd> koš · <kbd>N</kbd> nedáno · <kbd>X</kbd> není střela · číslo dresu = hráč · <kbd>?</kbd> nevím · <kbd>S</kbd> druhý tým · <kbd>T</kbd>/<kbd>D</kbd>/<kbd>Y</kbd> TH/za 2/trojka · <kbd>←</kbd><kbd>→</kbd> akce · <kbd>R</kbd> znovu · <kbd>Esc</kbd> zavřít</p>
@@ -969,6 +1078,16 @@
           list.sort((x, y) => (x.v || 0) - (y.v || 0) || x.t - y.t);
           cur = list.findIndex((x) => x.t === t && (x.v || 0) === v); save(); draw();
         };
+        const prenumeruj = () => { ctvrtiny(list).forEach((m, i) => { m.body = Math.min(5, i + 1); }); };
+        host.querySelector("#rv-q").onclick = () => {
+          const t = Math.round(P.time() * 10) / 10, v = P.part();
+          const m = { t, v, stav: "q" };
+          list.push(m);
+          list.sort((x, y) => (x.v || 0) - (y.v || 0) || x.t - y.t);
+          prenumeruj(); cur = list.indexOf(m); save(); draw();
+        };
+        const dq = host.querySelector("[data-delq]");
+        if (dq) dq.onclick = () => { list.splice(cur, 1); prenumeruj(); cur = Math.min(cur, list.length - 1); save(); draw(); };
         host.querySelector("#rv-close").onclick = () => { clearInterval(timer); document.getElementById("video").classList.remove("reviewing"); summary(); };
         host.querySelector("#rv-send").onclick = () => send(list);
       };
@@ -1002,7 +1121,7 @@
 
     // Odeslání: GitHub issue s kompaktním zápisem, workflow ho zapíše do data/akce.json
     const send = async (list) => {
-      const code = { dano: "d", nedano: "n", neni: "x" };
+      const code = { dano: "d", nedano: "n", neni: "x", q: "q" };
       const lines = list.map((a) => [Number(a.t).toFixed(1), a.v || 0, code[a.stav] || "-", a.tym || "-", a.hrac || "-", a.body || "-", a.typ || "-", code[a.ai] || ({ nejiste: "q", kandidat: "k", nic: "z" })[a.ai] || "-", a.kos || "-"].join("_"));
       const body = `<!-- palubovka-akce -->\nZápas: ${g.id}\n\nAkce (čas_část_výsledek_tým_hráč_body_typ_ai_koš):\n${lines.join("\n")}\n`;
       const repo = state.config.github_repo || "";

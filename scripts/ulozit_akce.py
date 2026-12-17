@@ -17,9 +17,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AKCE = ROOT / "data" / "akce.json"
-STAV = {"d": "dano", "n": "nedano", "x": "neni"}
+STAV = {"d": "dano", "n": "nedano", "x": "neni", "q": "q"}  # q = začátek čtvrtiny (body = číslo čtvrtiny)
 AI = {"d": "dano", "n": "nedano", "q": "nejiste", "k": "kandidat", "z": "nic"}
-LINE = re.compile(r"^(\d+(?:\.\d+)?)_(\d+)_([dnx-])_(\d+|-)_(\d+|-)_([123-])_(TH|-)_([dnqkz-])_([A-Za-z]|-)$")
+LINE = re.compile(r"^(\d+(?:\.\d+)?)_(\d+)_([dnxq-])_(\d+|-)_(\d+|-)_([1-5-])_(TH|-)_([dnqkz-])_([A-Za-z]|-)$")
 
 
 def out(**kv):
