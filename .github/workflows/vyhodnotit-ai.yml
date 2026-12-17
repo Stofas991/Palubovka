@@ -1,0 +1,45 @@
+# Změří přesnost AI kontroly na ručně potvrzených chvílích (viz scripts/vyhodnot_kontrolu.py).
+# Spustí se změnou nastroje/vyhodnoceni/zadani.json nebo ručně; výsledek se zapíše do vysledky.json.
+name: Vyhodnotit AI
+on:
+  push:
+    branches: [main]
+    paths: [nastroje/vyhodnoceni/zadani.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vyhodnotit-ai
+  cancel-in-progress: false
+
+jobs:
+  vyhodnotit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID || 'fb6b5c487b6865d086e1601de5020a6f' }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET || 'palubovka-videa' }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q anthropic opencv-python-headless numpy boto3
+      - name: Vyhodnotit
+        run: python3 scripts/vyhodnot_kontrolu.py
+      - name: Uložit výsledky
+        if: always()
+        run: |
+          git config user.name "basket-liga-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git add nastroje/vyhodnoceni/vysledky.json 2>/dev/null || exit 0
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Výsledky vyhodnocení AI kontroly" && git push && exit 0
+            git reset -q --soft HEAD~1; git stash -q; git pull --rebase -q; git stash pop -q
+          done

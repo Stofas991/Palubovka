@@ -1,0 +1,8 @@
+{
+  "zapas": "553788",
+  "po": 6,
+  "limit": 12,
+  "modely": [
+    {"model": "claude-sonnet-5-5", "usili": "low"}
+  ]
+}
