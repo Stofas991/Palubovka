@@ -1582,6 +1582,31 @@
     document.title = `${club ? "Basket Bílovice" : t.nazev} – zápasy a videa (beta)`;
   }
 
+  // karta „Sezóna v číslech“: průměry s pořadím v lize, doma/venku, rekordy, čtvrtiny
+  function seasonCard(team) {
+    const o = teamSplit(team);
+    if (!o.z) return "";
+    const all = state.liga.tabulka.map((t) => ({ id: t.id, o: teamSplit(t.id) })).filter((x) => x.o.z);
+    const rank = (f, asc) => all.slice().sort((a, b) => (asc ? f(a.o) - f(b.o) : f(b.o) - f(a.o))).findIndex((x) => x.id === team) + 1;
+    const off = (x) => x.dal / x.z, def = (x) => x.dostal / x.z, dif = (x) => (x.dal - x.dostal) / x.z;
+    const rOff = rank(off), rDef = rank(def, true);
+    const d = dif(o);
+    const tile = (v, l, sub, cls = "", plain = false) => `<div class="b-ss ${cls}"><b>${v}</b><span>${l}</span>${sub ? `<small class="${plain ? "n" : ""}">${sub}</small>` : ""}</div>`;
+    const rec = (x, lbl) => x ? `<a class="b-ss-rec" href="#/zapas/${x.g.id}"><span>${lbl}</span><b class="${x.d > 0 ? "v" : "p"}">${x.d > 0 ? "+" : ""}${x.d}</b><small class="muted">${x.a}:${x.b} · ${x.g.domaci.id === team ? "" : "@ "}${esc(oppOf(x.g, team).nazev)}</small></a>` : "";
+    return `<section class="card pad b-season"><div class="b-cardh"><span>Sezóna v číslech</span><span>${o.z} ${o.z < 5 ? "zápasy" : "zápasů"}</span></div>
+      <div class="b-ss-grid">
+        ${tile(num(off(o)), "dáno na zápas", `${rOff}. útok ligy`)}
+        ${tile(num(def(o)), "dostáno na zápas", `${rDef}. obrana ligy`)}
+        ${tile(`${d > 0 ? "+" : ""}${num(d)}`, "rozdíl na zápas", "", d >= 0 ? "v" : "p")}
+        ${tile(`${o.doma[0]}–${o.doma[1]}`, "doma", "výhry–prohry", "", true)}
+        ${tile(`${o.venku[0]}–${o.venku[1]}`, "venku", "výhry–prohry", "", true)}
+        ${tile(o.dal, "bodů celkem", `dostáno ${o.dostal}`, "", true)}
+      </div>
+      ${o.best && o.best.d > 0 ? rec(o.best, "Nejvyšší výhra") : ""}${o.worst && o.worst.d < 0 ? rec(o.worst, "Nejvyšší prohra") : ""}
+      ${o.qn ? `<div class="b-ss-q"><div class="b-cardh"><span>Čtvrtiny v průměru</span></div>${quartersChart(o).replace("(my : soupeř)", "(tým : soupeř)").replace("Zelená = čtvrtinu vyhráváte.", "Zelená = čtvrtinu v průměru vyhrává.")}</div>` : ""}
+    </section>`;
+  }
+
   // Úvod = stránka „mého týmu“; stejná stránka slouží i pro jakýkoli jiný tým (#/tym/<id>)
   function pageHomeBeta(forTeam, sub) {
     const team = forTeam || myTeam(), today = todayStr();
@@ -1638,6 +1663,7 @@
         <button data-tab="program" class="${tab === "program" ? "on" : ""}">Program${upcoming.length ? ` (${upcoming.length})` : ""}</button></div>
       <div class="card b-list">${list.length ? list.map((g, i) => (i === 4 ? `<div class="b-more" hidden>` : "") + bRow(g, team)).join("") + (list.length > 4 ? `</div><button class="b-full" data-more>Zobrazit vše (${list.length}) ▾</button>` : "") : `<p class="empty">${tab === "program" ? "Žádné nadcházející zápasy." : "Zatím žádné výsledky."}</p>`}</div>
       ${tab === "program" && pending.length ? `<h2 class="section">Čeká na výsledek / odloženo</h2><div class="card b-list">${pending.map((g) => bRow(g, team)).join("")}</div>` : ""}
+      ${team ? seasonCard(team) : ""}
 `;
 
     const strip = tt ? `<a class="card b-strip" href="#/tabulka">

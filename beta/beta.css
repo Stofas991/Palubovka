@@ -346,3 +346,20 @@
 .b-rost td:last-child, .b-rost th:last-child { padding-right: 14px; }
 .b-roster .b-full { margin-top: 0; }
 .b-thead-n small { font-size: 12px; }
+
+/* sezóna v číslech */
+.b-season { margin: 0; }
+.b-ss-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.b-ss { background: var(--bg); border-radius: 10px; padding: 10px 8px; text-align: center; display: flex; flex-direction: column; line-height: 1.2; }
+.b-ss b { font-size: 24px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.b-ss.v b { color: var(--win); } .b-ss.p b { color: var(--p); }
+.b-ss span { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.b-ss small { font-size: 11px; font-weight: 700; color: var(--accent); margin-top: 3px; }
+.b-ss-rec { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 9px 0; border-top: 1px solid var(--line); margin-top: 10px; text-decoration: none; color: var(--text); font-size: 14px; }
+.b-ss-rec + .b-ss-rec { margin-top: 0; }
+.b-ss-rec b { font-size: 18px; grid-row: span 2; align-self: center; }
+.b-ss-rec b.v { color: var(--win); } .b-ss-rec b.p { color: var(--p); }
+.b-ss-rec small { font-size: 12px; }
+.b-ss-q { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+@media (min-width: 900px) { .b-main > .b-season { grid-column: 1 / -1; } .b-ss-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.b-ss small.n { color: var(--muted); font-weight: 500; }
