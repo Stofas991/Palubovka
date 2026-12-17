@@ -364,3 +364,6 @@
 @media (min-width: 900px) { .b-main > .b-season { grid-column: 1 / -1; } .b-ss-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .b-ss small.n { color: var(--muted); font-weight: 500; }
 .beta tr[data-team] { cursor: pointer; } .beta tr[data-team]:hover td { background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+/* videa: karty zápasů jako „Poslední zápas“ */
+.b-vids { display: grid; gap: 12px; }
+@media (min-width: 900px) { .b-vids { grid-template-columns: 1fr 1fr; } .beta main[data-page="videa"] { max-width: 1000px; } }
