@@ -314,8 +314,6 @@
 .b-prog-info .muted b { font-weight: 500; } .b-prog-info .muted b.w { font-weight: 800; color: var(--text); }
 .b-pi-s i { width: 8px; height: 8px; border-radius: 50%; }
 .b-pi-s i.s1 { background: var(--s1); } .b-pi-s i.s2 { background: var(--s2); }
-.b-isme { margin-top: 10px; font: inherit; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; cursor: pointer; }
-.b-isme.on { background: #ff9a5c; border-color: #ff9a5c; color: #062c57; }
 /* statistiky zápasu: tlačítka týmů stálé velikosti, tabulky na stejném místě */
 .b-teamsel button { border-width: 1px !important; font-weight: 700 !important; min-height: 46px; }
 .b-teamsel button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
@@ -323,3 +321,7 @@
 .b-st-stack { display: grid; }
 .b-st-pane { grid-area: 1 / 1; visibility: hidden; }
 .b-st-pane.on { visibility: visible; }
+.b-phero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.b-isme { flex: none; font: inherit; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px; border: 0; background: rgba(255,255,255,.14); color: rgba(255,255,255,.85); cursor: pointer; }
+.b-isme:hover { background: rgba(255,255,255,.22); color: #fff; }
+.b-isme.on { background: #ff9a5c; color: #062c57; }

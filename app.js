@@ -1803,10 +1803,10 @@
       <section class="b-phero">
         ${p.cislo ? `<div class="b-phero-num" aria-hidden="true">${esc(p.cislo)}</div>` : ""}
         <div class="b-phero-in">
-          <a class="b-phero-team" href="#/tym/${p.tym}">${p.cislo ? `#${esc(p.cislo)} · ` : ""}${esc(tn)}</a>
+          <div class="b-phero-top"><a class="b-phero-team" href="#/tym/${p.tym}">${p.cislo ? `#${esc(p.cislo)} · ` : ""}${esc(tn)}</a>
+            ${p.tym === state.config.vychozi_tym ? `<button class="b-isme ${localStorage.getItem(LS_JA) === p.id ? "on" : ""}" data-isme title="Zvýraznit hráče v žebříčcích statistik">${localStorage.getItem(LS_JA) === p.id ? "★ Zvýrazněný" : "☆ Zvýraznit"}</button>` : ""}</div>
           <h1>${nameHtml}</h1>
           ${badges.length ? `<div class="b-phero-badges">${badges.map((b) => `<span>${b}</span>`).join("")}</div>` : ""}
-          ${p.tym === state.config.vychozi_tym ? `<button class="b-isme ${localStorage.getItem(LS_JA) === p.id ? "on" : ""}" data-isme>${localStorage.getItem(LS_JA) === p.id ? "★ Hledaný hráč" : "☆ Hledat ve statistikách"}</button>` : ""}
           <div class="b-kpi">${kpi.map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>
         </div>
       </section>
@@ -1825,7 +1825,7 @@
     if (im) im.onclick = () => {
       const on = localStorage.getItem(LS_JA) === p.id;
       if (on) localStorage.removeItem(LS_JA); else localStorage.setItem(LS_JA, p.id);
-      im.classList.toggle("on", !on); im.textContent = on ? "☆ Hledat ve statistikách" : "★ Hledaný hráč";
+      im.classList.toggle("on", !on); im.textContent = on ? "☆ Zvýraznit" : "★ Zvýrazněný";
     };
     const all = app.querySelector("[data-all]");
     if (all) all.onclick = () => { app.querySelectorAll(".b-plog tr.more").forEach((tr) => (tr.hidden = false)); all.remove(); };
