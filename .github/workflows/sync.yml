@@ -1,8 +1,15 @@
-# Každý den stáhne rozpis, výsledky a statistiky ze svazu (ČBF) a web znovu nasadí.
+# Stáhne rozpis, výsledky a statistiky ze svazu (ČBF) a web znovu nasadí.
+#  - celé stažení 3× denně (6:17, 13:17, 22:17 v zimě)
+#  - každých 15 minut rychlá kontrola: po skončení našeho zápasu stahuje tak dlouho,
+#    dokud ČBF nezveřejní výsledek a statistiky (nejdéle 2 dny); jinak hned skončí
+#  - ručně: tlačítko „Stáhnout z ČBF“ na webu (pro správce s PINem) nebo Actions → Run workflow
 name: Synchronizace s ČBF
 on:
   schedule:
-    - cron: "17 5,21 * * *"   # 6:17 a 22:17 našeho času (v zimě)
+    - cron: "17 5,12,21 * * *"
+    - cron: "4,19,34,49 * * * *"
+  repository_dispatch:
+    types: [sync-cbf]
   workflow_dispatch:
 
 permissions:
@@ -21,10 +28,9 @@ jobs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python3 scripts/sync_cbf.py
+      # stačí systémový Python (jen standardní knihovna) – rychlá kontrola tak trvá pár sekund
+      - name: Stáhnout z ČBF
+        run: python3 scripts/sync_cbf.py ${{ github.event_name == 'schedule' && github.event.schedule == '4,19,34,49 * * * *' && '--po-zapase' || '' }}
       - id: commit
         name: Uložit změny
         run: |

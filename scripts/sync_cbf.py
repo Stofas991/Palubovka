@@ -6,6 +6,8 @@ Výstup:
   data/zapasy/<id>.json     – statistiky hráčů pro odehrané zápasy
 
 Spuštění:  python3 scripts/sync_cbf.py
+           python3 scripts/sync_cbf.py --po-zapase   rychlá kontrola: stáhne jen tehdy,
+              když náš zápas už skončil, ale výsledek nebo statistiky ještě chybí
 Používá jen standardní knihovnu Pythonu.
 """
 import datetime as dt
@@ -167,7 +169,51 @@ def build_players(games) -> int:
     return int(write_json(DATA / "hraci.json", {"hraci": hraci, "radky": radky}))
 
 
+# Po zápase našeho týmu se zkouší stahovat často (každých 15 min), dokud ČBF výsledek
+# a statistiky nezveřejní – od konce zápasu (začátek + KONEC_MIN) nejdéle CEKAT_H hodin.
+KONEC_MIN = 100
+CEKAT_H = 48
+
+
+def ceka_na_vysledek() -> list:
+    """Zápasy našeho týmu, které už skončily, ale chybí výsledek nebo statistiky hráčů."""
+    path = DATA / "liga.json"
+    if not path.exists():
+        return ["?"]
+    liga = json.loads(path.read_text(encoding="utf-8"))
+    tym = CONFIG.get("vychozi_tym")
+    try:
+        from zoneinfo import ZoneInfo
+        tz = ZoneInfo("Europe/Prague")
+    except Exception:  # noqa: BLE001
+        tz = dt.timezone(dt.timedelta(hours=1))
+    ted = dt.datetime.now(tz)
+    out = []
+    for g in liga.get("zapasy", []):
+        if tym and tym not in (g["domaci"]["id"], g["hoste"]["id"]):
+            continue
+        if not g.get("datum"):
+            continue
+        h, m = (g.get("cas") or "20:00").split(":")[:2]
+        zacatek = dt.datetime.fromisoformat(g["datum"]).replace(hour=int(h), minute=int(m), tzinfo=tz)
+        konec = zacatek + dt.timedelta(minutes=KONEC_MIN)
+        if not (konec <= ted <= konec + dt.timedelta(hours=CEKAT_H)):
+            continue
+        if not g.get("skore") or not (GAMES_DIR / f"{g['id']}.json").exists():
+            out.append(g["id"])
+    return out
+
+
 def main():
+    import sys
+    jen = None  # při rychlé kontrole se statistiky stahují jen u čekajících zápasů
+    if "--po-zapase" in sys.argv:
+        ceka = ceka_na_vysledek()
+        if not ceka:
+            print("Žádný náš zápas nečeká na výsledek – nic nestahuji.")
+            return
+        print(f"Čeká na výsledek / statistiky: {', '.join(ceka)} – stahuji.")
+        jen = set(ceka)
     phase = CONFIG["faze"]
     print(f"Stahuji rozpis fáze {phase}…")
     games = parse_schedule(fetch(f"{XML}sched.php?p={phase}"))
@@ -178,6 +224,8 @@ def main():
     changed = 0
     for g in games:
         if not g["skore"]:
+            continue
+        if jen is not None and g["id"] not in jen:
             continue
         path = GAMES_DIR / f"{g['id']}.json"
         age = (today - dt.date.fromisoformat(g["datum"])).days if g["datum"] else 999

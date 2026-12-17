@@ -1537,6 +1537,39 @@
       <span class="b-res"><b>${sk}</b>${resTxt}</span></a>`;
   }
 
+  // ruční stažení dat z ČBF (správce s PINem): spustí GitHub Action přes worker a hlídá, kdy jsou data nová
+  async function syncCbf(btn) {
+    const api = (state.config.video_api || "").replace(/\/$/, "");
+    const stamp = state.liga.aktualizovano;
+    btn.disabled = true; btn.textContent = "Spouštím…";
+    let info = btn.parentElement.querySelector(".b-sync-info");
+    if (!info) { info = document.createElement("p"); info.className = "muted small b-sync-info"; btn.parentElement.after(info); }
+    try {
+      const r = await fetch(api + "/api/sync", { method: "POST", headers: { "x-pin": localStorage.getItem("nahravani-pin") || "" } });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.chyba || r.status);
+      btn.textContent = "Stahuje se…";
+      info.innerHTML = `Stahování z ČBF běží (asi 1–2 minuty). <a href="${esc(j.sledovat)}" target="_blank" rel="noopener">Průběh</a>`;
+    } catch (e) {
+      btn.disabled = false; btn.textContent = "⟳ Stáhnout z ČBF";
+      info.textContent = `Nepovedlo se spustit: ${e.message}`;
+      return;
+    }
+    // každých 20 s se podívá, jestli jsou na webu nová data (nejdéle ~5 min)
+    for (let i = 0; i < 15; i++) {
+      await new Promise((res) => setTimeout(res, 20000));
+      if (!document.body.contains(btn)) return;
+      const l = await getJSON("data/liga.json").catch(() => null);
+      if (l && l.aktualizovano !== stamp) {
+        btn.textContent = "✓ Nová data";
+        info.innerHTML = `Data jsou aktualizovaná. <button class="btn primary" onclick="location.reload()">Načíst znovu</button>`;
+        return;
+      }
+    }
+    btn.disabled = false; btn.textContent = "⟳ Stáhnout z ČBF";
+    info.textContent = "ČBF zatím nic nového nemá (nebo se data ještě nasazují). Zkus to za chvíli znovu – web to po zápase zkouší i sám každých 15 minut.";
+  }
+
   // hlavička bety: logo a název „mého týmu“ (výchozí Bílovice)
   function brandBeta() {
     const nm = document.getElementById("b-name");
@@ -1682,6 +1715,7 @@
           ${g.live ? `<a class="btn" href="${esc(g.live)}" target="_blank" rel="noopener">Živě</a>` : ""}
           ${editor() && state.config.video_api && g.datum <= todayStr() && [g.domaci.id, g.hoste.id].includes(myTeam()) ? `<a class="btn ${v ? "" : "primary"}" href="#/nahrat/${g.id}">⬆ Nahrát video</a>` : ""}
           ${addUrl && editor() ? `<a class="btn" href="${addUrl}" target="_blank" rel="noopener">＋ Odkaz na YouTube</a>` : ""}
+          ${editor() && state.config.video_api && g.datum <= todayStr() && [g.domaci.id, g.hoste.id].includes(myTeam()) ? `<button class="btn" id="b-sync">⟳ Stáhnout z ČBF</button>` : ""}
         </div>
       </section>
       ${v ? `<section class="b-pane" data-pane="video"><div id="video"></div></section>` : ""}
@@ -1696,6 +1730,8 @@
     app.querySelectorAll(".b-tabs button").forEach((x) => x.onclick = () => show(x.dataset.p));
     app.querySelectorAll("[data-go]").forEach((x) => x.onclick = () => { show(x.dataset.go); app.querySelector(".b-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" }); });
     show(cur);
+    const sb = document.getElementById("b-sync");
+    if (sb) sb.onclick = () => syncCbf(sb);
     const pr = app.querySelector(".b-prog");
     if (pr) {
       const pts = JSON.parse(pr.dataset.pts), xs = JSON.parse(pr.dataset.xs);

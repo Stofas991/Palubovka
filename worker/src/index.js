@@ -15,6 +15,7 @@
 //   GET  /fronta                  videa čekající na zpracování (čte GitHub Action)
 //   GET  /stav                    kolik místa v úložišti je zabráno
 //   POST /api/misto               {velikost} -> vejde se nové video?
+//   POST /api/sync                spustí stažení dat z ČBF (tlačítko na webu)
 
 const KUS = 50 * 1024 * 1024; // velikost kousku – musí sedět s webem
 
@@ -110,6 +111,17 @@ async function api(req, env, url) {
       body: JSON.stringify({ event_type: "zpracovat-video", client_payload: { zapas, klice: klice.join(","), test } }),
     });
     return { ok: true, fronta: true, hned: r.ok, sledovat };
+  }
+  if (p === "/api/sync") {
+    const sledovat = `https://github.com/${env.GH_REPO}/actions/workflows/sync.yml`;
+    if (!env.GH_TOKEN) throw chyba("Chybí token pro GitHub", 500);
+    const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/dispatches`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${env.GH_TOKEN}`, accept: "application/vnd.github+json", "user-agent": "palubovka-video" },
+      body: JSON.stringify({ event_type: "sync-cbf" }),
+    });
+    if (!r.ok) throw chyba(`GitHub odmítl spuštění (${r.status})`, 502);
+    return { ok: true, sledovat };
   }
   throw chyba("Neznámá adresa", 404);
 }
