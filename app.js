@@ -22,7 +22,12 @@
   const fmtShort = (d) => { const x = parseDate(d); return `${x.getDate()}. ${x.getMonth() + 1}.`; };
   const todayStr = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; };
   // beta: web je vždy z pohledu Bílovic; jiné týmy přes tabulku (stránka týmu)
-  const myTeam = () => (window.PALUBOVKA_BETA ? state.config.vychozi_tym || "" : localStorage.getItem(LS_TEAM) ?? (state.config.vychozi_tym || ""));
+  const myTeam = () => {
+    const v = localStorage.getItem(LS_TEAM);
+    if (!window.PALUBOVKA_BETA) return v ?? (state.config.vychozi_tym || "");
+    // beta: vždy nějaký tým – uložený „můj tým“, jinak Bílovice
+    return v && state.liga.tabulka.some((t) => t.id === v) ? v : state.config.vychozi_tym || "";
+  };
 
   function ytId(s) {
     if (!s) return null;
@@ -517,7 +522,7 @@
         <p class="muted small">Z = zápasy, Ø = průměr bodů, TH = trestné hody (proměněné/pokusy), F = fauly. Klepni na hráče pro jeho profil.</p>`;
     }
     app.innerHTML = html + footer();
-    document.getElementById("setmine").onclick = () => { localStorage.setItem(LS_TEAM, myTeam() === id ? "" : id); pageTeam(id, tab); };
+    document.getElementById("setmine").onclick = () => { localStorage.setItem(LS_TEAM, myTeam() === id ? "" : id); if (BETA) brandBeta(); pageTeam(id, tab); };
     app.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => { location.hash = `#/tym/${id}${b.dataset.t === "prehled" ? "" : "/" + b.dataset.t}`; });
 
     if (tab === "zapasy") return;
@@ -1532,6 +1537,18 @@
       <span class="b-res"><b>${sk}</b>${resTxt}</span></a>`;
   }
 
+  // hlavička bety: logo a název „mého týmu“ (výchozí Bílovice)
+  function brandBeta() {
+    const nm = document.getElementById("b-name");
+    if (!nm) return;
+    const team = myTeam(), t = state.liga.tabulka.find((x) => x.id === team);
+    const club = !t || isMyClub(t);
+    document.getElementById("b-logo").innerHTML = club ? `<img src="${ROOT}assets/logo-bilovice.png" alt="" width="52" height="56">` : crest(t, 46);
+    document.getElementById("b-small").textContent = club ? "Basket" : "Můj tým";
+    nm.textContent = club ? "Bílovice" : t.nazev;
+    document.title = `${club ? "Basket Bílovice" : t.nazev} – zápasy a videa (beta)`;
+  }
+
   function pageHomeBeta() {
     const team = myTeam(), today = todayStr();
     const tab = localStorage.getItem(LS_TAB) === "program" ? "program" : "vysledky";
@@ -1548,7 +1565,7 @@
       const ot = state.liga.tabulka.find((t) => t.id === opp.id);
       const prev = h2h(next.domaci.id, next.hoste.id).filter((x) => x.skore).pop();
       const pr = prev && resultFor(prev, team);
-      const my = isMyClub({ id: team });
+      const my = true;
       const prevTxt = prev ? `${pr === "V" ? (my ? "minule jsme vyhráli" : "minule vyhráli") : (my ? "minule jsme prohráli" : "minule prohráli")} ${prev.domaci.id === team ? `${prev.skore[0]}:${prev.skore[1]}` : `${prev.skore[1]}:${prev.skore[0]}`}` : "";
       const place = [next.hala, next.mesto].filter(Boolean).join(", ");
       const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
@@ -1593,7 +1610,7 @@
         <span><b>${tt.poradi}.</b> <small>místo</small></span><i></i>
         <span><b>${tt.v}–${tt.p}</b> <small>V–P</small></span><i></i>
         ${formBadges(team).replace(/<a /g, "<span ").replace(/<\/a>/g, "</span>")}<em>›</em></a>` : "";
-    const tab8 = `<section class="card b-tab"><div class="b-cardh"><span>Tabulka</span><a href="#/tabulka">Celá ›</a></div><p class="muted small b-tabhint">Klikni na tým a uvidíš jeho zápasy.</p><table><tbody>${
+    const tab8 = `<section class="card b-tab"><div class="b-cardh"><span>Tabulka</span><a href="#/tabulka">Celá ›</a></div><p class="muted small b-tabhint">Klikni na tým a uvidíš jeho zápasy – a můžeš si ho nastavit jako svůj.</p><table><tbody>${
       state.liga.tabulka.map((t) => `<tr class="${t.id === team ? "mine" : ""}"><td>${t.poradi}</td><td class="l"><a href="#/tym/${t.id}">${esc(t.nazev)}</a></td><td>${t.v}–${t.p}</td><td><b>${t.body}</b></td></tr>`).join("")}</tbody></table></section>`;
     app.innerHTML = `<div class="b-home"><div class="b-main">${strip}${main}</div>
       <aside class="b-side">${tab8}<section class="card pad b-lead" id="b-lead" hidden></section></aside></div>` + footer();
@@ -1804,7 +1821,7 @@
         ${p.cislo ? `<div class="b-phero-num" aria-hidden="true">${esc(p.cislo)}</div>` : ""}
         <div class="b-phero-in">
           <div class="b-phero-top"><a class="b-phero-team" href="#/tym/${p.tym}">${p.cislo ? `#${esc(p.cislo)} · ` : ""}${esc(tn)}</a>
-            ${p.tym === state.config.vychozi_tym ? `<button class="b-isme ${localStorage.getItem(LS_JA) === p.id ? "on" : ""}" data-isme title="Zvýraznit hráče v žebříčcích statistik">${localStorage.getItem(LS_JA) === p.id ? "★ Zvýrazněný" : "☆ Zvýraznit"}</button>` : ""}</div>
+            ${p.tym === myTeam() ? `<button class="b-isme ${localStorage.getItem(LS_JA) === p.id ? "on" : ""}" data-isme title="Zvýraznit hráče v žebříčcích statistik">${localStorage.getItem(LS_JA) === p.id ? "★ Zvýrazněný" : "☆ Zvýraznit"}</button>` : ""}</div>
           <h1>${nameHtml}</h1>
           ${badges.length ? `<div class="b-phero-badges">${badges.map((b) => `<span>${b}</span>`).join("")}</div>` : ""}
           <div class="b-kpi">${kpi.map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>
@@ -1851,7 +1868,7 @@
   }
 
   async function pageStatsBeta(open) {
-    const mine = state.config.vychozi_tym || "";
+    const mine = myTeam();
     let scope = localStorage.getItem("statsScope") || "liga";
     app.innerHTML = `<h2 class="section">Statistiky</h2><div id="stats"><p class="loading">Počítám statistiky…</p></div>` + footer();
     const st = await stats();
@@ -1934,6 +1951,7 @@
     }
     window.scrollTo(0, 0);
     app.dataset.page = page || "domu";
+    if (BETA) brandBeta();
     if (BETA && page === "zapas" && arg) return pageGameBeta(arg, sub);
     if (BETA && !page) return pageHomeBeta();
     if (BETA && page === "hrac" && arg) return pagePlayerBeta(arg);
