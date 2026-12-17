@@ -1582,8 +1582,11 @@
     document.title = `${club ? "Basket Bílovice" : t.nazev} – zápasy a videa (beta)`;
   }
 
-  function pageHomeBeta() {
-    const team = myTeam(), today = todayStr();
+  // Úvod = stránka „mého týmu“; stejná stránka slouží i pro jakýkoli jiný tým (#/tym/<id>)
+  function pageHomeBeta(forTeam, sub) {
+    const team = forTeam || myTeam(), today = todayStr();
+    const isOther = !!forTeam;
+    const again = () => pageHomeBeta(forTeam);
     const tab = localStorage.getItem(LS_TAB) === "program" ? "program" : "vysledky";
     const mine = state.liga.zapasy.filter((g) => !team || g.domaci.id === team || g.hoste.id === team);
     const played = mine.filter((g) => g.skore).reverse();
@@ -1598,7 +1601,7 @@
       const ot = state.liga.tabulka.find((t) => t.id === opp.id);
       const prev = h2h(next.domaci.id, next.hoste.id).filter((x) => x.skore).pop();
       const pr = prev && resultFor(prev, team);
-      const my = true;
+      const my = !isOther;
       const prevTxt = prev ? `${pr === "V" ? (my ? "minule jsme vyhráli" : "minule vyhráli") : (my ? "minule jsme prohráli" : "minule prohráli")} ${prev.domaci.id === team ? `${prev.skore[0]}:${prev.skore[1]}` : `${prev.skore[1]}:${prev.skore[0]}`}` : "";
       const place = [next.hala, next.mesto].filter(Boolean).join(", ");
       const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
@@ -1637,17 +1640,21 @@
       ${tab === "program" && pending.length ? `<h2 class="section">Čeká na výsledek / odloženo</h2><div class="card b-list">${pending.map((g) => bRow(g, team)).join("")}</div>` : ""}
 `;
 
-    const tObj = state.liga.tabulka.find((t) => t.id === team) || (team ? { id: team, nazev: teamName(team) } : null);
-    const mineClub = tObj && isMyClub(tObj);
     const strip = tt ? `<a class="card b-strip" href="#/tabulka">
         <span><b>${tt.poradi}.</b> <small>místo</small></span><i></i>
         <span><b>${tt.v}–${tt.p}</b> <small>V–P</small></span><i></i>
         ${formBadges(team).replace(/<a /g, "<span ").replace(/<\/a>/g, "</span>")}<em>›</em></a>` : "";
     const tab8 = `<section class="card b-tab"><div class="b-cardh"><span>Tabulka</span><a href="#/tabulka">Celá ›</a></div><p class="muted small b-tabhint">Klikni na tým a uvidíš jeho zápasy – a můžeš si ho nastavit jako svůj.</p><table><tbody>${
       state.liga.tabulka.map((t) => `<tr class="${t.id === team ? "mine" : ""}"><td>${t.poradi}</td><td class="l"><a href="#/tym/${t.id}">${esc(t.nazev)}</a></td><td>${t.v}–${t.p}</td><td><b>${t.body}</b></td></tr>`).join("")}</tbody></table></section>`;
-    app.innerHTML = `<div class="b-home"><div class="b-main">${strip}${main}</div>
-      <aside class="b-side">${tab8}<section class="card pad b-lead" id="b-lead" hidden></section></aside></div>` + footer();
-    app.querySelectorAll(".b-seg button").forEach((b) => b.onclick = () => { localStorage.setItem(LS_TAB, b.dataset.tab); pageHomeBeta(); });
+    const tObj = state.liga.tabulka.find((t) => t.id === team) || { id: team, nazev: teamName(team) };
+    const head = isOther ? `<a class="back" href="#/tabulka" onclick="if(history.length>1){history.back();return false}">‹ Zpět</a>
+      <div class="card b-thead">${crest(tObj, 52)}<div class="b-thead-n"><small class="muted">Tým · ${esc(state.liga.nazev || "")}</small><h1>${esc(tObj.nazev)}</h1></div>
+        <button class="btn ${myTeam() === team ? "" : "primary"}" id="setmine">${myTeam() === team ? "✓ Můj tým" : "☆ Nastavit jako můj tým"}</button></div>` : "";
+    app.innerHTML = `${head}<div class="b-home"><div class="b-main">${strip}${main}</div>
+      <aside class="b-side">${tab8}${isOther ? "" : `<section class="card pad b-lead" id="b-lead" hidden></section>`}<section class="card b-roster" id="b-roster" hidden></section></aside></div>` + footer();
+    const sm = document.getElementById("setmine");
+    if (sm) sm.onclick = () => { localStorage.setItem(LS_TEAM, myTeam() === team ? "" : team); brandBeta(); again(); };
+    app.querySelectorAll(".b-seg button").forEach((b) => b.onclick = () => { localStorage.setItem(LS_TAB, b.dataset.tab); again(); });
     const mb = app.querySelector("[data-more]");
     if (mb) mb.onclick = () => {
       const box = app.querySelector(".b-more"), open = box.hidden;
@@ -1666,6 +1673,22 @@
       el.innerHTML = `<div class="b-cardh"><span>Lídři týmu</span><a href="#/statistiky">Vše ›</a></div>` + top.map(([p, k, v]) =>
         `<a class="b-leadrow" href="#/hrac/${encodeURIComponent(p.id)}"><span class="muted">${esc(p.cislo || "")}</span><span><b>${esc(p.jmeno)}</b><small class="muted">${k}</small></span><strong>${v}</strong></a>`).join("");
       el.hidden = false;
+    });
+    // soupiska týmu se statistikami (nahrazuje dřívější záložku „Hráči“)
+    if (team) stats().then((st) => {
+      const el = document.getElementById("b-roster");
+      if (!st || !el) return;
+      const ps = st.players.filter((p) => p.tym === team).sort((a, b) => b.body - a.body || a.jmeno.localeCompare(b.jmeno, "cs"));
+      if (!ps.length) return;
+      const N = 8;
+      el.innerHTML = `<div class="b-cardh pad"><span>Hráči</span><span>${ps.length}</span></div>
+        <table class="b-rost"><thead><tr><th class="l">Hráč</th><th>Z</th><th>Body</th><th>Ø</th><th>3b</th></tr></thead><tbody>
+        ${ps.map((p, i) => `<tr class="${i >= N ? "more" : ""}" ${i >= N ? "hidden" : ""}><td class="l"><span class="muted">${esc(p.cislo || "")}</span> <a href="#/hrac/${encodeURIComponent(p.id)}">${esc(p.jmeno)}</a></td><td>${p.z}</td><td><b>${p.body}</b></td><td>${num(p.avg)}</td><td>${p.tri}</td></tr>`).join("")}
+        </tbody></table>${ps.length > N ? `<button class="b-full" data-rall>Všichni hráči (${ps.length}) ▾</button>` : ""}`;
+      el.hidden = false;
+      const ra = el.querySelector("[data-rall]");
+      if (ra) ra.onclick = () => { el.querySelectorAll("tr.more").forEach((tr) => (tr.hidden = false)); ra.remove(); };
+      if (sub === "hraci") el.scrollIntoView({ block: "start" });
     });
   }
 
@@ -1992,6 +2015,7 @@
     if (BETA) brandBeta();
     if (BETA && page === "zapas" && arg) return pageGameBeta(arg, sub);
     if (BETA && !page) return pageHomeBeta();
+    if (BETA && page === "tym" && arg) return arg === myTeam() && sub !== "hraci" ? (location.hash = "#/") : pageHomeBeta(arg, sub);
     if (BETA && page === "hrac" && arg) return pagePlayerBeta(arg);
     if (BETA && page === "statistiky") return pageStatsBeta(arg);
     if (page === "zapas" && arg) return pageGame(arg, sub);

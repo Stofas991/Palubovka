@@ -143,7 +143,7 @@
   .beta .topnav { display: flex; }
   .b-top { padding-top: 6px; padding-bottom: 0; }
   .b-logo img { width: 54px; }   .beta main { max-width: 900px; padding: 20px 20px 0; }
-  .beta main[data-page="domu"], .beta main[data-page="zapas"] { max-width: 1200px; }
+  .beta main[data-page="domu"], .beta main[data-page="zapas"], .beta main[data-page="tym"] { max-width: 1200px; }
   .b-home { grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
   .b-main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .b-main > .b-strip, .b-main > .b-seg, .b-main > .b-list, .b-main > .section, .b-main > .b-other { grid-column: 1 / -1; }
@@ -329,3 +329,20 @@
 .b-mepos .nm small { font-weight: 400; }
 .b-lead-card { display: flex; flex-direction: column; } .b-lead-card .b-full { margin-top: auto; }
 .b-sync-info { margin: 6px 2px; } .b-sync-info .btn { margin-left: 6px; padding: 4px 10px; }
+
+/* stránka týmu (stejná jako úvod) */
+.b-thead { display: flex; align-items: center; gap: 14px; padding: 14px; margin: 0 0 12px; flex-wrap: wrap; }
+.b-thead-n { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.b-thead h1 { margin: 0; font-size: 24px; letter-spacing: -.01em; line-height: 1.15; }
+.b-thead .btn { flex: none; }
+@media (max-width: 520px) { .b-thead .btn { flex: 1 1 100%; justify-content: center; } }
+.b-roster { margin: 0; overflow: hidden; }
+.b-roster .b-cardh { margin: 0; padding-bottom: 4px; }
+.b-rost { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+.b-rost th { font-size: 11px; text-transform: uppercase; color: var(--muted); padding: 6px 8px; text-align: right; }
+.b-rost td { padding: 7px 8px; border-top: 1px solid var(--line); text-align: right; }
+.b-rost .l { text-align: left; padding-left: 14px; }
+.b-rost td.l a { color: var(--text); text-decoration: none; font-weight: 600; }
+.b-rost td:last-child, .b-rost th:last-child { padding-right: 14px; }
+.b-roster .b-full { margin-top: 0; }
+.b-thead-n small { font-size: 12px; }
