@@ -966,6 +966,10 @@
       // chvíle, které AI kontrola vyřadila („asi nic“), se přeskakují, dokud je člověk nechce projít
       let showNic = false;
       const todo = (a) => !a.stav && (showNic || a.ai !== "nic");
+      // fronta: když něco čeká, ukazují se jen akce, které na začátku čekaly (i po ohodnocení
+      // zůstanou ve frontě, aby šly opravit); ostatní až po přepnutí na „všechny“
+      let fronta = list.some(todo) ? new Set(list.filter(todo)) : null;
+      const vidim = () => (fronta ? list.filter((x) => fronta.has(x)) : list);
       let cur = Math.max(0, list.findIndex(todo)), team = list[cur]?.tym || mine, stopAt = null;
       let last = null, flash = false;
       const descr = (a) => {
@@ -997,8 +1001,10 @@
       };
       const next = () => {
         last = cur; flash = true;
-        const n = list.findIndex((a, i) => i > cur && todo(a));
-        cur = n >= 0 ? n : Math.min(cur + 1, list.length - 1);
+        const vv = vidim(), pos = vv.indexOf(list[cur]);
+        const n = vv.find((a, i) => i > pos && todo(a)) || vv.find(todo);
+        if (!n) { draw(); return; } // vše ve frontě hotovo
+        cur = list.indexOf(n);
         autoTeam(); draw(); play();
       };
       const officialPts = (pid) => people.get(pid)?.body ?? 0;
@@ -1011,17 +1017,23 @@
         const roster = (bx ? bx.hraci : []).filter((p) => p.tym === team).sort((x, y) => Number(x.cislo) - Number(y.cislo));
         const pts = a ? (a.body || (a.typ === "TH" ? 1 : 2)) : 2;
         const la = last !== null ? list[last] : null;
-        const sus = podezrele(list), dalsiSus = [...sus.keys()].find((i) => i > cur) ?? [...sus.keys()][0];
+        const vv = vidim(), pos = Math.max(0, vv.indexOf(a)), ceka = vv.filter(todo).length;
+        const susAll = podezrele(list), sus = new Map([...susAll].filter(([i]) => !fronta || fronta.has(list[i])));
+        const dalsiSus = [...sus.keys()].find((i) => i > cur) ?? [...sus.keys()][0];
+        const vsechnyCeka = list.filter((x) => !x.stav && x.ai !== "nic").length;
         host.innerHTML = `<h2 class="section">Potvrzení akcí</h2><div class="card pad review">
+          <div class="rv-mode">${fronta ? `<span>Jen neprošlé: <b>${vv.length - ceka} / ${vv.length}</b> hotovo</span><button data-mode="vse">Zobrazit všechny akce</button>`
+            : `<span>Všechny akce (${list.length})</span>${vsechnyCeka ? `<button data-mode="fronta">Jen neprošlé (${vsechnyCeka})</button>` : ""}`}</div>
+          ${fronta && !ceka ? `<div class="rv-hotovo">✓ Všech ${vv.length} prošlých hotovo. Teď dej <b>Uložit na web</b> dole. Pak můžeš přes „Zobrazit všechny akce“ cokoli opravit.</div>` : ""}
           ${sus.size ? `<div class="rv-sus"><span>⚠ ${sus.size} ${sus.size === 1 ? "akce asi nesedí" : sus.size < 5 ? "akce asi nesedí" : "akcí asi nesedí"}</span><button data-sus="${dalsiSus}">Projít další ›</button></div>` : ""}
           ${nic ? `<div class="rv-nic"><span>AI kontrola vyřadila ${nic} ${nic === 1 ? "chvíli" : nic < 5 ? "chvíle" : "chvil"} jako „asi nic“ – ${showNic ? "procházíš je také" : "přeskakují se"}.</span><button data-nic>${showNic ? "Přeskakovat" : "Projít i ty"}</button></div>` : ""}
           ${la && la.stav ? `<div class="rv-last ${flash ? "flash" : ""}" role="status"><span>✓ Uloženo: akce ${last + 1} (${fmtSec(la.t)}) – ${esc(descr(la))}</span><button data-fix>Opravit</button></div>` : ""}
-          <div class="rv-dots" aria-label="Přehled akcí">${list.map((x, i) => `<button data-i="${i}" class="${x.stav === "dano" ? "d" : x.stav === "nedano" ? "n" : x.stav === "neni" ? "x" : x.stav === "q" ? "q" : x.ai === "nic" ? "z" : ""} ${i === cur ? "cur" : ""} ${sus.has(i) ? "sus" : ""}" title="${i + 1}. ${fmtSec(x.t)}${x.stav ? " – " + esc(descr(x)) : " – čeká"}"></button>`).join("")}</div>
+          <div class="rv-dots" aria-label="Přehled akcí">${vv.map((x) => [x, list.indexOf(x)]).map(([x, i]) => `<button data-i="${i}" class="${x.stav === "dano" ? "d" : x.stav === "nedano" ? "n" : x.stav === "neni" ? "x" : x.stav === "q" ? "q" : x.ai === "nic" ? "z" : ""} ${i === cur ? "cur" : ""} ${sus.has(i) ? "sus" : ""}" title="${fmtSec(x.t)}${x.stav ? " – " + esc(descr(x)) : " – čeká"}"></button>`).join("")}</div>
           ${a ? `<div class="rv-head">
-            <button class="rv-nav" data-go="-1" ${cur === 0 ? "disabled" : ""}>‹</button>
-            <div><strong>Akce ${cur + 1} / ${list.length}</strong> · ${fmtSec(a.t)}${vids.length > 1 ? ` · ${esc(vids[a.v || 0]?.nazev || "")}` : ""}<br>
-              <span class="muted small">${a.stav ? `<b class="rv-done">✓ ${esc(descr(a))}</b>` : a.ai ? `AI: ${a.ai === "dano" ? "asi koš" : a.ai === "nedano" ? "asi nedáno" : a.ai === "kandidat" ? "míč u koše" : a.ai === "nic" ? "asi nic (vyřazeno)" : "nejisté"}${a.typ === "TH" ? " · trestný hod" : ""}` : "přidáno ručně"} · hotovo ${done}/${list.length}${nic ? ` · ${nic} vyřadila AI` : ""}</span></div>
-            <button class="rv-nav" data-go="1" ${cur >= list.length - 1 ? "disabled" : ""}>›</button></div>
+            <button class="rv-nav" data-go="-1" ${pos === 0 ? "disabled" : ""}>‹</button>
+            <div><strong>${fronta ? "Neprošlá" : "Akce"} ${pos + 1} / ${vv.length}</strong> · ${fmtSec(a.t)}${vids.length > 1 ? ` · ${esc(vids[a.v || 0]?.nazev || "")}` : ""}<br>
+              <span class="muted small">${a.stav ? `<b class="rv-done">✓ ${esc(descr(a))}</b>` : a.ai ? `AI: ${a.ai === "dano" ? "asi koš" : a.ai === "nedano" ? "asi nedáno" : a.ai === "kandidat" ? "míč u koše" : a.ai === "nic" ? "asi nic (vyřazeno)" : "nejisté"}${a.typ === "TH" ? " · trestný hod" : ""}` : "přidáno ručně"}${fronta ? "" : ` · hotovo ${done}/${list.length}`}${nic ? ` · ${nic} vyřadila AI` : ""}</span></div>
+            <button class="rv-nav" data-go="1" ${pos >= vv.length - 1 ? "disabled" : ""}>›</button></div>
           ${a.stav === "q" ? `<p class="rv-qinfo">⏱ Značka: ${esc(descr(a))}. Podle značek se střely řadí do čtvrtin a dá se z nich pouštět sestřih.</p>
           <div class="rv-row"><button class="btn" data-delq>Smazat značku</button></div>` : `
           ${sus.has(cur) ? `<p class="rv-sus-why">⚠ ${esc(sus.get(cur))}</p>` : ""}
@@ -1054,10 +1066,25 @@
       };
       const bind = () => {
         const a = list[cur];
-        const nb = host.querySelector("[data-nic]"); if (nb) nb.onclick = () => { showNic = !showNic; if (showNic && !todo(list[cur])) { const i = list.findIndex(todo); if (i >= 0) cur = i; } draw(); play(); };
+        const nb = host.querySelector("[data-nic]"); if (nb) nb.onclick = () => {
+          showNic = !showNic;
+          if (fronta) list.forEach((x) => { if (!x.stav && x.ai === "nic") showNic ? fronta.add(x) : fronta.delete(x); });
+          if (!fronta && list.some(todo)) fronta = new Set(list.filter(todo));
+          if (fronta && !fronta.has(list[cur])) cur = list.indexOf(vidim().find(todo) || vidim()[0]);
+          if (showNic && !todo(list[cur])) { const n = vidim().find(todo); if (n) cur = list.indexOf(n); }
+          draw(); play();
+        };
         const fx = host.querySelector("[data-fix]"); if (fx) fx.onclick = () => { cur = last; draw(); play(); };
         host.querySelectorAll(".rv-dots [data-i], [data-sus]").forEach((b) => b.onclick = () => { cur = Number(b.dataset.i ?? b.dataset.sus); autoTeam(); draw(); play(); });
-        host.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => { cur = Math.min(Math.max(0, cur + Number(b.dataset.go)), list.length - 1); autoTeam(); draw(); play(); });
+        host.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => {
+          const vv = vidim(), pos = vv.indexOf(list[cur]), n = vv[Math.min(Math.max(0, pos + Number(b.dataset.go)), vv.length - 1)];
+          if (n) cur = list.indexOf(n); autoTeam(); draw(); play();
+        });
+        host.querySelectorAll("[data-mode]").forEach((b) => b.onclick = () => {
+          fronta = b.dataset.mode === "fronta" ? new Set(list.filter(todo)) : null;
+          if (fronta && !fronta.has(list[cur])) cur = list.indexOf(vidim()[0]);
+          autoTeam(); draw(); play();
+        });
         host.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => { team = b.dataset.t; draw(); });
         host.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => {
           a.stav = b.dataset.s; save();
@@ -1074,20 +1101,21 @@
         const rp = host.querySelector("#rv-replay"); if (rp) rp.onclick = play;
         host.querySelector("#rv-add").onclick = () => {
           const t = Math.round(P.time() * 10) / 10, v = P.part();
-          list.push({ t, v, tym: team });
+          const n = { t, v, tym: team };
+          list.push(n); if (fronta) fronta.add(n);
           list.sort((x, y) => (x.v || 0) - (y.v || 0) || x.t - y.t);
-          cur = list.findIndex((x) => x.t === t && (x.v || 0) === v); save(); draw();
+          cur = list.indexOf(n); save(); draw();
         };
         const prenumeruj = () => { ctvrtiny(list).forEach((m, i) => { m.body = Math.min(5, i + 1); }); };
         host.querySelector("#rv-q").onclick = () => {
           const t = Math.round(P.time() * 10) / 10, v = P.part();
           const m = { t, v, stav: "q" };
-          list.push(m);
+          list.push(m); if (fronta) fronta.add(m);
           list.sort((x, y) => (x.v || 0) - (y.v || 0) || x.t - y.t);
           prenumeruj(); cur = list.indexOf(m); save(); draw();
         };
         const dq = host.querySelector("[data-delq]");
-        if (dq) dq.onclick = () => { list.splice(cur, 1); prenumeruj(); cur = Math.min(cur, list.length - 1); save(); draw(); };
+        if (dq) dq.onclick = () => { if (fronta) fronta.delete(list[cur]); list.splice(cur, 1); prenumeruj(); cur = Math.max(0, list.indexOf(vidim()[0] || list[0])); save(); draw(); };
         host.querySelector("#rv-close").onclick = () => { clearInterval(timer); document.getElementById("video").classList.remove("reviewing"); summary(); };
         host.querySelector("#rv-send").onclick = () => send(list);
       };

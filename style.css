@@ -412,3 +412,6 @@ td .fb { width: 20px; height: 20px; font-size: 11px; }
 .events li.reel-g { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; }
 .rv-dots button.q { background: var(--text); border-radius: 2px; }
 .rv-qinfo { background: var(--accent-soft); border-radius: 10px; padding: 8px 10px; }
+.rv-mode { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 8px; }
+.rv-mode button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 8px; padding: 5px 9px; white-space: nowrap; }
+.rv-hotovo { background: var(--v-soft); color: var(--win); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; font-size: 14px; }
