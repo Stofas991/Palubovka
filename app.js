@@ -1716,21 +1716,25 @@
     const vAkce = shotsOf(id).filter((x) => x.tym);
     const isFT = (x) => x.body === 1 || x.typ === "TH";
     const fg = (arr) => { const f = arr.filter((x) => !isFT(x)); return f.length ? `${f.filter((x) => x.stav === "dano").length}/${f.length}` : "–"; };
-    let tSel = persp || g.domaci.id;
-    const drawStat = () => {
-      const t = tSel === g.hoste.id ? g.hoste : g.domaci;
+    const tSel = persp || g.domaci.id;
+    const pane = (t) => {
       const ps = bx.hraci.filter((p) => p.tym === t.id).sort((x, y) => y.body - x.body || Number(x.cislo) - Number(y.cislo));
       const sh = vAkce.filter((x) => x.tym === t.id), hasV = sh.length > 0;
       const sum = (k) => ps.reduce((s, p) => s + (p[k] || 0), 0);
-      stEl.innerHTML = `<div class="b-teamsel">${[g.domaci, g.hoste].map((x, i) => `<button data-t="${x.id}" class="${x.id === t.id ? "on" : ""}"><i class="${i ? "a" : "h"}"></i>${esc(x.nazev)}</button>`).join("")}</div>
+      return `<div class="b-st-pane ${t.id === tSel ? "on" : ""}" data-pane-t="${t.id}">
         <div class="card scroll"><table class="b-box"><thead><tr><th class="l">Hráč</th><th>Body</th>${hasV ? "<th>Pole*</th>" : ""}<th>3b</th><th>TH</th><th>F</th></tr></thead><tbody>
         ${ps.map((p) => `<tr class="${p.body ? "" : "zero"}"><td class="l"><span class="muted">${esc(p.cislo)}</span> <a href="${pl(p)}">${esc(p.jmeno)}</a></td><td><b>${p.body}</b></td>${hasV ? `<td>${fg(sh.filter((x) => x.hrac === p.hrac_id))}</td>` : ""}<td>${p.tri}</td><td>${p.tv}/${p.tv_pokusy}</td><td class="${p.fauly >= 4 ? "foul" : ""}">${p.fauly}</td></tr>`).join("")}
         <tr class="tot"><td class="l">Tým celkem</td><td>${sum("body")}</td>${hasV ? `<td>${fg(sh)}</td>` : ""}<td>${sum("tri")}</td><td>${sum("tv")}/${sum("tv_pokusy")}</td><td>${sum("fauly")}</td></tr></tbody></table></div>
-        ${hasV ? `<p class="muted small b-note">* Pole = dané / všechny střely z pole, které zachytilo video (video nemusí mít celý zápas). Ostatní čísla jsou oficiální ze zápisu.</p>` : ""}
-        ${bx.rozhodci && bx.rozhodci.length ? `<p class="muted small b-note">Rozhodčí: ${bx.rozhodci.map(esc).join(", ")}</p>` : ""}`;
-      stEl.querySelectorAll("[data-t]").forEach((x) => x.onclick = () => { tSel = x.dataset.t; drawStat(); });
+        ${hasV ? `<p class="muted small b-note">* Pole = dané / všechny střely z pole, které zachytilo video (video nemusí mít celý zápas). Ostatní čísla jsou oficiální ze zápisu.</p>` : ""}</div>`;
     };
-    drawStat();
+    // obě tabulky se vykreslí najednou na stejné místo → přepnutí nic neposune
+    stEl.innerHTML = `<div class="b-teamsel">${[g.domaci, g.hoste].map((x, i) => `<button data-t="${x.id}" class="${x.id === tSel ? "on" : ""}"><i class="${i ? "a" : "h"}"></i><span>${esc(x.nazev)}</span></button>`).join("")}</div>
+      <div class="b-st-stack">${pane(g.domaci)}${pane(g.hoste)}</div>
+      ${bx.rozhodci && bx.rozhodci.length ? `<p class="muted small b-note">Rozhodčí: ${bx.rozhodci.map(esc).join(", ")}</p>` : ""}`;
+    stEl.querySelectorAll("[data-t]").forEach((x) => x.onclick = () => {
+      stEl.querySelectorAll("[data-t]").forEach((b) => b.classList.toggle("on", b === x));
+      stEl.querySelectorAll("[data-pane-t]").forEach((p) => p.classList.toggle("on", p.dataset.paneT === x.dataset.t));
+    });
   }
 
 

@@ -316,3 +316,10 @@
 .b-pi-s i.s1 { background: var(--s1); } .b-pi-s i.s2 { background: var(--s2); }
 .b-isme { margin-top: 10px; font: inherit; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; cursor: pointer; }
 .b-isme.on { background: #ff9a5c; border-color: #ff9a5c; color: #062c57; }
+/* statistiky zápasu: tlačítka týmů stálé velikosti, tabulky na stejném místě */
+.b-teamsel button { border-width: 1px !important; font-weight: 700 !important; min-height: 46px; }
+.b-teamsel button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.b-teamsel button.on { box-shadow: inset 0 0 0 1px var(--accent); border-color: var(--accent) !important; }
+.b-st-stack { display: grid; }
+.b-st-pane { grid-area: 1 / 1; visibility: hidden; }
+.b-st-pane.on { visibility: visible; }
