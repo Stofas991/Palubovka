@@ -1522,6 +1522,24 @@
       <span class="b-res"><b>${sk}</b>${resTxt}</span></a>`;
   }
 
+  // hlavička bety: vybraný tým (logo + název), výběr týmu kliknutím na název
+  function brandBeta() {
+    const sel = document.getElementById("b-team");
+    if (!sel) return;
+    const team = myTeam(), home = state.config.vychozi_tym || "";
+    const t = state.liga.tabulka.find((x) => x.id === team);
+    const mine = !team ? false : team === home;
+    document.getElementById("b-logo").innerHTML = mine || !t ? `<img src="${ROOT}assets/logo-bilovice.png" alt="" width="52" height="56">` : crest(t, 48);
+    document.getElementById("b-small").textContent = mine ? "Basket" : t ? "Zobrazený tým" : "Celá liga";
+    document.getElementById("b-name").textContent = mine ? "Bílovice" : t ? t.nazev : "Všechny týmy";
+    document.querySelector(".b-top").classList.toggle("other", !mine);
+    const back = document.getElementById("b-backhome");
+    back.hidden = mine || !home;
+    back.onclick = () => { localStorage.setItem(LS_TEAM, home); brandBeta(); route(); };
+    sel.innerHTML = teamOptions(team);
+    sel.onchange = () => { localStorage.setItem(LS_TEAM, sel.value); sel.blur(); brandBeta(); route(); };
+  }
+
   function pageHomeBeta() {
     const team = myTeam(), today = todayStr();
     const tab = localStorage.getItem(LS_TAB) === "program" ? "program" : "vysledky";
@@ -1566,21 +1584,15 @@
 
     const tObj = state.liga.tabulka.find((t) => t.id === team) || (team ? { id: team, nazev: teamName(team) } : null);
     const mineClub = tObj && isMyClub(tObj);
-    const teamBar = `<div class="card b-teambar ${mineClub ? "" : "other"}">
-        ${tObj && !mineClub ? `${crest(tObj, 40)}<span class="b-tbn"><small>Zobrazuješ tým</small><b>${esc(tObj.nazev)}</b></span>` : tObj ? "" : `<span class="b-tbn"><small>Zobrazuješ</small><b>Všechny týmy</b></span>`}
-        <label class="b-tbsel"><span>${mineClub ? "Zobrazit jiný tým" : "Změnit tým"}</span><select class="team-select" aria-label="Změnit tým">${teamOptions(team)}</select></label>
-        ${!mineClub && state.config.vychozi_tym ? `<button class="btn b-tbback" data-home>‹ Zpět na Bílovice</button>` : ""}</div>`;
     const strip = tt ? `<a class="card b-strip" href="#/tabulka">
         <span><b>${tt.poradi}.</b> <small>místo</small></span><i></i>
         <span><b>${tt.v}–${tt.p}</b> <small>V–P</small></span><i></i>
         ${formBadges(team).replace(/<a /g, "<span ").replace(/<\/a>/g, "</span>")}<em>›</em></a>` : "";
     const tab8 = `<section class="card b-tab"><div class="b-cardh"><span>Tabulka</span><a href="#/tabulka">Celá ›</a></div><table><tbody>${
       state.liga.tabulka.map((t) => `<tr class="${t.id === team ? "mine" : ""}"><td>${t.poradi}</td><td class="l"><a href="#/tym/${t.id}">${esc(t.nazev)}</a></td><td>${t.v}–${t.p}</td><td><b>${t.body}</b></td></tr>`).join("")}</tbody></table></section>`;
-    app.innerHTML = `<div class="b-home"><div class="b-main">${teamBar}${strip}${main}</div>
+    app.innerHTML = `<div class="b-home"><div class="b-main">${strip}${main}</div>
       <aside class="b-side">${tab8}<section class="card pad b-lead" id="b-lead" hidden></section></aside></div>` + footer();
     app.querySelectorAll(".b-seg button").forEach((b) => b.onclick = () => { localStorage.setItem(LS_TAB, b.dataset.tab); pageHomeBeta(); });
-    app.querySelector(".team-select").onchange = (e) => { localStorage.setItem(LS_TEAM, e.target.value); pageHomeBeta(); };
-    const hb = app.querySelector("[data-home]"); if (hb) hb.onclick = () => { localStorage.setItem(LS_TEAM, state.config.vychozi_tym); pageHomeBeta(); };
     if (team) stats().then((st) => {
       const el = document.getElementById("b-lead");
       if (!st || !el) return;
@@ -1785,6 +1797,7 @@
     document.querySelectorAll(".tabbar a, .topnav a").forEach((a) => a.classList.toggle("active", a.dataset.tab === tab));
     window.scrollTo(0, 0);
     app.dataset.page = page || "domu";
+    if (BETA) brandBeta();
     if (BETA && page === "zapas" && arg) return pageGameBeta(arg, sub);
     if (BETA && !page) return pageHomeBeta();
     if (BETA && page === "hrac" && arg) return pagePlayerBeta(arg);

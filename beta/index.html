@@ -18,10 +18,13 @@
 <body class="beta">
 <header class="top b-top">
   <div class="b-top-in">
-    <a href="#/" class="b-brand">
-      <img src="../assets/logo-bilovice.png" alt="" width="52" height="56">
-      <span><small>Basket</small><strong>Bílovice</strong><em id="liga-sezona"></em></span>
-    </a>
+    <div class="b-brand">
+      <a href="#/" class="b-logo" id="b-logo" aria-label="Domů"><img src="../assets/logo-bilovice.png" alt="" width="52" height="56"></a>
+      <span class="b-bn"><small id="b-small">Basket</small>
+        <label class="b-name"><strong id="b-name">Bílovice</strong><i aria-hidden="true">▾</i><select id="b-team" aria-label="Vybrat tým"></select></label>
+        <em id="liga-sezona"></em></span>
+      <button class="b-backhome" id="b-backhome" hidden>‹ Bílovice</button>
+    </div>
     <nav class="topnav" aria-label="Hlavní menu">
       <a href="#/" data-tab="zapasy">Zápasy</a>
       <a href="#/videa" data-tab="videa">Videa</a>
