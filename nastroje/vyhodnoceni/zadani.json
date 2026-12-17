@@ -1,8 +1,1 @@
-{
-  "zapas": "553788",
-  "po": 6,
-  "limit": 12,
-  "modely": [
-    {"model": "claude-sonnet-5-5", "usili": "low"}
-  ]
-}
+{"zapas":"553788","po":6,"modely":[{"model":"claude-sonnet-5-5","usili":"low"},{"model":"claude-opus-5-5","usili":"low"}]}

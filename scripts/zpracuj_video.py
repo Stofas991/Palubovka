@@ -145,7 +145,8 @@ def nacti_sablony(ref_dir):
         if des is None or len(kp) < 15:
             continue
         pts = np.float32([[k.pt[0] + r["x"] * S, k.pt[1] + r["y"] * S] for k in kp])
-        out.append({"kos": r["kos"], "pts": pts, "des": des, "c": (r["c"][0] * S, r["c"][1] * S), "w": r["w"] * S})
+        out.append({"kos": r["kos"], "pts": pts, "des": des, "c": (r["c"][0] * S, r["c"][1] * S), "w": r["w"] * S,
+                    "min": r.get("min_inl", 10)})
     return out
 
 
@@ -164,7 +165,7 @@ def najdi_kose(g, tmpls, bf):
         src = tp["pts"][[a.queryIdx for a in good]]
         dst = fpts[[a.trainIdx for a in good]]
         H, mask = cv2.findHomography(src, dst, cv2.RANSAC, 4.0)
-        if H is None or int(mask.sum()) < 10:
+        if H is None or int(mask.sum()) < tp.get("min", 10):
             continue
         inl = int(mask.sum())
         c = cv2.perspectiveTransform(np.float32([[tp["c"], (tp["c"][0] + tp["w"], tp["c"][1])]]), H)[0]
@@ -200,19 +201,29 @@ def _lok_usek(args):
     return res
 
 
+def filtruj_velikost(res, okno=45.0):
+    """Odfiltruje zjevné omyly: velikost obroučky musí sedět s obvyklou v okolí
+    (±okno s). Místní medián, protože kamera může během zápasu změnit místo."""
+    for k in sorted({k for v in res.values() for k in v}):
+        ts = np.array(sorted(t for t, v in res.items() if k in v))
+        ws = np.array([res[t][k][2] for t in ts])
+        spatne = []
+        for t, w in zip(ts, ws):
+            a, b = np.searchsorted(ts, t - okno), np.searchsorted(ts, t + okno)
+            med = float(np.median(ws[a:b]))
+            if not (0.6 * med < w < 1.7 * med and res[t][k][3] >= 14):
+                spatne.append(t)
+        for t in spatne:
+            del res[t][k]
+
+
 def lokalizuj(video, ref_dir, delka, procesu):
     useky = [(video, ref_dir, delka * k / procesu, delka * (k + 1) / procesu) for k in range(procesu)]
     res = {}
     with cf.ProcessPoolExecutor(procesu) as ex:
         for r in ex.map(_lok_usek, useky):
             res.update(r)
-    # odfiltrovat zjevné omyly: velikost obroučky musí sedět s obvyklou
-    for k in sorted({k for v in res.values() for k in v}):
-        ws = np.array([v[k][2] for v in res.values() if k in v])
-        med = float(np.median(ws))
-        for v in res.values():
-            if k in v and not (0.6 * med < v[k][2] < 1.7 * med and v[k][3] >= 14):
-                del v[k]
+    filtruj_velikost(res)
     n = len(res)
     for k in sorted({k for v in res.values() for k in v}):
         log(f"koš {k} nalezen v {sum(1 for v in res.values() if k in v)} z {n} snímků")
