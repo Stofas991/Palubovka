@@ -432,3 +432,5 @@ td .fb { width: 20px; height: 20px; font-size: 11px; }
 .shots-box > summary::-webkit-details-marker { display: none; }
 .shots-box .sb-close, .shots-box[open] .sb-open { display: none; }
 .shots-box[open] .sb-close { display: inline; }
+.shots-list { border-top: 1px solid var(--line); }
+.events li.sb-toggle button { display: block; width: 100%; padding: 12px 14px; border: 0; background: none; font: inherit; font-weight: 600; color: var(--accent); text-align: center; cursor: pointer; }

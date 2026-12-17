@@ -839,6 +839,7 @@
       const isFT = (a) => a.body === 1 || a.typ === "TH";
       const f = { hrac: startHrac && shots.some((a) => a.hrac === startHrac) ? startHrac : "", vysl: "dano", typ: "", q: "" };
       let reel = null; // {items, i, timer}
+      let rozbaleno = false;
       const shooters = [...new Set(shots.filter((a) => a.hrac).map((a) => a.hrac))];
       const teamLine = (t) => {
         const s = shots.filter((a) => a.tym === t.id);
@@ -914,15 +915,18 @@
         host.querySelector("#reel-go").disabled = !rows.length;
         host.querySelector("#reel-info").textContent = rows.length ? `${rows.length} ${rows.length === 1 ? "střela" : rows.length < 5 ? "střely" : "střel"}${pts ? `, ${pts} b.` : ""} · ~${Math.round((rows.length * 6.5) / 60) || 1} min` : "";
         let lastQ = -1;
-        host.querySelector("#shots-sum").innerHTML = `<span>Seznam střel <b>(${rows.length})</b></span><span class="muted small sb-open">rozbalit ▾</span><span class="muted small sb-close">sbalit ▴</span>`;
-        host.querySelector("#shots").innerHTML = rows.length ? rows.map((a) => {
+        // krátký seznam celý, dlouhý jen prvních 5 + rozbalit
+        const MALO = 8, UKAZ = 5, sbalit = rows.length > MALO && !rozbaleno;
+        const toggle = rows.length > MALO ? `<li class="sb-toggle"><button data-sb>${rozbaleno ? "Sbalit seznam ▴" : `Zobrazit všech ${rows.length} ▾`}</button></li>` : "";
+        host.querySelector("#shots").innerHTML = rows.length ? (sbalit ? rows.slice(0, UKAZ) : rows).map((a) => {
           const q = qs.length ? ctvrtinaOf(qs, a) : -1;
           const head = q !== lastQ && q > 0 ? `<li class="q-head">${qTxt(q)}</li>` : "";
           lastQ = q;
           return `${head}<li><button data-a="${list.indexOf(a)}"><span class="t">${fmtSec(a.t)}</span>
           <span><span class="${a.stav === "dano" ? "made" : "miss"}">${a.stav === "dano" ? "●" : "○"}</span> ${pname(a) || "<span class='muted'>neurčeno</span>"}<br>
           <span class="who">${a.stav === "dano" ? "koš" : "nedáno"} · ${typTxt(a)}${vids.length > 1 ? ` · ${esc(vids[a.v]?.nazev || `část ${(a.v || 0) + 1}`)}` : ""}</span></span></button></li>`;
-        }).join("") : `<li class="empty small">Nic tu není.</li>`;
+        }).join("") + toggle : `<li class="empty small">Nic tu není.</li>`;
+        const sb = host.querySelector("[data-sb]"); if (sb) sb.onclick = () => { rozbaleno = !rozbaleno; draw(); };
         host.querySelectorAll("[data-k]").forEach((b) => b.classList.toggle("on", f[b.dataset.k] === b.dataset.v));
       };
       host.innerHTML = `<h2 class="section">Střely z videa</h2><div class="card">
@@ -936,7 +940,7 @@
           <div id="reel"></div>
           <div id="osa"></div>
         </div>
-        <details class="shots-box" id="shots-box"><summary id="shots-sum"></summary><ul class="events" id="shots"></ul></details>` : `<p class="pad muted" style="margin:0">${waiting ? `AI našla ${waiting} ${waiting === 1 ? "možnou akci" : waiting < 5 ? "možné akce" : "možných akcí"} u košů. Projdi je a ke každé klikni, kdo střílel – trvá to pár minut.` : "Zatím žádné potvrzené střely."}</p>`}
+        <ul class="events shots-list" id="shots"></ul>` : `<p class="pad muted" style="margin:0">${waiting ? `AI našla ${waiting} ${waiting === 1 ? "možnou akci" : waiting < 5 ? "možné akce" : "možných akcí"} u košů. Projdi je a ke každé klikni, kdo střílel – trvá to pár minut.` : "Zatím žádné potvrzené střely."}</p>`}
         <div class="pad"><button class="btn ${waiting ? "primary" : ""}" id="review">${waiting ? `Potvrdit akce (${waiting} čeká)` : "Upravit akce"}</button></div></div>`;
       if (shots.length) {
         draw();
