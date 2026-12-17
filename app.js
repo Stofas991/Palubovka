@@ -8,7 +8,8 @@
   const app = document.getElementById("app");
   // Beta: nový vzhled na /beta/ (stejná data o složku výš), přepíná se v beta/index.html
   const BETA = !!window.PALUBOVKA_BETA;
-  const ROOT = BETA ? "../" : "";
+  const IN_BETA_DIR = /\/beta\//.test(location.pathname);
+  const ROOT = IN_BETA_DIR ? "../" : "";
   const state = { liga: null, videa: {}, akce: {}, config: {}, boxes: new Map() };
   const LS_TEAM = "mujTym";
   const LS_TAB = "zapasyTab";
@@ -1585,7 +1586,7 @@
     document.getElementById("b-logo").innerHTML = club ? `<img src="${ROOT}assets/logo-bilovice.png" alt="" width="52" height="56">` : crest(t, 46);
     document.getElementById("b-small").textContent = club ? "Basket" : "Můj tým";
     nm.textContent = club ? "Bílovice" : t.nazev;
-    document.title = `${club ? "Basket Bílovice" : t.nazev} – zápasy a videa (beta)`;
+    document.title = `${club ? "Basket Bílovice" : t.nazev} – zápasy a videa${IN_BETA_DIR ? " (beta)" : ""}`;
   }
 
   // karta „Sezóna v číslech“: průměry s pořadím v lize, doma/venku, rekordy, čtvrtiny
@@ -2091,7 +2092,7 @@
     } catch (e) {
       app.innerHTML = `<p class="empty">Nepodařilo se načíst data. Zkus obnovit stránku.<br><small>${esc(e.message)}</small></p>`;
     }
-    if (!BETA && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+    if (!IN_BETA_DIR && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   }
   init();
 })();

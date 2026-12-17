@@ -1,7 +1,7 @@
 // Jednoduchý service worker: aplikace funguje i při slabém signálu v hale.
 // Data (JSON) se berou nejdřív ze sítě, při výpadku z mezipaměti.
-const CACHE = "palubovka-v28";
-const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "assets/icon.svg"];
+const CACHE = "palubovka-v29";
+const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "assets/icon.svg", "beta/beta.css", "assets/logo-bilovice.png", "assets/favicon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

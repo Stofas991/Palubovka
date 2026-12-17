@@ -3,22 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Palubovka – zápasy a videa</title>
-<meta name="description" content="Palubovka – rozpis, výsledky a videa zápasů Basket Bílovice v 1. Brněnské lize.">
-<meta name="theme-color" content="#e8622a">
+<title>Basket Bílovice – zápasy a videa</title>
+<meta name="description" content="Rozpis, výsledky, statistiky a videa zápasů Basket Bílovice v 1. Brněnské lize.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#e8622a">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo-bilovice.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="beta/beta.css?v=22">
+<script>window.PALUBOVKA_BETA = true;</script>
 </head>
-<body>
-<header class="top">
-  <a href="#/" class="brand">
-    <img src="assets/icon.svg" alt="" width="28" height="28">
-    <span><strong id="liga-nazev">Palubovka</strong><small id="liga-sezona"></small></span>
-  </a>
+<body class="beta">
+<header class="top b-top">
+  <div class="b-top-in">
+    <a href="#/" class="b-brand">
+      <span class="b-logo" id="b-logo"><img src="assets/logo-bilovice.png" alt="" width="52" height="56"></span>
+      <span class="b-bn"><small id="b-small">Basket</small><strong id="b-name">Bílovice</strong><em id="liga-sezona"></em></span>
+    </a>
+    <nav class="topnav" aria-label="Hlavní menu">
+      <a href="#/" data-tab="zapasy">Zápasy</a>
+      <a href="#/videa" data-tab="videa">Videa</a>
+      <a href="#/statistiky" data-tab="statistiky">Statistiky</a>
+      <a href="#/tabulka" data-tab="tabulka">Tabulka</a>
+    </nav>
+  </div>
 </header>
 
 <main id="app" aria-live="polite">
@@ -32,6 +45,6 @@
   <a href="#/tabulka" data-tab="tabulka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M9 4v16"/></svg>Tabulka</a>
 </nav>
 
-<script src="app.js" defer></script>
+<script src="app.js?v=22" defer></script>
 </body>
 </html>
