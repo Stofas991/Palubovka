@@ -325,3 +325,6 @@
 .b-isme { flex: none; font: inherit; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px; border: 0; background: rgba(255,255,255,.14); color: rgba(255,255,255,.85); cursor: pointer; }
 .b-isme:hover { background: rgba(255,255,255,.22); color: #fff; }
 .b-isme.on { background: #ff9a5c; color: #062c57; }
+.b-lc-h .note { margin-top: 2px; }
+.b-mepos .nm small { font-weight: 400; }
+.b-lead-card { display: flex; flex-direction: column; } .b-lead-card .b-full { margin-top: auto; }

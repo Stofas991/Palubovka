@@ -1836,7 +1836,7 @@
   const LS_JA = "jaHrac";
   const STAT_KATS = (minZ, minTH) => [
     { k: "body", t: "Nejlepší střelci", v: (p) => p.body, f: (p) => `${p.body}`, x: (p) => `Ø ${num(p.avg)}` },
-    { k: "prumer", t: "Průměr bodů na zápas", v: (p) => p.avg, f: (p) => num(p.avg), x: (p) => `${p.body} b.`, ok: (p) => p.z >= minZ, note: `aspoň ${minZ} ${minZ < 5 ? "zápasy" : "zápasů"}` },
+    { k: "prumer", t: "Průměr bodů na zápas", v: (p) => p.avg, f: (p) => num(p.avg), x: (p) => `${p.body} b.`, ok: (p) => p.z >= minZ, note: minZ > 1 ? `aspoň ${minZ} ${minZ < 5 ? "zápasy" : "zápasů"}` : "" },
     { k: "zapas", t: "Nejvíc bodů v jednom zápase", v: (p) => p.max, f: (p) => `${p.max}`, x: (p) => (p.maxRow ? `${fmtShort(p.maxRow.g.datum)} · ${oppOf(p.maxRow.g, p.maxRow.tym).nazev}` : ""), ok: (p) => p.max > 0 },
     { k: "trojky", t: "Trojky", v: (p) => p.tri, f: (p) => `${p.tri}`, x: (p) => `Ø ${num(p.tri / p.z)}`, ok: (p) => p.tri > 0 },
     { k: "th", t: "Trestné hody", v: (p) => p.thPct, f: (p) => pct(p.thPct), x: (p) => `${p.tv}/${p.tvp}`, ok: (p) => p.tvp >= minTH, note: `aspoň ${minTH} pokusů` },
@@ -1872,7 +1872,7 @@
         const row = ({ p, rk }) => `<li class="${cls(p)}"><a href="#/hrac/${encodeURIComponent(p.id)}"><span class="rk">${rk}.</span>
           <span class="nm">${esc(p.jmeno)}<small>${esc(scope === "liga" ? teamName(p.tym) : kat.x(p))}</small></span>
           <span class="lbar"><i style="width:${Math.max(2, (kat.v(p) / top) * 100)}%"></i></span><span class="val">${kat.f(p)}</span></a></li>`;
-        return `<section class="card lead-card b-lead-card"><h3>${kat.t}</h3>${kat.note ? `<p class="muted small note">${kat.note}</p>` : ""}
+        return `<section class="card lead-card b-lead-card"><div class="b-lc-h"><h3>${kat.t}</h3><p class="muted small note">${kat.note || "&nbsp;"}</p></div>
           <ol class="leaders">${r.slice(0, 5).map(row).join("")}</ol>
           ${me && r.indexOf(me) >= 5 ? `<ol class="leaders b-mepos"><li class="b-gap">⋯</li>${row(me)}</ol>` : ""}
           <button class="b-full" data-kat="${kat.k}">Celé pořadí (${r.length}) ›</button></section>`;
