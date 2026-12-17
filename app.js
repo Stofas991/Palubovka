@@ -185,7 +185,7 @@
         <td class="hide-sm">${t.dal}:${t.dostal}</td><td><strong>${t.body}</strong></td>
         <td class="l">${formBadges(t.id)}</td>
       </tr>`).join("");
-    app.innerHTML = `<h2 class="section">Tabulka</h2>
+    app.innerHTML = `<h2 class="section">Tabulka</h2>${BETA ? `<p class="muted small" style="margin:-4px 2px 10px">Klikni na tým a uvidíš jeho zápasy, hráče a čísla ze sezóny – a můžeš si ho nastavit jako svůj.</p>` : ""}
       <div class="card scroll"><table>
         <thead><tr><th>#</th><th class="l">Tým</th><th>Z</th><th>V</th><th>P</th><th class="hide-sm">Skóre</th><th>B</th><th class="l">Forma</th></tr></thead>
         <tbody>${rows}</tbody></table></div>` + footer();
@@ -1670,14 +1670,12 @@
         <span><b>${tt.poradi}.</b> <small>místo</small></span><i></i>
         <span><b>${tt.v}–${tt.p}</b> <small>V–P</small></span><i></i>
         ${formBadges(team).replace(/<a /g, "<span ").replace(/<\/a>/g, "</span>")}<em>›</em></a>` : "";
-    const tab8 = `<section class="card b-tab"><div class="b-cardh"><span>Tabulka</span><a href="#/tabulka">Celá ›</a></div><p class="muted small b-tabhint">Klikni na tým a uvidíš jeho zápasy – a můžeš si ho nastavit jako svůj.</p><table><tbody>${
-      state.liga.tabulka.map((t) => `<tr class="${t.id === team ? "mine" : ""}" data-team="${t.id}"><td>${t.poradi}</td><td class="l"><a href="#/tym/${t.id}">${esc(t.nazev)}</a></td><td>${t.v}–${t.p}</td><td><b>${t.body}</b></td></tr>`).join("")}</tbody></table></section>`;
     const tObj = state.liga.tabulka.find((t) => t.id === team) || { id: team, nazev: teamName(team) };
     const head = isOther ? `<a class="back" href="#/tabulka" onclick="if(history.length>1){history.back();return false}">‹ Zpět</a>
       <div class="card b-thead">${crest(tObj, 52)}<div class="b-thead-n"><small class="muted">Tým · ${esc(state.liga.nazev || "")}</small><h1>${esc(tObj.nazev)}</h1></div>
         <button class="btn ${myTeam() === team ? "" : "primary"}" id="setmine">${myTeam() === team ? "✓ Můj tým" : "☆ Nastavit jako můj tým"}</button></div>` : "";
     app.innerHTML = `${head}<div class="b-home"><div class="b-main">${strip}${main}</div>
-      <aside class="b-side">${tab8}${isOther ? "" : `<section class="card pad b-lead" id="b-lead" hidden></section>`}<section class="card b-roster" id="b-roster" hidden></section></aside></div>` + footer();
+      <aside class="b-side">${isOther ? "" : `<section class="card pad b-lead" id="b-lead" hidden></section>`}<section class="card b-roster" id="b-roster" hidden></section></aside></div>` + footer();
     const sm = document.getElementById("setmine");
     if (sm) sm.onclick = () => { localStorage.setItem(LS_TEAM, myTeam() === team ? "" : team); brandBeta(); again(); };
     app.querySelectorAll(".b-seg button").forEach((b) => b.onclick = () => { localStorage.setItem(LS_TAB, b.dataset.tab); again(); });
