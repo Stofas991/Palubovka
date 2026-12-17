@@ -815,7 +815,7 @@
     const summary = () => {
       const list = (saved && saved.akce) || [];
       const shots = list.filter((a) => a.stav === "dano" || a.stav === "nedano");
-      const waiting = list.filter((a) => !a.stav).length;
+      const waiting = list.filter((a) => !a.stav && a.ai !== "nic").length;
       let filter = "kose";
       const shooters = [...new Set(shots.filter((a) => a.hrac).map((a) => a.hrac))].sort((x, y) => (people.get(x)?.jmeno || "").localeCompare(people.get(y)?.jmeno || "", "cs"));
       const teamLine = (t) => {
@@ -858,7 +858,10 @@
         list = d && d.sig === sig && Array.isArray(d.list) ? d.list : base;
       } catch (_) { list = base; }
       const mine = [g.domaci.id, g.hoste.id].includes(myTeam()) ? myTeam() : g.domaci.id;
-      let cur = Math.max(0, list.findIndex((a) => !a.stav)), team = list[cur]?.tym || mine, stopAt = null;
+      // chvíle, které AI kontrola vyřadila („asi nic“), se přeskakují, dokud je člověk nechce projít
+      let showNic = false;
+      const todo = (a) => !a.stav && (showNic || a.ai !== "nic");
+      let cur = Math.max(0, list.findIndex(todo)), team = list[cur]?.tym || mine, stopAt = null;
       let last = null, flash = false;
       const descr = (a) => {
         if (a.stav === "neni") return "není střela";
@@ -888,7 +891,7 @@
       };
       const next = () => {
         last = cur; flash = true;
-        const n = list.findIndex((a, i) => i > cur && !a.stav);
+        const n = list.findIndex((a, i) => i > cur && todo(a));
         cur = n >= 0 ? n : Math.min(cur + 1, list.length - 1);
         autoTeam(); draw(); play();
       };
@@ -898,18 +901,20 @@
       const draw = () => {
         const a = list[cur];
         const done = list.filter((x) => x.stav).length;
+        const nic = list.filter((x) => !x.stav && x.ai === "nic").length, zbyva = list.filter(todo).length;
         const roster = (bx ? bx.hraci : []).filter((p) => p.tym === team).sort((x, y) => Number(x.cislo) - Number(y.cislo));
         const pts = a ? (a.body || (a.typ === "TH" ? 1 : 2)) : 2;
         const la = last !== null ? list[last] : null;
         const sus = podezrele(list), dalsiSus = [...sus.keys()].find((i) => i > cur) ?? [...sus.keys()][0];
         host.innerHTML = `<h2 class="section">Potvrzení akcí</h2><div class="card pad review">
           ${sus.size ? `<div class="rv-sus"><span>⚠ ${sus.size} ${sus.size === 1 ? "akce asi nesedí" : sus.size < 5 ? "akce asi nesedí" : "akcí asi nesedí"}</span><button data-sus="${dalsiSus}">Projít další ›</button></div>` : ""}
+          ${nic ? `<div class="rv-nic"><span>AI kontrola vyřadila ${nic} ${nic === 1 ? "chvíli" : nic < 5 ? "chvíle" : "chvil"} jako „asi nic“ – ${showNic ? "procházíš je také" : "přeskakují se"}.</span><button data-nic>${showNic ? "Přeskakovat" : "Projít i ty"}</button></div>` : ""}
           ${la && la.stav ? `<div class="rv-last ${flash ? "flash" : ""}" role="status"><span>✓ Uloženo: akce ${last + 1} (${fmtSec(la.t)}) – ${esc(descr(la))}</span><button data-fix>Opravit</button></div>` : ""}
-          <div class="rv-dots" aria-label="Přehled akcí">${list.map((x, i) => `<button data-i="${i}" class="${x.stav === "dano" ? "d" : x.stav === "nedano" ? "n" : x.stav === "neni" ? "x" : ""} ${i === cur ? "cur" : ""} ${sus.has(i) ? "sus" : ""}" title="${i + 1}. ${fmtSec(x.t)}${x.stav ? " – " + esc(descr(x)) : " – čeká"}"></button>`).join("")}</div>
+          <div class="rv-dots" aria-label="Přehled akcí">${list.map((x, i) => `<button data-i="${i}" class="${x.stav === "dano" ? "d" : x.stav === "nedano" ? "n" : x.stav === "neni" ? "x" : x.ai === "nic" ? "z" : ""} ${i === cur ? "cur" : ""} ${sus.has(i) ? "sus" : ""}" title="${i + 1}. ${fmtSec(x.t)}${x.stav ? " – " + esc(descr(x)) : " – čeká"}"></button>`).join("")}</div>
           ${a ? `<div class="rv-head">
             <button class="rv-nav" data-go="-1" ${cur === 0 ? "disabled" : ""}>‹</button>
             <div><strong>Akce ${cur + 1} / ${list.length}</strong> · ${fmtSec(a.t)}${vids.length > 1 ? ` · ${esc(vids[a.v || 0]?.nazev || "")}` : ""}<br>
-              <span class="muted small">${a.stav ? `<b class="rv-done">✓ ${esc(descr(a))}</b>` : a.ai ? `AI: ${a.ai === "dano" ? "asi koš" : a.ai === "nedano" ? "asi nedáno" : a.ai === "kandidat" ? "míč u koše" : "nejisté"}${a.typ === "TH" ? " · trestný hod" : ""}` : "přidáno ručně"} · hotovo ${done}/${list.length}</span></div>
+              <span class="muted small">${a.stav ? `<b class="rv-done">✓ ${esc(descr(a))}</b>` : a.ai ? `AI: ${a.ai === "dano" ? "asi koš" : a.ai === "nedano" ? "asi nedáno" : a.ai === "kandidat" ? "míč u koše" : a.ai === "nic" ? "asi nic (vyřazeno)" : "nejisté"}${a.typ === "TH" ? " · trestný hod" : ""}` : "přidáno ručně"} · hotovo ${done}/${list.length}${nic ? ` · ${nic} vyřadila AI` : ""}</span></div>
             <button class="rv-nav" data-go="1" ${cur >= list.length - 1 ? "disabled" : ""}>›</button></div>
           ${sus.has(cur) ? `<p class="rv-sus-why">⚠ ${esc(sus.get(cur))}</p>` : ""}
           <div class="rv-row three">
@@ -930,7 +935,7 @@
             return `<button data-h="${p.hrac_id}" class="${a.hrac === p.hrac_id ? "on" : ""}"><b>${esc(p.cislo)}</b> ${esc(p.jmeno.split(" ").slice(-1)[0])}<small class="${vp > op ? "over" : vp === op && op ? "full" : ""}">${vp}/${op}</small></button>`;
           }).join("")}<button data-h="" class="${a.stav && !a.hrac && a.tym === team ? "on" : ""}"><b>?</b> nevím</button></div>` : `<p class="muted">Žádné akce.</p>`}
           <div class="rv-row"><button class="btn" id="rv-replay">↺ Přehrát znovu</button><button class="btn" id="rv-add">＋ Akce v aktuálním čase</button></div>
-          ${done ? kontrolaHtml(list).replace("<details", done === list.length ? "<details open" : "<details") : ""}
+          ${done ? kontrolaHtml(list).replace("<details", !zbyva ? "<details open" : "<details") : ""}
           <div class="rv-row"><button class="btn primary" id="rv-send">Uložit na web</button><button class="btn" id="rv-close">Zavřít</button></div>
           <p class="muted small kbd-hint" style="margin:4px 0 0">Klávesy: <kbd>K</kbd> koš · <kbd>N</kbd> nedáno · <kbd>X</kbd> není střela · číslo dresu = hráč · <kbd>?</kbd> nevím · <kbd>S</kbd> druhý tým · <kbd>T</kbd>/<kbd>D</kbd>/<kbd>Y</kbd> TH/za 2/trojka · <kbd>←</kbd><kbd>→</kbd> akce · <kbd>R</kbd> znovu · <kbd>Esc</kbd> zavřít</p>
           <p class="muted small" style="margin:8px 0 0">Rozpracované se ukládá v tomto zařízení. „Uložit na web“ otevře GitHub – stačí tam kliknout na Create (Submit new issue).</p>
@@ -940,6 +945,7 @@
       };
       const bind = () => {
         const a = list[cur];
+        const nb = host.querySelector("[data-nic]"); if (nb) nb.onclick = () => { showNic = !showNic; if (showNic && !todo(list[cur])) { const i = list.findIndex(todo); if (i >= 0) cur = i; } draw(); play(); };
         const fx = host.querySelector("[data-fix]"); if (fx) fx.onclick = () => { cur = last; draw(); play(); };
         host.querySelectorAll(".rv-dots [data-i], [data-sus]").forEach((b) => b.onclick = () => { cur = Number(b.dataset.i ?? b.dataset.sus); autoTeam(); draw(); play(); });
         host.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => { cur = Math.min(Math.max(0, cur + Number(b.dataset.go)), list.length - 1); autoTeam(); draw(); play(); });
@@ -997,7 +1003,7 @@
     // Odeslání: GitHub issue s kompaktním zápisem, workflow ho zapíše do data/akce.json
     const send = async (list) => {
       const code = { dano: "d", nedano: "n", neni: "x" };
-      const lines = list.map((a) => [Number(a.t).toFixed(1), a.v || 0, code[a.stav] || "-", a.tym || "-", a.hrac || "-", a.body || "-", a.typ || "-", code[a.ai] || ({ nejiste: "q", kandidat: "k" })[a.ai] || "-", a.kos || "-"].join("_"));
+      const lines = list.map((a) => [Number(a.t).toFixed(1), a.v || 0, code[a.stav] || "-", a.tym || "-", a.hrac || "-", a.body || "-", a.typ || "-", code[a.ai] || ({ nejiste: "q", kandidat: "k", nic: "z" })[a.ai] || "-", a.kos || "-"].join("_"));
       const body = `<!-- palubovka-akce -->\nZápas: ${g.id}\n\nAkce (čas_část_výsledek_tým_hráč_body_typ_ai_koš):\n${lines.join("\n")}\n`;
       const repo = state.config.github_repo || "";
       const title = `Akce: ${g.domaci.nazev} – ${g.hoste.nazev} (${fmtShort(g.datum)})`;

@@ -114,7 +114,7 @@ jobs:
       MODEL_KONTROLA: ${{ vars.MODEL_KONTROLA }}
       USILI_KONTROLA: ${{ vars.USILI_KONTROLA }}
       ROZPOCET_KC: ${{ vars.ROZPOCET_KC }}
-      OVEROVAT: ${{ vars.OVEROVAT }}
+      OVEROVAT: ${{ vars.KONTROLA_AI || '1' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

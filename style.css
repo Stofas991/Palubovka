@@ -387,3 +387,6 @@ td .fb { width: 20px; height: 20px; font-size: 11px; }
 .rv-sus button { font: inherit; border: 0; border-radius: 8px; padding: 6px 10px; background: #b45309; color: #fff; }
 .rv-sus-why { color: #b45309; font-weight: 600; font-size: 13px; margin: 4px 0 8px; }
 .rv-dots button.sus { outline: 2px solid #f59e0b; outline-offset: 1px; }
+.rv-dots button.z{opacity:.3}
+.rv-nic{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:.85rem;background:var(--card2,rgba(127,127,127,.12));border-radius:8px;padding:6px 10px;margin-bottom:8px}
+.rv-nic button{white-space:nowrap}

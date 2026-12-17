@@ -22,9 +22,9 @@ import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 MODEL_HLEDANI = (os.environ.get("MODEL_HLEDANI") or "claude-haiku-5-5")   # projde všechny listy (levný)
-MODEL_KONTROLA = (os.environ.get("MODEL_KONTROLA") or "claude-opus-5-5")  # posoudí kandidáty (přesný)
+MODEL_KONTROLA = (os.environ.get("MODEL_KONTROLA") or "claude-sonnet-5-5")  # posoudí kandidáty (vyhodnoceno 12/2026)
 # 1 = každou chvíli navíc posoudí přesný model (dáno/nedáno); 0 = jen označit, posoudí tým
-OVEROVAT = (os.environ.get("OVEROVAT") or "0") == "1"
+OVEROVAT = (os.environ.get("OVEROVAT") or "1") == "1"
 USILI_KONTROLA = (os.environ.get("USILI_KONTROLA") or "low")
 KURZ = float((os.environ.get("KURZ_USD_CZK") or "23"))
 ROZPOCET_KC = float((os.environ.get("ROZPOCET_KC") or "50"))  # strop na zápas; zbytek kandidátů zůstane neověřený
@@ -523,17 +523,19 @@ def kontroluj(kandidati, po=6):
 
 
 def akce_z(vysl):
+    """Akce z výsledků kontroly. Chvíle, které kontrola za střelu nepovažuje, se
+    nezahazují: dostanou ai="nic" a web je při potvrzování přeskakuje (dají se projít)."""
     akce = []
     for k, x in vysl:
-        if not x["strela"]:
-            continue
         i = min(max(1, x["dlazdice"]), len(k["casy"])) - 1
-        akce.append({"t": round(k["casy"][i], 1), "v": 0, "kos": k["kos"], "ai": x["vysledek"]})
+        akce.append({"t": round(k["casy"][i], 1), "v": 0, "kos": k["kos"], "ai": x["vysledek"] if x["strela"] else "nic"})
     akce.sort(key=lambda a: a["t"])
     out = []
     for a in akce:  # jedna střela nemá být dvakrát
         if out and out[-1]["kos"] == a["kos"] and a["t"] - out[-1]["t"] < 1.5:
-            if a["ai"] == "dano":
+            if out[-1]["ai"] == "nic" and a["ai"] != "nic":
+                out[-1].update(t=a["t"], ai=a["ai"])
+            elif a["ai"] == "dano":
                 out[-1]["ai"] = "dano"
             continue
         out.append(a)

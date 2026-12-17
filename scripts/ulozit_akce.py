@@ -6,7 +6,7 @@ Tělo issue (vytváří ho web tlačítkem „Uložit na web“):
     Akce (čas_část_výsledek_tým_hráč_body_typ_ai_koš):
     75.1_0_d_10506_19504_2_-_d_R
 Výsledek: d = koš, n = nedáno, x = není střela, - = zatím nepotvrzeno.
-AI: d / n / q (nejisté) / k (míč u koše) / - (přidáno ručně).
+AI: d / n / q (nejisté) / k (míč u koše) / z (AI vyřadila) / - (přidáno ručně).
 """
 import datetime as dt
 import json
@@ -18,8 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 AKCE = ROOT / "data" / "akce.json"
 STAV = {"d": "dano", "n": "nedano", "x": "neni"}
-AI = {"d": "dano", "n": "nedano", "q": "nejiste", "k": "kandidat"}
-LINE = re.compile(r"^(\d+(?:\.\d+)?)_(\d+)_([dnx-])_(\d+|-)_(\d+|-)_([123-])_(TH|-)_([dnqk-])_([A-Za-z]|-)$")
+AI = {"d": "dano", "n": "nedano", "q": "nejiste", "k": "kandidat", "z": "nic"}
+LINE = re.compile(r"^(\d+(?:\.\d+)?)_(\d+)_([dnx-])_(\d+|-)_(\d+|-)_([123-])_(TH|-)_([dnqkz-])_([A-Za-z]|-)$")
 
 
 def out(**kv):

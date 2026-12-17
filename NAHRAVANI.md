@@ -30,10 +30,15 @@ web ◀──zápis── slepení úseků ─▶ AI (Claude Haiku) označí chv
      haly (`haly/<hala>/`) najde v obraze oba koše. Pak připraví výřezy okolí košů (4 snímky za sekundu).
    - **Spojení:** úseky se slepí bez dalšího převodu (pár sekund). Části z různých telefonů
      (jiný formát) se převedou na společný formát.
-   - **AI:** Claude Haiku projde výřezy a označí chvíle, kdy je míč u obroučky.
-     Dáno/nedáno nehodnotí, to posoudíte sami.
+   - **AI:** Claude Haiku projde výřezy a označí chvíle, kdy je míč u obroučky. Pak Claude Sonnet
+     každou chvíli zkontroluje na detailu (8 snímků/s) a odhadne dáno/nedáno. Chvíle, které podle
+     něj nejsou střela, se nezahazují: při potvrzování se přeskakují a jde je projít tlačítkem
+     „Projít i ty“ (hodí se, když nesedí body s oficiální statistikou).
+     Ověřeno na 388 ručně posouzených chvílích: vyřadí ~91 % planých, ponechá ~79 % střel
+     (zbytek je mezi vyřazenými). Vypnout jde proměnnou `KONTROLA_AI=0`.
    - **Uložení:** hotové video jde do R2 (`zapasy/…`), výřezy pro budoucí doučení AI do `trenink/…`.
-     Video a označené chvíle se zapíšou na web a nahrané původní části se smažou.
+     Video a označené chvíle se zapíšou na web. Při novém zpracování (doplněné části, lepší
+     reference košů) zůstanou už prošlé akce a přidají se jen nově nalezené chvíle.
 4. **Potvrzení (tým).** U zápasu se objeví video a **Potvrdit akce**. Video skáče po označených
    chvílích, vy dáte Koš / Nedáno / Není střela, kliknete na hráče a **Uložit na web**.
 
@@ -70,7 +75,7 @@ přizpůsobí, když telefon během zápasu přiblíží nebo oddálí záběr.
 | GitHub Actions (převod, hledání košů) | **0 Kč** | veřejný repozitář má výpočet zdarma |
 | Cloudflare R2 (úložiště, přehrávání) | **0 Kč** | do 10 GB zdarma, stahování (přehrávání) zdarma |
 | AI: Claude Haiku (označení chvil) | **~1–3 Kč** | zkouška: 7 min za 0,2 Kč |
-| volitelně AI: Claude Opus (dáno/nedáno) | ~20–50 Kč | jen když je zapnuté `OVEROVAT=1` |
+| AI: Claude Sonnet (kontrola chvil, dáno/nedáno) | **~20 Kč** | strop `ROZPOCET_KC` (50 Kč) |
 
 Rozdělení na 6 souběžných počítačů cenu nemění: AI dostane stejné výřezy, jen dřív.
 Přesná částka za AI je vždy v souhrnu běhu na GitHubu (Actions → Zpracovat video → běh → Souhrn).
@@ -95,7 +100,7 @@ Přesná částka za AI je vždy v souhrnu běhu na GitHubu (Actions → Zpracov
 | zpracování | `.github/workflows/zpracovat-video.yml` + `scripts/zpracuj_video.py` |
 | snímky košů v halách | `haly/<hala>/` (`scripts/hala_reference.py`) |
 | tajné hodnoty GitHubu | Settings → Secrets → Actions: `ANTHROPIC_API_KEY`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` |
-| volitelné nastavení | Settings → Variables → Actions: `OVEROVAT`, `ROZPOCET_KC`, `MODEL_HLEDANI`, `MODEL_KONTROLA` |
+| volitelné nastavení | Settings → Variables → Actions: `KONTROLA_AI`, `ROZPOCET_KC`, `MODEL_HLEDANI`, `MODEL_KONTROLA` |
 
 Spoluhráče, kteří budou potvrzovat akce, pozvi přes **Settings → Collaborators**.
 
