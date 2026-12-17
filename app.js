@@ -1558,12 +1558,17 @@
     if (last) {
       const home = last.domaci.id === team, opp = home ? last.hoste : last.domaci, r = resultFor(last, team);
       const v = videoFor(last.id), n = shotsOf(last.id).length;
-      main += `<a class="card pad b-last" href="#/zapas/${last.id}${v ? "/video" : ""}">
+      const [sa, sb] = last.skore, wh = sa > sb;
+      const lside = (t, win) => `<a class="b-nx-team ${win ? "win" : "lose"}" href="#/tym/${t.id}">${crest(t, 52)}<span>${esc(t.nazev)}</span></a>`;
+      main += `<section class="card b-next b-last">
         <div class="b-cardh"><span>Poslední zápas</span><span>${shortDay(last.datum)} ${fmtShort(last.datum)}</span></div>
-        <div class="b-lastrow"><span class="b-rb ${r === "V" ? "v" : "p"}">${r}</span>
-          <span class="b-lastn"><b>${esc((home ? last.domaci : last.hoste).nazev)}</b><span class="muted">${esc(opp.nazev)}</span></span>
-          <span class="b-bigsk">${home ? last.skore[0] : last.skore[1]}<i>:</i>${home ? last.skore[1] : last.skore[0]}</span></div>
-        <span class="btn primary b-wide">${v ? `▶ Video${n ? " a střely" : ""}` : "Detail zápasu"}</span></a>`;
+        <div class="b-nx">
+          ${lside(last.domaci, wh)}
+          <a class="b-nx-mid" href="#/zapas/${last.id}"><strong class="b-ls"><span class="${wh ? "w" : ""}">${sa}</span><i>:</i><span class="${wh ? "" : "w"}">${sb}</span></strong>${resChip(r)}</a>
+          ${lside(last.hoste, !wh)}
+        </div>
+        <div class="pad b-last-btn"><a class="btn primary b-wide" href="#/zapas/${last.id}${v ? "/video" : ""}">${v ? `▶ Video${n ? " a střely" : ""}` : "Detail zápasu"}</a></div>
+      </section>`;
     }
     const list = tab === "program" ? upcoming : played;
     main += `<div class="seg b-seg" role="tablist">

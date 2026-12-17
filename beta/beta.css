@@ -241,3 +241,14 @@
 .b-nx-place { display: block; text-align: center; font-size: 13px; color: var(--accent); text-decoration: none; padding: 0 14px 8px; }
 .b-nx-place:hover { text-decoration: underline; }
 .b-nx-foot { text-align: center; border-top: 1px solid var(--line); padding: 8px 14px 10px; }
+/* poslední zápas: skóre uprostřed, vítěz zvýrazněný */
+.b-last > .b-cardh { padding: 12px 14px 0; margin: 0; }
+.b-ls { display: flex; align-items: baseline; gap: 2px; font-size: 40px !important; }
+.b-ls span { color: var(--muted); font-weight: 600; }
+.b-ls span.w { color: var(--text); font-weight: 800; }
+.b-ls i { font-style: normal; color: var(--muted); font-weight: 500; }
+.b-nx-mid .b-chip { margin-top: 4px; }
+.b-nx-team.lose { color: var(--muted); font-weight: 500; }
+.b-nx-team.lose .b-crest { opacity: .55; }
+.b-last-btn { padding-top: 8px; }
+.b-last-btn .b-wide { margin-top: 0; justify-content: center; }
