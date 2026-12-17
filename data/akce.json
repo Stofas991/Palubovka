@@ -49,6 +49,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 52.9,
     "v": 0
    },
@@ -163,6 +164,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 145.2,
     "v": 0
    },
@@ -181,6 +183,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 152.1,
     "v": 0
    },
@@ -238,6 +241,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 205.7,
     "v": 0
    },
@@ -271,18 +275,21 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 228.3,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 230.1,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 238.1,
     "v": 0
    },
@@ -298,18 +305,24 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 248.5,
     "v": 0
    },
    {
     "ai": "nedano",
+    "body": 2,
+    "hrac": "5381",
     "kos": "F",
+    "stav": "dano",
     "t": 260.8,
+    "tym": "14901",
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 263.9,
     "v": 0
    },
@@ -322,24 +335,31 @@
    {
     "ai": "nejiste",
     "kos": "R",
+    "stav": "neni",
     "t": 284.1,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 288.0,
     "v": 0
    },
    {
     "ai": "nejiste",
+    "body": 2,
+    "hrac": "6344",
     "kos": "F",
+    "stav": "dano",
     "t": 298.5,
+    "tym": "14901",
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 304.8,
     "v": 0
    },
@@ -379,18 +399,21 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 348.9,
     "v": 0
    },
    {
     "ai": "nejiste",
     "kos": "F",
+    "stav": "neni",
     "t": 351.6,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 355.1,
     "v": 0
    },
@@ -452,8 +475,12 @@
    },
    {
     "ai": "nejiste",
+    "body": 3,
+    "hrac": "4014",
     "kos": "R",
+    "stav": "nedano",
     "t": 405.3,
+    "tym": "10506",
     "v": 0
    },
    {
@@ -525,12 +552,14 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 478.7,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 489.3,
     "v": 0
    },
@@ -573,13 +602,18 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 520.7,
     "v": 0
    },
    {
     "ai": "nic",
+    "body": 2,
+    "hrac": "9135",
     "kos": "R",
+    "stav": "nedano",
     "t": 523.7,
+    "tym": "14901",
     "v": 0
    },
    {
@@ -630,19 +664,25 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 572.5,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 574.4,
     "v": 0
    },
    {
     "ai": "nedano",
+    "body": 2,
+    "hrac": "5381",
     "kos": "F",
+    "stav": "dano",
     "t": 581.9,
+    "tym": "14901",
     "v": 0
    },
    {
@@ -663,6 +703,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 602.5,
     "v": 0
    },
@@ -702,24 +743,34 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 632.9,
     "v": 0
    },
    {
     "ai": "nic",
+    "body": 2,
+    "hrac": "668",
     "kos": "F",
+    "stav": "nedano",
     "t": 641.6,
+    "tym": "14901",
     "v": 0
    },
    {
     "ai": "nejiste",
+    "body": 3,
+    "hrac": "39392",
     "kos": "R",
+    "stav": "nedano",
     "t": 648.4,
+    "tym": "10506",
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 655.9,
     "v": 0
    },
@@ -759,25 +810,32 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 675.9,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 679.5,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 680.1,
     "v": 0
    },
    {
     "ai": "nedano",
+    "body": 3,
+    "hrac": "668",
     "kos": "F",
+    "stav": "nedano",
     "t": 686.7,
+    "tym": "14901",
     "v": 0
    },
    {
@@ -797,8 +855,11 @@
    },
    {
     "ai": "nic",
+    "body": 3,
     "kos": "F",
+    "stav": "nedano",
     "t": 712.9,
+    "tym": "14901",
     "v": 0
    },
    {
@@ -861,6 +922,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 766.5,
     "v": 0
    },
@@ -888,6 +950,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 778.3,
     "v": 0
    },
@@ -933,6 +996,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 820.5,
     "v": 0
    },
@@ -949,7 +1013,7 @@
     "v": 0
    },
    {
-    "body": 2,
+    "body": 3,
     "hrac": "8108",
     "kos": "F",
     "stav": "dano",
@@ -975,18 +1039,21 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 866.7,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 869.3,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 869.3,
     "v": 0
    },
@@ -1005,6 +1072,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 884.9,
     "v": 0
    },
@@ -1035,6 +1103,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 917.5,
     "v": 0
    },
@@ -1047,6 +1116,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 926.8,
     "v": 0
    },
@@ -1059,6 +1129,7 @@
    {
     "ai": "nejiste",
     "kos": "R",
+    "stav": "neni",
     "t": 943.7,
     "v": 0
    },
@@ -1074,6 +1145,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 960.7,
     "v": 0
    },
@@ -1107,24 +1179,28 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 978.9,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 981.1,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 983.3,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 987.7,
     "v": 0
    },
@@ -1169,13 +1245,18 @@
    },
    {
     "ai": "nejiste",
+    "body": 2,
+    "hrac": "83199",
     "kos": "R",
+    "stav": "nedano",
     "t": 1024.5,
+    "tym": "10506",
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1028.1,
     "v": 0
    },
@@ -1215,12 +1296,14 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1068.9,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1072.9,
     "v": 0
    },
@@ -1270,6 +1353,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1122.7,
     "v": 0
    },
@@ -1306,6 +1390,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1146.5,
     "v": 0
    },
@@ -1333,6 +1418,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1156.3,
     "v": 0
    },
@@ -1354,6 +1440,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1167.6,
     "v": 0
    },
@@ -1393,6 +1480,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1199.1,
     "v": 0
    },
@@ -1405,90 +1493,108 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1211.1,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1213.1,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1215.1,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1217.2,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1220.4,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1224.7,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1229.5,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1231.9,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1233.5,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1236.1,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1238.3,
     "v": 0
    },
    {
     "ai": "nejiste",
     "kos": "F",
+    "stav": "neni",
     "t": 1242.5,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1246.4,
     "v": 0
    },
    {
     "ai": "nic",
+    "body": 2,
+    "hrac": "6344",
     "kos": "R",
+    "stav": "nedano",
     "t": 1248.9,
+    "tym": "14901",
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1251.3,
     "v": 0
    },
@@ -1506,8 +1612,12 @@
    },
    {
     "ai": "nedano",
+    "body": 2,
+    "hrac": "6344",
     "kos": "F",
+    "stav": "nedano",
     "t": 1263.6,
+    "tym": "14901",
     "v": 0
    },
    {
@@ -1543,66 +1653,80 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1284.9,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1287.6,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1287.9,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1289.5,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1291.1,
     "v": 0
    },
    {
     "ai": "nejiste",
+    "body": 3,
+    "hrac": "93979",
     "kos": "R",
+    "stav": "nedano",
     "t": 1297.2,
+    "tym": "14901",
     "v": 0
    },
    {
     "ai": "nejiste",
     "kos": "F",
+    "stav": "neni",
     "t": 1298.4,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1301.2,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1310.5,
     "v": 0
    },
    {
     "ai": "nejiste",
     "kos": "F",
+    "stav": "neni",
     "t": 1312.0,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1314.0,
     "v": 0
    },
@@ -1618,22 +1742,25 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1320.9,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1324.9,
     "v": 0
    },
    {
-    "body": 2,
+    "body": 1,
     "hrac": "668",
     "kos": "F",
     "stav": "dano",
     "t": 1329.2,
     "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
@@ -1669,6 +1796,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1358.0,
     "v": 0
    },
@@ -1702,12 +1830,14 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1395.6,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1397.2,
     "v": 0
    },
@@ -1762,6 +1892,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1457.2,
     "v": 0
    },
@@ -1791,8 +1922,12 @@
    },
    {
     "ai": "nedano",
+    "body": 2,
+    "hrac": "8108",
     "kos": "R",
+    "stav": "nedano",
     "t": 1492.5,
+    "tym": "14901",
     "v": 0
    },
    {
@@ -1842,8 +1977,12 @@
    },
    {
     "ai": "nejiste",
+    "body": 2,
+    "hrac": "93979",
     "kos": "R",
+    "stav": "dano",
     "t": 1537.2,
+    "tym": "14901",
     "v": 0
    },
    {
@@ -1857,13 +1996,18 @@
    },
    {
     "ai": "nejiste",
+    "body": 2,
+    "hrac": "668",
     "kos": "R",
+    "stav": "dano",
     "t": 1569.2,
+    "tym": "14901",
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1575.2,
     "v": 0
    },
@@ -1894,6 +2038,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1613.7,
     "v": 0
    },
@@ -1910,6 +2055,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1634.4,
     "v": 0
    },
@@ -1934,24 +2080,28 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1656.1,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1657.7,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1667.9,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1670.5,
     "v": 0
    },
@@ -1973,12 +2123,14 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1684.7,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1688.9,
     "v": 0
    },
@@ -2000,6 +2152,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1705.5,
     "v": 0
    },
@@ -2022,18 +2175,24 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1721.5,
     "v": 0
    },
    {
     "ai": "nedano",
+    "body": 2,
+    "hrac": "668",
     "kos": "R",
+    "stav": "dano",
     "t": 1725.3,
+    "tym": "14901",
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1728.7,
     "v": 0
    },
@@ -2064,6 +2223,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1758.0,
     "v": 0
    },
@@ -2079,6 +2239,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1769.7,
     "v": 0
    },
@@ -2121,6 +2282,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1812.1,
     "v": 0
    },
@@ -2142,6 +2304,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 1826.3,
     "v": 0
    },
@@ -2159,13 +2322,18 @@
    },
    {
     "ai": "nejiste",
+    "body": 2,
+    "hrac": "5381",
     "kos": "R",
+    "stav": "dano",
     "t": 1860.1,
+    "tym": "14901",
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 1862.0,
     "v": 0
    },
@@ -2202,6 +2370,7 @@
    {
     "ai": "nejiste",
     "kos": "R",
+    "stav": "neni",
     "t": 1883.7,
     "v": 0
    },
@@ -2217,8 +2386,13 @@
    },
    {
     "ai": "nejiste",
+    "body": 1,
+    "hrac": "668",
     "kos": "R",
+    "stav": "nedano",
     "t": 1918.8,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
@@ -2235,8 +2409,12 @@
    },
    {
     "ai": "nedano",
+    "body": 2,
+    "hrac": "8108",
     "kos": "R",
+    "stav": "nedano",
     "t": 1947.7,
+    "tym": "14901",
     "v": 0
    },
    {
@@ -2250,14 +2428,22 @@
    },
    {
     "ai": "nejiste",
+    "body": 3,
+    "hrac": "5381",
     "kos": "R",
+    "stav": "nedano",
     "t": 1962.8,
+    "tym": "14901",
     "v": 0
    },
    {
     "ai": "nedano",
+    "body": 3,
+    "hrac": "668",
     "kos": "R",
+    "stav": "nedano",
     "t": 1966.4,
+    "tym": "14901",
     "v": 0
    },
    {
@@ -2329,12 +2515,14 @@
    {
     "ai": "nejiste",
     "kos": "R",
+    "stav": "neni",
     "t": 2043.9,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2046.0,
     "v": 0
    },
@@ -2355,8 +2543,12 @@
    },
    {
     "ai": "nejiste",
+    "body": 2,
+    "hrac": "93979",
     "kos": "R",
+    "stav": "nedano",
     "t": 2074.7,
+    "tym": "14901",
     "v": 0
    },
    {
@@ -2377,6 +2569,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 2096.9,
     "v": 0
    },
@@ -2392,18 +2585,21 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2113.5,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2120.9,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2130.5,
     "v": 0
    },
@@ -2445,8 +2641,12 @@
    },
    {
     "ai": "nedano",
+    "body": 3,
+    "hrac": "8108",
     "kos": "R",
+    "stav": "nedano",
     "t": 2175.1,
+    "tym": "14901",
     "v": 0
    },
    {
@@ -2464,6 +2664,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2195.6,
     "v": 0
    },
@@ -2502,6 +2703,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 2260.3,
     "v": 0
    },
@@ -2528,8 +2730,12 @@
    },
    {
     "ai": "dano",
+    "body": 2,
+    "hrac": "668",
     "kos": "R",
+    "stav": "dano",
     "t": 2300.8,
+    "tym": "14901",
     "v": 0
    },
    {
@@ -2622,12 +2828,14 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 2407.3,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 2410.5,
     "v": 0
    },
@@ -2643,18 +2851,24 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2424.7,
     "v": 0
    },
    {
     "ai": "dano",
+    "body": 3,
+    "hrac": "5381",
     "kos": "R",
+    "stav": "dano",
     "t": 2433.5,
+    "tym": "14901",
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2439.1,
     "v": 0
    },
@@ -2739,6 +2953,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 2520.9,
     "v": 0
    },
@@ -2769,12 +2984,14 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2552.4,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2559.9,
     "v": 0
    },
@@ -2793,24 +3010,28 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2572.3,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2576.7,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2586.7,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2588.4,
     "v": 0
    },
@@ -2840,8 +3061,13 @@
    },
    {
     "ai": "nic",
+    "body": 1,
+    "hrac": "5381",
     "kos": "R",
+    "stav": "nedano",
     "t": 2622.0,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
@@ -2928,18 +3154,21 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2702.4,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2708.9,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2713.7,
     "v": 0
    },
@@ -2952,6 +3181,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2739.5,
     "v": 0
    },
@@ -2967,13 +3197,19 @@
    },
    {
     "ai": "nic",
+    "body": 1,
+    "hrac": "668",
     "kos": "R",
+    "stav": "nedano",
     "t": 2749.2,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2751.5,
     "v": 0
    },
@@ -3015,6 +3251,7 @@
     "v": 0
    },
    {
+    "body": 3,
     "kos": "F",
     "stav": "neni",
     "t": 2786.0,
@@ -3022,8 +3259,12 @@
    },
    {
     "ai": "nedano",
+    "body": 2,
+    "hrac": "668",
     "kos": "R",
+    "stav": "dano",
     "t": 2789.6,
+    "tym": "14901",
     "v": 0
    },
    {
@@ -3035,6 +3276,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2805.7,
     "v": 0
    },
@@ -3068,6 +3310,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2835.9,
     "v": 0
    },
@@ -3111,6 +3354,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 2885.9,
     "v": 0
    },
@@ -3279,8 +3523,13 @@
    },
    {
     "ai": "nedano",
+    "body": 1,
+    "hrac": "91800",
     "kos": "R",
+    "stav": "dano",
     "t": 3057.2,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
@@ -3291,8 +3540,13 @@
    },
    {
     "ai": "nedano",
+    "body": 1,
+    "hrac": "91800",
     "kos": "R",
+    "stav": "nedano",
     "t": 3068.3,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
@@ -3578,8 +3832,12 @@
    },
    {
     "ai": "nejiste",
+    "body": 2,
+    "hrac": "668",
     "kos": "R",
+    "stav": "dano",
     "t": 3342.3,
+    "tym": "14901",
     "v": 0
    },
    {
@@ -3593,8 +3851,12 @@
    },
    {
     "ai": "nejiste",
+    "body": 2,
+    "hrac": "8108",
     "kos": "R",
+    "stav": "nedano",
     "t": 3380.0,
+    "tym": "14901",
     "v": 0
    },
    {
@@ -3607,9 +3869,12 @@
     "v": 0
    },
    {
+    "body": 2,
+    "hrac": "19504",
     "kos": "F",
-    "stav": "neni",
+    "stav": "dano",
     "t": 3404.3,
+    "tym": "10506",
     "v": 0
    },
    {
