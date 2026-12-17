@@ -1,0 +1,34 @@
+[
+ {
+  "model": "claude-sonnet-5-5",
+  "usili": "low",
+  "vlastni_prompt": false,
+  "chvil": 12,
+  "strel_zachyceno": 5,
+  "strel_ztraceno": 0,
+  "planych_vyrazeno": 5,
+  "planych_zustalo": 2,
+  "dano_nedano_spravne": "1/2",
+  "cena_kc": 0.6,
+  "minut": 0.1,
+  "chyby": [
+   {
+    "t": 71.7,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_007.jpg"
+   },
+   {
+    "t": 101.6,
+    "kos": "F",
+    "stav": "neni",
+    "ai": "nejiste",
+    "strela": true,
+    "soubor": "k_008.jpg"
+   }
+  ],
+  "kdy": "2026-12-17 09:55"
+ }
+]
