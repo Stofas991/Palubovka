@@ -997,7 +997,7 @@
     // Odeslání: GitHub issue s kompaktním zápisem, workflow ho zapíše do data/akce.json
     const send = async (list) => {
       const code = { dano: "d", nedano: "n", neni: "x" };
-      const lines = list.map((a) => [Number(a.t).toFixed(1), a.v || 0, code[a.stav] || "-", a.tym || "-", a.hrac || "-", a.body || "-", a.typ || "-", code[a.ai] || (a.ai === "nejiste" ? "q" : "-"), a.kos || "-"].join("_"));
+      const lines = list.map((a) => [Number(a.t).toFixed(1), a.v || 0, code[a.stav] || "-", a.tym || "-", a.hrac || "-", a.body || "-", a.typ || "-", code[a.ai] || ({ nejiste: "q", kandidat: "k" })[a.ai] || "-", a.kos || "-"].join("_"));
       const body = `<!-- palubovka-akce -->\nZápas: ${g.id}\n\nAkce (čas_část_výsledek_tým_hráč_body_typ_ai_koš):\n${lines.join("\n")}\n`;
       const repo = state.config.github_repo || "";
       const title = `Akce: ${g.domaci.nazev} – ${g.hoste.nazev} (${fmtShort(g.datum)})`;
