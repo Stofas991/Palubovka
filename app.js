@@ -1022,17 +1022,20 @@
         const dalsiSus = [...sus.keys()].find((i) => i > cur) ?? [...sus.keys()][0];
         const vsechnyCeka = list.filter((x) => !x.stav && x.ai !== "nic").length;
         host.innerHTML = `<h2 class="section">Potvrzení akcí</h2><div class="card pad review">
-          <div class="rv-mode">${fronta ? `<span>Jen neprošlé: <b>${vv.length - ceka} / ${vv.length}</b> hotovo</span><button data-mode="vse">Zobrazit všechny akce</button>`
-            : `<span>Všechny akce (${list.length})</span>${vsechnyCeka ? `<button data-mode="fronta">Jen neprošlé (${vsechnyCeka})</button>` : ""}`}</div>
-          ${fronta && !ceka ? `<div class="rv-hotovo">✓ Všech ${vv.length} prošlých hotovo. Teď dej <b>Uložit na web</b> dole. Pak můžeš přes „Zobrazit všechny akce“ cokoli opravit.</div>` : ""}
-          ${sus.size ? `<div class="rv-sus"><span>⚠ ${sus.size} ${sus.size === 1 ? "akce asi nesedí" : sus.size < 5 ? "akce asi nesedí" : "akcí asi nesedí"}</span><button data-sus="${dalsiSus}">Projít další ›</button></div>` : ""}
-          ${nic ? `<div class="rv-nic"><span>AI kontrola vyřadila ${nic} ${nic === 1 ? "chvíli" : nic < 5 ? "chvíle" : "chvil"} jako „asi nic“ – ${showNic ? "procházíš je také" : "přeskakují se"}.</span><button data-nic>${showNic ? "Přeskakovat" : "Projít i ty"}</button></div>` : ""}
-          ${la && la.stav ? `<div class="rv-last ${flash ? "flash" : ""}" role="status"><span>✓ Uloženo: akce ${last + 1} (${fmtSec(la.t)}) – ${esc(descr(la))}</span><button data-fix>Opravit</button></div>` : ""}
-          <div class="rv-dots" aria-label="Přehled akcí">${vv.map((x) => [x, list.indexOf(x)]).map(([x, i]) => `<button data-i="${i}" class="${x.stav === "dano" ? "d" : x.stav === "nedano" ? "n" : x.stav === "neni" ? "x" : x.stav === "q" ? "q" : x.ai === "nic" ? "z" : ""} ${i === cur ? "cur" : ""} ${sus.has(i) ? "sus" : ""}" title="${fmtSec(x.t)}${x.stav ? " – " + esc(descr(x)) : " – čeká"}"></button>`).join("")}</div>
+          <div class="rv-dots ${vv.length <= 60 ? "num" : ""}" aria-label="Přehled akcí">${vv.map((x) => [x, list.indexOf(x)]).map(([x, i], k) => `<button data-i="${i}" class="${x.stav === "dano" ? "d" : x.stav === "nedano" ? "n" : x.stav === "neni" ? "x" : x.stav === "q" ? "q" : x.ai === "nic" ? "z" : "w"} ${i === cur ? "cur" : ""} ${sus.has(i) ? "sus" : ""}" title="${fmtSec(x.t)}${x.stav ? " – " + esc(descr(x)) : " – čeká"}">${vv.length <= 60 ? k + 1 : ""}</button>`).join("")}</div>
+          <div class="rv-prog">
+            <div class="rv-bar"><i style="width:${vv.length ? Math.round(((vv.length - ceka) / vv.length) * 100) : 0}%"></i></div>
+            <div class="rv-mode"><span>${fronta ? "Neprošlé" : "Všechny akce"}: hotovo <b>${vv.length - ceka} z ${vv.length}</b>${ceka ? ` · zbývá <b>${ceka}</b>` : ""}</span>
+              ${fronta ? `<button data-mode="vse">Zobrazit všechny</button>` : vsechnyCeka ? `<button data-mode="fronta">Jen neprošlé (${vsechnyCeka})</button>` : ""}</div>
+            <div class="rv-leg"><span><i class="w"></i>čeká</span><span><i class="d"></i>koš</span><span><i class="n"></i>nedáno</span><span><i class="x"></i>není střela</span></div>
+          </div>
+          ${fronta && !ceka ? `<div class="rv-hotovo">✓ Všech ${vv.length} hotovo. Teď dej <b>Uložit na web</b> dole. Opravit cokoli staršího jde přes „Zobrazit všechny“.</div>` : ""}
+          ${la && la.stav ? `<div class="rv-last ${flash ? "flash" : ""}" role="status"><span>✓ Uloženo: č. ${vv.indexOf(la) + 1} (${fmtSec(la.t)}) – ${esc(descr(la))}</span><button data-fix>Opravit</button></div>` : ""}
           ${a ? `<div class="rv-head">
             <button class="rv-nav" data-go="-1" ${pos === 0 ? "disabled" : ""}>‹</button>
-            <div><strong>${fronta ? "Neprošlá" : "Akce"} ${pos + 1} / ${vv.length}</strong> · ${fmtSec(a.t)}${vids.length > 1 ? ` · ${esc(vids[a.v || 0]?.nazev || "")}` : ""}<br>
-              <span class="muted small">${a.stav ? `<b class="rv-done">✓ ${esc(descr(a))}</b>` : a.ai ? `AI: ${a.ai === "dano" ? "asi koš" : a.ai === "nedano" ? "asi nedáno" : a.ai === "kandidat" ? "míč u koše" : a.ai === "nic" ? "asi nic (vyřazeno)" : "nejisté"}${a.typ === "TH" ? " · trestný hod" : ""}` : "přidáno ručně"}${fronta ? "" : ` · hotovo ${done}/${list.length}`}${nic ? ` · ${nic} vyřadila AI` : ""}</span></div>
+            <div><strong>Č. ${pos + 1} z ${vv.length}</strong> · ${fmtSec(a.t)}${vids.length > 1 ? ` · ${esc(vids[a.v || 0]?.nazev || "")}` : ""}
+              <span class="rv-chip ${a.stav ? "ok" : ""}">${a.stav ? "hotovo" : "čeká"}</span><br>
+              <span class="muted small">${a.stav ? `<b class="rv-done">✓ ${esc(descr(a))}</b>` : a.ai ? `AI: ${a.ai === "dano" ? "asi koš" : a.ai === "nedano" ? "asi nedáno" : a.ai === "kandidat" ? "míč u koše" : a.ai === "nic" ? "asi nic (vyřazeno)" : "nejisté"}${a.typ === "TH" ? " · trestný hod" : ""}` : "přidáno ručně"}</span></div>
             <button class="rv-nav" data-go="1" ${pos >= vv.length - 1 ? "disabled" : ""}>›</button></div>
           ${a.stav === "q" ? `<p class="rv-qinfo">⏱ Značka: ${esc(descr(a))}. Podle značek se střely řadí do čtvrtin a dá se z nich pouštět sestřih.</p>
           <div class="rv-row"><button class="btn" data-delq>Smazat značku</button></div>` : `
@@ -1054,6 +1057,8 @@
             const vp = videoPts(p.hrac_id), op = officialPts(p.hrac_id);
             return `<button data-h="${p.hrac_id}" class="${a.hrac === p.hrac_id ? "on" : ""}"><b>${esc(p.cislo)}</b> ${esc(p.jmeno.split(" ").slice(-1)[0])}<small class="${vp > op ? "over" : vp === op && op ? "full" : ""}">${vp}/${op}</small></button>`;
           }).join("")}<button data-h="" class="${a.stav && !a.hrac && a.tym === team ? "on" : ""}"><b>?</b> nevím</button></div>`}` : `<p class="muted">Žádné akce.</p>`}
+          ${sus.size ? `<div class="rv-sus"><span>⚠ ${sus.size} ${sus.size === 1 ? "akce asi nesedí" : sus.size < 5 ? "akce asi nesedí" : "akcí asi nesedí"}</span><button data-sus="${dalsiSus}">Projít další ›</button></div>` : ""}
+          ${nic ? `<div class="rv-nic"><span>AI kontrola vyřadila ${nic} ${nic === 1 ? "chvíli" : nic < 5 ? "chvíle" : "chvil"} jako „asi nic“ – ${showNic ? "procházíš je také" : "přeskakují se"}.</span><button data-nic>${showNic ? "Přeskakovat" : "Projít i ty"}</button></div>` : ""}
           <div class="rv-row"><button class="btn" id="rv-replay">↺ Přehrát znovu</button><button class="btn" id="rv-add">＋ Akce v aktuálním čase</button></div>
           <div class="rv-row"><button class="btn" id="rv-q">⏱ Tady začíná čtvrtina</button><span class="muted small">pusť video na rozskok / první míč čtvrtiny a klikni</span></div>
           ${done ? kontrolaHtml(list).replace("<details", !zbyva ? "<details open" : "<details") : ""}

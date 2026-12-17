@@ -415,3 +415,16 @@ td .fb { width: 20px; height: 20px; font-size: 11px; }
 .rv-mode { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 8px; }
 .rv-mode button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 8px; padding: 5px 9px; white-space: nowrap; }
 .rv-hotovo { background: var(--v-soft); color: var(--win); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; font-size: 14px; }
+.rv-dots.num button { width: 30px; height: 30px; font-size: 12px; font-weight: 700; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; }
+.rv-dots.num button.d, .rv-dots.num button.n, .rv-dots.num button.x { color: #fff; }
+.rv-dots button.w { border-color: var(--accent); }
+.rv-dots button.cur { outline: 3px solid var(--text); outline-offset: 2px; }
+.rv-prog { margin: 10px 0 8px; display: grid; gap: 6px; }
+.rv-bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.rv-bar i { display: block; height: 100%; background: var(--v); }
+.rv-prog .rv-mode { margin: 0; }
+.rv-leg { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.rv-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; border: 2px solid var(--accent); background: var(--card); }
+.rv-leg i.d { background: var(--v); border-color: var(--v); } .rv-leg i.n { background: var(--p); border-color: var(--p); } .rv-leg i.x { background: var(--muted); border-color: var(--muted); }
+.rv-chip { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); vertical-align: 2px; margin-left: 4px; }
+.rv-chip.ok { background: var(--v-soft); color: var(--win); }
