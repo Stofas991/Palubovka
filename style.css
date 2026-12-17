@@ -436,3 +436,9 @@ td .fb { width: 20px; height: 20px; font-size: 11px; }
 .events li.sb-toggle button { display: block; width: 100%; padding: 12px 14px; border: 0; background: none; font: inherit; font-weight: 600; color: var(--accent); text-align: center; cursor: pointer; }
 .vtab tbody tr:last-child td { border-top: 2px solid var(--line); }
 .vtab td:not(.l), .vtab th:not(.l) { white-space: nowrap; }
+.reel-hrac { display: grid; gap: 4px; }
+.reel-hrac > span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.reel-hrac select { font-size: 16px; font-weight: 600; padding: 10px 12px; border: 2px solid var(--line); }
+.reel-hrac.on select { border-color: var(--accent); background: var(--accent-soft); }
+.reel-kdo { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--text); border-radius: 10px; padding: 8px 10px; font-size: 15px; }
+.reel-kdo button { font: inherit; font-size: 13px; border: 0; background: var(--card); color: var(--text); border-radius: 8px; padding: 5px 9px; white-space: nowrap; }

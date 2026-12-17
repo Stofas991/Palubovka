@@ -878,7 +878,7 @@
         return `<div class="vstat"><strong>${esc(t.nazev)}</strong><span>z pole ${m(fg)}/${fg.length}${fg.length ? ` (${Math.round((m(fg) / fg.length) * 100)} %)` : ""}</span>${ft.length ? `<span>TH ${m(ft)}/${ft.length}</span>` : ""}</div>`;
       };
       const vyber = () => shots.filter((a) =>
-        (!f.hrac || a.hrac === f.hrac) &&
+        (!f.hrac || (f.hrac.startsWith("tym:") ? a.tym === f.hrac.slice(4) : a.hrac === f.hrac)) &&
         (!f.vysl || a.stav === f.vysl) &&
         (!f.typ || (f.typ === "TH" ? isFT(a) : !isFT(a) && (a.body || 2) === Number(f.typ))) &&
         (!f.q || ctvrtinaOf(qs, a) === Number(f.q)));
@@ -886,7 +886,8 @@
       const playerOpts = () => [g.domaci, g.hoste].map((t) => {
         const ps = shooters.filter((h) => shots.find((a) => a.hrac === h).tym === t.id)
           .sort((x, y) => Number(people.get(x)?.cislo || 99) - Number(people.get(y)?.cislo || 99));
-        return ps.length ? `<optgroup label="${esc(t.nazev)}">${ps.map((h) => `<option value="${esc(h)}" ${f.hrac === h ? "selected" : ""}>${esc(people.get(h)?.cislo || "")} ${esc(people.get(h)?.jmeno || h)}</option>`).join("")}</optgroup>` : "";
+        const n = (h) => shots.filter((a) => a.hrac === h).length;
+        return ps.length ? `<optgroup label="${esc(t.nazev)}"><option value="tym:${t.id}" ${f.hrac === "tym:" + t.id ? "selected" : ""}>Celý tým ${esc(t.nazev)}</option>${ps.map((h) => `<option value="${esc(h)}" ${f.hrac === h ? "selected" : ""}>${esc(people.get(h)?.cislo || "")} ${esc(people.get(h)?.jmeno || h)} (${n(h)} ${n(h) === 1 ? "střela" : n(h) < 5 ? "střely" : "střel"})</option>`).join("")}</optgroup>` : "";
       }).join("");
       // časová osa: čtvrtiny + tečky vybraných střel (jen pro jedno video)
       const osa = (rows) => {
@@ -940,6 +941,10 @@
         const rows = vyber();
         const pts = rows.filter((a) => a.stav === "dano").reduce((x, a) => x + (a.body || (isFT(a) ? 1 : 2)), 0);
         host.querySelector("#osa").innerHTML = osa(rows);
+        const sel = host.querySelector("#reel-hrac"); sel.value = f.hrac; host.querySelector(".reel-hrac").classList.toggle("on", !!f.hrac);
+        const kdo = !f.hrac ? "" : f.hrac.startsWith("tym:") ? esc(teamOf(f.hrac.slice(4))?.nazev || "") : `<b>${esc(people.get(f.hrac)?.cislo || "")}</b> ${esc(people.get(f.hrac)?.jmeno || f.hrac)}`;
+        host.querySelector("#reel-kdo").innerHTML = f.hrac ? `<div class="reel-kdo"><span>Vybráno: ${kdo}</span><button data-zrus>✕ Všichni</button></div>` : "";
+        const zr = host.querySelector("[data-zrus]"); if (zr) zr.onclick = () => { f.hrac = ""; stopReel(); draw(); };
         host.querySelector("#reel-go").textContent = rows.length ? `▶ Přehrát sestřih (${rows.length})` : "Nic nevybráno";
         host.querySelector("#reel-go").disabled = !rows.length;
         host.querySelector("#reel-info").textContent = rows.length ? `${rows.length} ${rows.length === 1 ? "střela" : rows.length < 5 ? "střely" : "střel"}${pts ? `, ${pts} b.` : ""} · ~${Math.round((rows.length * 6.5) / 60) || 1} min` : "";
@@ -961,7 +966,9 @@
       host.innerHTML = `<h2 class="section">Střely z videa</h2><div class="card">
         ${shots.length ? `<div class="pad vstats">${teamLine(g.domaci)}${teamLine(g.hoste)}</div>
         <div class="pad reel-f">
-          <select id="reel-hrac" aria-label="Hráč"><option value="">Všichni hráči</option>${playerOpts()}</select>
+          <label class="reel-hrac"><span>Čí střely</span>
+            <select id="reel-hrac"><option value="">Všichni hráči (oba týmy)</option>${playerOpts()}</select></label>
+          <div id="reel-kdo"></div>
           ${seg("vysl", [["dano", "Koše"], ["nedano", "Nedané"], ["", "Vše"]])}
           ${seg("typ", [["", "Vše"], ["2", "Za 2"], ["3", "Trojky"], ["TH", "TH"]])}
           ${qs.length ? seg("q", [["", "Vše"], ...[...new Set(qs.map((m, i) => m.body || i + 1))].map((n) => [String(n), n >= 5 ? "Prodl." : `${n}. Q`])]) : ""}
