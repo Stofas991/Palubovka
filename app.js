@@ -851,7 +851,12 @@
     const review = () => {
       const base = ((saved && saved.akce) || []).map((a) => ({ ...a }));
       let list;
-      try { list = JSON.parse(localStorage.getItem(LS_DRAFT(g.id))) || base; } catch (_) { list = base; }
+      // koncept platí jen pro tutéž verzi akcí a videa – po novém zpracování se zahodí
+      const sig = `${vids[0]?.url || ""}|${saved?.upraveno || ""}|${base.length}`;
+      try {
+        const d = JSON.parse(localStorage.getItem(LS_DRAFT(g.id)));
+        list = d && d.sig === sig && Array.isArray(d.list) ? d.list : base;
+      } catch (_) { list = base; }
       const mine = [g.domaci.id, g.hoste.id].includes(myTeam()) ? myTeam() : g.domaci.id;
       let cur = Math.max(0, list.findIndex((a) => !a.stav)), team = list[cur]?.tym || mine, stopAt = null;
       let last = null, flash = false;
@@ -865,7 +870,7 @@
         if (!document.body.contains(host)) return clearInterval(timer);
         if (stopAt !== null && P.time() >= stopAt) { stopAt = null; P.pause(); }
       }, 200);
-      const save = () => localStorage.setItem(LS_DRAFT(g.id), JSON.stringify(list));
+      const save = () => localStorage.setItem(LS_DRAFT(g.id), JSON.stringify({ sig, list }));
       const play = () => { const a = list[cur]; if (!a) return; stopAt = a.t + 2.5; seekTo(a.v || 0, a.t - 4); };
       // tým podle koše: na jeden koš útočí (v daném poločase) jeden tým – vezme se tým
       // nejbližší potvrzené střely na stejný koš
