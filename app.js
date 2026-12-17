@@ -801,11 +801,25 @@
       }, 200);
       const save = () => localStorage.setItem(LS_DRAFT(g.id), JSON.stringify(list));
       const play = () => { const a = list[cur]; if (!a) return; stopAt = a.t + 2.5; seekTo(a.v || 0, a.t - 4); };
+      // tým podle koše: na jeden koš útočí (v daném poločase) jeden tým – vezme se tým
+      // nejbližší potvrzené střely na stejný koš
+      const autoTeam = () => {
+        const a = list[cur];
+        if (!a) return;
+        if (a.tym) { team = a.tym; return; }
+        if (!a.kos) return;
+        let best = null;
+        for (const x of list) {
+          if (x === a || x.kos !== a.kos || !x.tym || !x.stav || x.stav === "neni" || (x.v || 0) !== (a.v || 0)) continue;
+          if (!best || Math.abs(x.t - a.t) < Math.abs(best.t - a.t)) best = x;
+        }
+        if (best) team = best.tym;
+      };
       const next = () => {
         last = cur; flash = true;
         const n = list.findIndex((a, i) => i > cur && !a.stav);
         cur = n >= 0 ? n : Math.min(cur + 1, list.length - 1);
-        draw(); play();
+        autoTeam(); draw(); play();
       };
       const officialPts = (pid) => people.get(pid)?.body ?? 0;
       const videoPts = (pid) => list.filter((a) => a.hrac === pid && a.stav === "dano").reduce((s, a) => s + (a.body || 2), 0);
@@ -831,6 +845,12 @@
           <div class="rv-row seg">${[g.domaci, g.hoste].map((t) => `<button data-t="${t.id}" class="${team === t.id ? "on" : ""}">${esc(t.nazev)}</button>`).join("")}</div>
           <div class="rv-row three">${[[1, "TH (1)"], [2, "Za 2"], [3, "Trojka"]].map(([n, l]) => `<button class="rv-pts ${pts === n ? "on" : ""}" data-b="${n}">${l}</button>`).join("")}</div>
           <p class="muted small" style="margin:10px 0 6px">Kdo střílel? <span class="muted">(u každého body z videa / oficiálně)</span></p>
+          ${(() => {
+            const n = {};
+            for (const x of list) if (x.tym === team && x.hrac && x.stav && x.stav !== "neni") n[x.hrac] = (n[x.hrac] || 0) + 1;
+            const top = Object.entries(n).sort((x, y) => y[1] - x[1]).slice(0, 4).map(([id]) => roster.find((p) => p.hrac_id === id)).filter(Boolean);
+            return top.length ? `<div class="rv-top"><span class="muted small">Nejčastěji:</span>${top.map((p) => `<button data-h="${p.hrac_id}" class="${a.hrac === p.hrac_id ? "on" : ""}"><b>${esc(p.cislo)}</b> ${esc(p.jmeno.split(" ").slice(-1)[0])}</button>`).join("")}</div>` : "";
+          })()}
           <div class="rv-players">${roster.map((p) => {
             const vp = videoPts(p.hrac_id), op = officialPts(p.hrac_id);
             return `<button data-h="${p.hrac_id}" class="${a.hrac === p.hrac_id ? "on" : ""}"><b>${esc(p.cislo)}</b> ${esc(p.jmeno.split(" ").slice(-1)[0])}<small class="${vp > op ? "over" : vp === op && op ? "full" : ""}">${vp}/${op}</small></button>`;
@@ -846,8 +866,8 @@
       const bind = () => {
         const a = list[cur];
         const fx = host.querySelector("[data-fix]"); if (fx) fx.onclick = () => { cur = last; draw(); play(); };
-        host.querySelectorAll(".rv-dots [data-i]").forEach((b) => b.onclick = () => { cur = Number(b.dataset.i); draw(); play(); });
-        host.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => { cur = Math.min(Math.max(0, cur + Number(b.dataset.go)), list.length - 1); draw(); play(); });
+        host.querySelectorAll(".rv-dots [data-i]").forEach((b) => b.onclick = () => { cur = Number(b.dataset.i); autoTeam(); draw(); play(); });
+        host.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => { cur = Math.min(Math.max(0, cur + Number(b.dataset.go)), list.length - 1); autoTeam(); draw(); play(); });
         host.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => { team = b.dataset.t; draw(); });
         host.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => {
           a.stav = b.dataset.s; save();
@@ -896,7 +916,7 @@
       window.__rvKey = onKey;
       document.addEventListener("keydown", onKey);
       document.getElementById("video").classList.add("reviewing");
-      draw(); play();
+      autoTeam(); draw(); play();
     };
 
     // Odeslání: GitHub issue s kompaktním zápisem, workflow ho zapíše do data/akce.json
@@ -945,12 +965,13 @@
       const rd = async (o, n) => new DataView(await f.slice(o, Math.min(f.size, o + n)).arrayBuffer());
       const typ = (d, p) => String.fromCharCode(d.getUint8(p + 4), d.getUint8(p + 5), d.getUint8(p + 6), d.getUint8(p + 7));
       try {
-        let off = 0;
+        let off = 0, apple = false;
         for (let i = 0; i < 40 && off + 8 <= f.size; i++) {
           const h = await rd(off, 16);
           let size = h.getUint32(0);
           if (size === 1) size = Number(h.getBigUint64(8)); else if (size === 0) size = f.size - off;
           if (size < 8) break;
+          if (typ(h, 0) === "ftyp") apple = typ(h, 4) === "qt  ";  // iPhone (QuickTime)
           if (typ(h, 0) === "moov") {
             const m = await rd(off, Math.min(size, 65536));
             for (let p = 8; p + 32 <= m.byteLength;) {
@@ -959,8 +980,10 @@
                 const v1 = m.getUint8(p + 8) === 1;
                 const ct = v1 ? Number(m.getBigUint64(p + 12)) : m.getUint32(p + 12);
                 const ts = m.getUint32(p + (v1 ? 28 : 20)), du = v1 ? Number(m.getBigUint64(p + 32)) : m.getUint32(p + 24);
-                const t = (ct - 2082844800) * 1000;
-                return { od: t > Date.UTC(2020, 0, 1) ? t : null, delka: ts ? du / ts : null };
+                const delka = ts ? du / ts : null;
+                // iPhone zapisuje začátek natáčení, Android konec (ukládá hlavičku až po zastavení)
+                const t = (ct - 2082844800) * 1000 - (apple || !delka ? 0 : delka * 1000);
+                return { od: t > Date.UTC(2020, 0, 1) ? t : null, delka };
               }
               if (s2 < 8) break;
               p += s2;
@@ -1055,7 +1078,8 @@
           const r = await fetch(api + "/api/casti", { method: "POST", headers: { "x-pin": p, "content-type": "application/json" }, body: JSON.stringify({ zapas }) });
           const j = await r.json();
           if (r.ok && $("up-g").value === zapas && !busy) files = podleCasu([...(j.casti || []).map((c) => ({ stara: true, key: c.key, name: c.nazev, size: c.velikost,
-            od: c.natoceno ? Date.parse(c.natoceno) : zNazvu(c.nazev), delka: c.delka || null })), ...files]);
+            od: c.natoceno ? Date.parse(c.natoceno) - (c.zacatek || /\.mov$/i.test(c.nazev) || !c.delka ? 0 : c.delka * 1000) : zNazvu(c.nazev),
+            delka: c.delka || null })), ...files]);
         } catch {}
       }
       draw();
@@ -1106,7 +1130,7 @@
           let st = R[fid(f)];
           if (!st || st.zapas !== zapas) {
             const s0 = await retry(() => call("/api/mpu/start", { zapas, nazev: f.name, typ: f.type || "video/mp4", velikost: f.size,
-              natoceno: f.od ? new Date(f.od).toISOString() : "", delka: f.delka || 0 }));
+              natoceno: f.od ? new Date(f.od).toISOString() : "", delka: f.delka || 0, zacatek: 1 }));
             st = { zapas, key: s0.key, uploadId: s0.uploadId, kus: s0.kus, parts: {} };
             R[fid(f)] = st; saveR(R);
           }

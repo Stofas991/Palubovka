@@ -51,7 +51,7 @@ async function api(req, env, url) {
     const mpu = await env.VIDEA.createMultipartUpload(key, {
       httpMetadata: { contentType: b.typ || "video/mp4" },
       customMetadata: { zapas, puvodni: String(b.nazev || "").slice(0, 200),
-        natoceno: String(b.natoceno || "").slice(0, 40), delka: String(Number(b.delka) || "") },
+        natoceno: String(b.natoceno || "").slice(0, 40), delka: String(Number(b.delka) || ""), zacatek: b.zacatek ? "1" : "" },
     });
     return { key, uploadId: mpu.uploadId, kus: KUS };
   }
@@ -81,6 +81,7 @@ async function api(req, env, url) {
       casti: l.objects.map((o) => ({
         key: o.key, velikost: o.size, nahrano: o.uploaded,
         natoceno: (o.customMetadata && o.customMetadata.natoceno) || "", delka: Number(o.customMetadata && o.customMetadata.delka) || 0,
+        zacatek: !!(o.customMetadata && o.customMetadata.zacatek),
         nazev: (o.customMetadata && o.customMetadata.puvodni) || o.key.split("/").pop().replace(/^\d+-/, ""),
       })),
     };
