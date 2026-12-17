@@ -375,3 +375,11 @@ td .fb { width: 20px; height: 20px; font-size: 11px; }
 .rv-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 8px; }
 .rv-top button { font: inherit; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--accent, #e8622c); background: var(--card, #fff); color: inherit; }
 .rv-top button.on { background: var(--accent, #e8622c); color: #fff; }
+.kontrola { margin-top: 8px; }
+.kontrola summary { cursor: pointer; padding: 6px 0; }
+.kt-h { font-size: 15px; margin: 12px 0 4px; }
+.kt { width: 100%; border-collapse: collapse; font-size: 13px; }
+.kt th, .kt td { padding: 4px 6px; border-bottom: 1px solid var(--line, #ddd); text-align: right; white-space: nowrap; }
+.kt th:first-child, .kt td:first-child { text-align: left; }
+.kt td.ok { color: #15803d; }
+.kt td.ko { color: #b45309; font-weight: 700; }

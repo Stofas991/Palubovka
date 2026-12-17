@@ -746,6 +746,42 @@
       return p ? `<span class="muted">${esc(p.cislo)}</span> ${esc(p.jmeno)}` : a.tym ? esc(teamOf(a.tym)?.nazev || "") : "";
     };
 
+    // Kontrola: označené střely vs. oficiální statistika (cz.basketball)
+    const kontrolaHtml = (list) => {
+      if (!bx) return "";
+      const st = (a) => a.body === 1 || a.typ === "TH" ? "tv" : a.body === 3 ? "tri" : "dva";
+      const vid = (pred) => {
+        const o = { body: 0, tri: 0, dva: 0, tv: 0, tvp: 0 };
+        for (const a of list) {
+          if (!pred(a) || (a.stav !== "dano" && a.stav !== "nedano")) continue;
+          const k = st(a);
+          if (k === "tv") o.tvp++;
+          if (a.stav === "dano") { o[k]++; o.body += a.body || (k === "tv" ? 1 : k === "tri" ? 3 : 2); }
+        }
+        return o;
+      };
+      const cell = (v, o, extra = "") => `<td class="${v === o ? "ok" : "ko"}">${v}<span class="muted">/${o}</span>${extra}</td>`;
+      const tym = (t, i) => {
+        const hraci = bx.hraci.filter((p) => p.tym === t.id);
+        const tv = vid((a) => a.tym === t.id), oficialne = (g.skore || [])[i] ?? hraci.reduce((x, p) => x + (p.body || 0), 0);
+        const nezn = vid((a) => a.tym === t.id && !a.hrac);
+        const rows = hraci.map((p) => {
+          const v = vid((a) => a.hrac === p.hrac_id);
+          if (!p.body && !v.body && !p.tv_pokusy && !v.tvp) return "";
+          const sedi = v.body === (p.body || 0) && v.tri === (p.tri || 0) && v.dva === (p.dva || 0) && v.tv === (p.tv || 0);
+          return `<tr><td>${sedi ? "✓" : "⚠"} <b>${esc(p.cislo)}</b> ${esc(p.jmeno.split(" ").slice(-1)[0])}</td>${cell(v.body, p.body || 0)}${cell(v.tri, p.tri || 0)}${cell(v.dva, p.dva || 0)}${cell(v.tv, p.tv || 0, `<span class="muted"> (${v.tvp}/${p.tv_pokusy || 0})</span>`)}</tr>`;
+        }).join("");
+        return `<h3 class="kt-h">${tv.body === oficialne ? "✓" : "⚠"} ${esc(t.nazev)}: ${tv.body} z ${oficialne} bodů</h3>
+          ${nezn.body ? `<p class="muted small">z toho ${nezn.body} b. bez určeného hráče</p>` : ""}
+          <table class="kt"><thead><tr><th>Hráč</th><th>Body</th><th>Trojky</th><th>Za 2</th><th>TH (pokusy)</th></tr></thead><tbody>${rows}</tbody></table>`;
+      };
+      const ceka = list.filter((a) => !a.stav).length;
+      return `<details class="kontrola"><summary><b>Kontrola s oficiální statistikou</b></summary>
+        <p class="muted small">Čísla: z videa / oficiálně (cz.basketball).${ceka ? ` Ještě čeká ${ceka} nepotvrzených akcí.` : ""}
+        Nesoulad znamená chybějící záběr (video nepokrývá celý zápas), přehlédnutou akci nebo špatně přiřazeného hráče.</p>
+        ${tym(g.domaci, 0)}${tym(g.hoste, 1)}</details>`;
+    };
+
     const summary = () => {
       const list = (saved && saved.akce) || [];
       const shots = list.filter((a) => a.stav === "dano" || a.stav === "nedano");
@@ -771,7 +807,7 @@
         ${shots.length ? `<div class="pad vstats">${teamLine(g.domaci)}${teamLine(g.hoste)}</div>
         <div class="filter-chips"><button class="chip on" data-f="kose">Koše</button><button class="chip" data-f="vse">Všechny pokusy</button>
           ${shooters.map((h) => `<button class="chip" data-f="${esc(h)}">${esc(people.get(h)?.jmeno.split(" ").slice(-1)[0] || h)}</button>`).join("")}</div>
-        <ul class="events" id="shots"></ul>` : `<p class="pad muted" style="margin:0">${waiting ? `AI našla ${waiting} ${waiting === 1 ? "možnou akci" : waiting < 5 ? "možné akce" : "možných akcí"} u košů. Projdi je a ke každé klikni, kdo střílel – trvá to pár minut.` : "Zatím žádné potvrzené střely."}</p>`}
+        <ul class="events" id="shots"></ul><div class="pad">${kontrolaHtml(list)}</div>` : `<p class="pad muted" style="margin:0">${waiting ? `AI našla ${waiting} ${waiting === 1 ? "možnou akci" : waiting < 5 ? "možné akce" : "možných akcí"} u košů. Projdi je a ke každé klikni, kdo střílel – trvá to pár minut.` : "Zatím žádné potvrzené střely."}</p>`}
         <div class="pad"><button class="btn ${waiting ? "primary" : ""}" id="review">${waiting ? `Potvrdit akce (${waiting} čeká)` : "Upravit akce"}</button></div></div>`;
       if (shots.length) {
         draw();
@@ -856,6 +892,7 @@
             return `<button data-h="${p.hrac_id}" class="${a.hrac === p.hrac_id ? "on" : ""}"><b>${esc(p.cislo)}</b> ${esc(p.jmeno.split(" ").slice(-1)[0])}<small class="${vp > op ? "over" : vp === op && op ? "full" : ""}">${vp}/${op}</small></button>`;
           }).join("")}<button data-h="" class="${a.stav && !a.hrac && a.tym === team ? "on" : ""}"><b>?</b> nevím</button></div>` : `<p class="muted">Žádné akce.</p>`}
           <div class="rv-row"><button class="btn" id="rv-replay">↺ Přehrát znovu</button><button class="btn" id="rv-add">＋ Akce v aktuálním čase</button></div>
+          ${done ? kontrolaHtml(list).replace("<details", done === list.length ? "<details open" : "<details") : ""}
           <div class="rv-row"><button class="btn primary" id="rv-send">Uložit na web</button><button class="btn" id="rv-close">Zavřít</button></div>
           <p class="muted small kbd-hint" style="margin:4px 0 0">Klávesy: <kbd>K</kbd> koš · <kbd>N</kbd> nedáno · <kbd>X</kbd> není střela · číslo dresu = hráč · <kbd>?</kbd> nevím · <kbd>S</kbd> druhý tým · <kbd>T</kbd>/<kbd>D</kbd>/<kbd>Y</kbd> TH/za 2/trojka · <kbd>←</kbd><kbd>→</kbd> akce · <kbd>R</kbd> znovu · <kbd>Esc</kbd> zavřít</p>
           <p class="muted small" style="margin:8px 0 0">Rozpracované se ukládá v tomto zařízení. „Uložit na web“ otevře GitHub – stačí tam kliknout na Create (Submit new issue).</p>
