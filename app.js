@@ -782,6 +782,36 @@
         ${tym(g.domaci, 0)}${tym(g.hoste, 1)}</details>`;
     };
 
+    // Podezřelé akce k projití: index -> důvod
+    const podezrele = (list) => {
+      const out = new Map();
+      const st = (a) => a.body === 1 || a.typ === "TH" ? "tv" : a.body === 3 ? "tri" : "dva";
+      const sum = {};
+      list.forEach((a) => {
+        if (a.stav !== "dano" || !a.hrac) return;
+        const o = (sum[a.hrac] ||= { body: 0, tri: 0, dva: 0, tv: 0 });
+        o[st(a)]++; o.body += a.body || (st(a) === "tv" ? 1 : st(a) === "tri" ? 3 : 2);
+      });
+      const nazvy = { tri: "trojek", dva: "košů za 2", tv: "trestných hodů" };
+      list.forEach((a, i) => {
+        if (a.stav !== "dano" && a.stav !== "nedano") return;
+        if (!a.hrac) return out.set(i, "střela bez určeného hráče");
+        const p = people.get(a.hrac);
+        if (a.stav === "dano" && p) {
+          const v = sum[a.hrac], k = st(a);
+          if (v[k] > (p[k] || 0)) return out.set(i, `${p.jmeno.split(" ").slice(-1)[0]} má z videa víc ${nazvy[k]} (${v[k]}) než oficiálně (${p[k] || 0})`);
+        }
+        if (a.typ === "TH" && p && !p.tv_pokusy) return out.set(i, "trestný hod hráče, který oficiálně žádný neházel");
+        // jiný tým než ostatní střely na stejný koš v okolí (±3 min)
+        if (a.kos && a.tym) {
+          const okoli = list.filter((x) => x !== a && x.kos === a.kos && x.tym && x.stav && x.stav !== "neni" && (x.v || 0) === (a.v || 0) && Math.abs(x.t - a.t) < 180);
+          const jiny = okoli.filter((x) => x.tym !== a.tym).length;
+          if (okoli.length >= 3 && jiny > okoli.length / 2) out.set(i, "jiný tým než ostatní střely na tento koš");
+        }
+      });
+      return out;
+    };
+
     const summary = () => {
       const list = (saved && saved.akce) || [];
       const shots = list.filter((a) => a.stav === "dano" || a.stav === "nedano");
@@ -807,7 +837,7 @@
         ${shots.length ? `<div class="pad vstats">${teamLine(g.domaci)}${teamLine(g.hoste)}</div>
         <div class="filter-chips"><button class="chip on" data-f="kose">Koše</button><button class="chip" data-f="vse">Všechny pokusy</button>
           ${shooters.map((h) => `<button class="chip" data-f="${esc(h)}">${esc(people.get(h)?.jmeno.split(" ").slice(-1)[0] || h)}</button>`).join("")}</div>
-        <ul class="events" id="shots"></ul><div class="pad">${kontrolaHtml(list)}</div>` : `<p class="pad muted" style="margin:0">${waiting ? `AI našla ${waiting} ${waiting === 1 ? "možnou akci" : waiting < 5 ? "možné akce" : "možných akcí"} u košů. Projdi je a ke každé klikni, kdo střílel – trvá to pár minut.` : "Zatím žádné potvrzené střely."}</p>`}
+        <ul class="events" id="shots"></ul>` : `<p class="pad muted" style="margin:0">${waiting ? `AI našla ${waiting} ${waiting === 1 ? "možnou akci" : waiting < 5 ? "možné akce" : "možných akcí"} u košů. Projdi je a ke každé klikni, kdo střílel – trvá to pár minut.` : "Zatím žádné potvrzené střely."}</p>`}
         <div class="pad"><button class="btn ${waiting ? "primary" : ""}" id="review">${waiting ? `Potvrdit akce (${waiting} čeká)` : "Upravit akce"}</button></div></div>`;
       if (shots.length) {
         draw();
@@ -866,14 +896,17 @@
         const roster = (bx ? bx.hraci : []).filter((p) => p.tym === team).sort((x, y) => Number(x.cislo) - Number(y.cislo));
         const pts = a ? (a.body || (a.typ === "TH" ? 1 : 2)) : 2;
         const la = last !== null ? list[last] : null;
+        const sus = podezrele(list), dalsiSus = [...sus.keys()].find((i) => i > cur) ?? [...sus.keys()][0];
         host.innerHTML = `<h2 class="section">Potvrzení akcí</h2><div class="card pad review">
+          ${sus.size ? `<div class="rv-sus"><span>⚠ ${sus.size} ${sus.size === 1 ? "akce asi nesedí" : sus.size < 5 ? "akce asi nesedí" : "akcí asi nesedí"}</span><button data-sus="${dalsiSus}">Projít další ›</button></div>` : ""}
           ${la && la.stav ? `<div class="rv-last ${flash ? "flash" : ""}" role="status"><span>✓ Uloženo: akce ${last + 1} (${fmtSec(la.t)}) – ${esc(descr(la))}</span><button data-fix>Opravit</button></div>` : ""}
-          <div class="rv-dots" aria-label="Přehled akcí">${list.map((x, i) => `<button data-i="${i}" class="${x.stav === "dano" ? "d" : x.stav === "nedano" ? "n" : x.stav === "neni" ? "x" : ""} ${i === cur ? "cur" : ""}" title="${i + 1}. ${fmtSec(x.t)}${x.stav ? " – " + esc(descr(x)) : " – čeká"}"></button>`).join("")}</div>
+          <div class="rv-dots" aria-label="Přehled akcí">${list.map((x, i) => `<button data-i="${i}" class="${x.stav === "dano" ? "d" : x.stav === "nedano" ? "n" : x.stav === "neni" ? "x" : ""} ${i === cur ? "cur" : ""} ${sus.has(i) ? "sus" : ""}" title="${i + 1}. ${fmtSec(x.t)}${x.stav ? " – " + esc(descr(x)) : " – čeká"}"></button>`).join("")}</div>
           ${a ? `<div class="rv-head">
             <button class="rv-nav" data-go="-1" ${cur === 0 ? "disabled" : ""}>‹</button>
             <div><strong>Akce ${cur + 1} / ${list.length}</strong> · ${fmtSec(a.t)}${vids.length > 1 ? ` · ${esc(vids[a.v || 0]?.nazev || "")}` : ""}<br>
               <span class="muted small">${a.stav ? `<b class="rv-done">✓ ${esc(descr(a))}</b>` : a.ai ? `AI: ${a.ai === "dano" ? "asi koš" : a.ai === "nedano" ? "asi nedáno" : a.ai === "kandidat" ? "míč u koše" : "nejisté"}${a.typ === "TH" ? " · trestný hod" : ""}` : "přidáno ručně"} · hotovo ${done}/${list.length}</span></div>
             <button class="rv-nav" data-go="1" ${cur >= list.length - 1 ? "disabled" : ""}>›</button></div>
+          ${sus.has(cur) ? `<p class="rv-sus-why">⚠ ${esc(sus.get(cur))}</p>` : ""}
           <div class="rv-row three">
             <button class="rv-st ${a.stav === "dano" ? "on ok" : ""}" data-s="dano">✓ Koš</button>
             <button class="rv-st ${a.stav === "nedano" ? "on ko" : ""}" data-s="nedano">✗ Nedáno</button>
@@ -903,7 +936,7 @@
       const bind = () => {
         const a = list[cur];
         const fx = host.querySelector("[data-fix]"); if (fx) fx.onclick = () => { cur = last; draw(); play(); };
-        host.querySelectorAll(".rv-dots [data-i]").forEach((b) => b.onclick = () => { cur = Number(b.dataset.i); autoTeam(); draw(); play(); });
+        host.querySelectorAll(".rv-dots [data-i], [data-sus]").forEach((b) => b.onclick = () => { cur = Number(b.dataset.i ?? b.dataset.sus); autoTeam(); draw(); play(); });
         host.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => { cur = Math.min(Math.max(0, cur + Number(b.dataset.go)), list.length - 1); autoTeam(); draw(); play(); });
         host.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => { team = b.dataset.t; draw(); });
         host.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => {
