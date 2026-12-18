@@ -2228,8 +2228,24 @@
     "id": "10076",
     "nazev": "VSK VETUNI"
    },
-   "skore": null,
-   "ctvrtiny": [],
+   "skore": [
+    56,
+    64
+   ],
+   "ctvrtiny": [
+    [
+     17,
+     20
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     40,
+     55
+    ]
+   ],
    "live": null
   },
   {
@@ -3608,17 +3624,28 @@
   },
   {
    "poradi": 10,
-   "id": "10496",
-   "nazev": "SK Žabovřesky C",
-   "z": 10,
+   "id": "10076",
+   "nazev": "VSK VETUNI",
+   "z": 11,
    "v": 2,
-   "p": 8,
-   "dal": 548,
-   "dostal": 764,
-   "body": 12
+   "p": 9,
+   "dal": 598,
+   "dostal": 789,
+   "body": 13
   },
   {
    "poradi": 11,
+   "id": "10496",
+   "nazev": "SK Žabovřesky C",
+   "z": 11,
+   "v": 2,
+   "p": 9,
+   "dal": 604,
+   "dostal": 828,
+   "body": 13
+  },
+  {
+   "poradi": 12,
    "id": "12893",
    "nazev": "Basket Kohouti A",
    "z": 11,
@@ -3627,18 +3654,7 @@
    "dal": 578,
    "dostal": 822,
    "body": 12
-  },
-  {
-   "poradi": 12,
-   "id": "10076",
-   "nazev": "VSK VETUNI",
-   "z": 10,
-   "v": 1,
-   "p": 9,
-   "dal": 534,
-   "dostal": 733,
-   "body": 11
   }
  ],
- "aktualizovano": "2026-12-16T16:09+00:00"
+ "aktualizovano": "2026-12-18T00:34+00:00"
 }
