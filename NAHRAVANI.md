@@ -83,8 +83,9 @@ Přesná částka za AI je vždy v souhrnu běhu na GitHubu (Actions → Zpracov
 ## Úložiště a hlídání útraty
 
 - Hotová videa a výřezy smí zabrat nejvýš **50 GB** (zdarma je 10 GB, nad to 0,015 $ za GB měsíčně,
-  tj. při plném limitu asi 14 Kč měsíčně). Na web se ukládá verze v 720p, asi 1 GB na zápas,
-  vejde se tedy zhruba 45 zápasů (dvě sezóny). AI pracuje s plnou kvalitou. Když by se nové video
+  tj. při plném limitu asi 14 Kč měsíčně). Video se ukládá v 1080p, asi 2 GB na zápas,
+  vejde se tedy zhruba 24 zápasů (celá sezóna). Po sezóně se videa přesunou do archivu.
+  (Menší verzi v 720p jde zapnout v scripts/zpracuj_video.py, WEB_MENSI = True.) Když by se nové video
   nevešlo, web nahrávání odmítne a napíše, že je potřeba smazat starší videa. Stav místa je vidět na stránce nahrávání.
 - Nedokončená nahrávání se samy zruší po 3 dnech. Nahrané části z telefonu se smažou po 3 dnech
   (do té doby k nim jde doplňovat). Smazání hotového videa ani výřezů to neovlivní.

@@ -1,7 +1,7 @@
 """Zpracování videa ze zápasu: spojení částí, nalezení střel na koš (AI), zápis na web.
 
 Spouští GitHub Action „Zpracovat video“ (po nahrání z webu). Kroky:
-  1. stáhne nahrané části z R2 a spojí je do jednoho MP4 (H.264, 1080p pro AI, 720p na web)
+  1. stáhne nahrané části z R2 a spojí je do jednoho MP4 (H.264, 1080p)
   2. nahraje výsledek zpět do R2 (to pak hraje web)
   3. v každém snímku najde herní koše podle referenčních výřezů haly
      (haly/<hala>/; neznámou halu si jednou označí AI sama)
@@ -70,7 +70,8 @@ def r2():
 
 
 # ---------- 1. spojení ----------
-WEB_VYSKA = 720  # na web (R2) jde menší verze; AI pracuje s plným rozlišením
+WEB_VYSKA = 720  # rozlišení menší verze pro web
+WEB_MENSI = False  # True = na web (R2) jde menší verze (půl místa); teď se nahrává plné 1080p
 
 
 def verze_web(video):
@@ -79,7 +80,7 @@ def verze_web(video):
     return p if os.path.exists(p) else video
 
 
-def spoj(vstupy, vystup, od=0.0, trvani=None, web=True):
+def spoj(vstupy, vystup, od=0.0, trvani=None, web=WEB_MENSI):
     """Spojí části do jednoho MP4 (H.264, max 1080p, rychlé přetáčení na webu).
     S od/trvani převede jen úsek (pro souběžné zpracování po částech)."""
     seznam = vystup + ".txt"
