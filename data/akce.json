@@ -3380,13 +3380,18 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 2902.8,
     "v": 0
    },
    {
     "ai": "nic",
+    "body": 3,
+    "hrac": "93979",
     "kos": "R",
+    "stav": "nedano",
     "t": 2906.9,
+    "tym": "14901",
     "v": 0
    },
    {
@@ -3410,6 +3415,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 2966.7,
     "v": 0
    },
@@ -3461,12 +3467,14 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 3001.2,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 3003.6,
     "v": 0
    },
@@ -3518,6 +3526,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 3037.9,
     "v": 0
    },
@@ -3535,6 +3544,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 3062.4,
     "v": 0
    },
@@ -3576,18 +3586,21 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 3099.5,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 3101.3,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 3102.9,
     "v": 0
    },
@@ -3603,8 +3616,13 @@
    },
    {
     "ai": "nic",
+    "body": 1,
+    "hrac": "6344",
     "kos": "R",
+    "stav": "nedano",
     "t": 3135.6,
+    "tym": "14901",
+    "typ": "TH",
     "v": 0
    },
    {
@@ -3631,6 +3649,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 3164.4,
     "v": 0
    },
@@ -3658,12 +3677,14 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 3181.1,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 3182.8,
     "v": 0
    },
@@ -3688,6 +3709,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 3208.7,
     "v": 0
    },
@@ -3733,18 +3755,21 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 3243.1,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 3246.1,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 3249.9,
     "v": 0
    },
@@ -3777,6 +3802,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 3279.5,
     "v": 0
    },
@@ -3907,6 +3933,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 3423.5,
     "v": 0
    },
@@ -3922,6 +3949,7 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 3436.5,
     "v": 0
    },
@@ -3946,6 +3974,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 3458.5,
     "v": 0
    },
@@ -3964,12 +3993,14 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 3471.9,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 3474.3,
     "v": 0
    },
@@ -3994,6 +4025,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 3490.0,
     "v": 0
    },
@@ -4045,6 +4077,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 3545.2,
     "v": 0
    },
@@ -4060,6 +4093,7 @@
    {
     "ai": "nic",
     "kos": "F",
+    "stav": "neni",
     "t": 3562.9,
     "v": 0
    },
@@ -4105,12 +4139,14 @@
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 3619.1,
     "v": 0
    },
    {
     "ai": "nic",
     "kos": "R",
+    "stav": "neni",
     "t": 3622.1,
     "v": 0
    }
@@ -9381,8 +9417,8 @@
     "zdroj": "AI (claude-haiku-5-5), převzato 388 dřívějších akcí"
    }
   ],
-  "potvrzeno": false,
-  "upraveno": "2026-12-17",
+  "potvrzeno": true,
+  "upraveno": "2026-12-19",
   "zdroj": "AI (claude-haiku-5-5 + claude-sonnet-5-5), převzato 389 dřívějších akcí"
  }
 }
