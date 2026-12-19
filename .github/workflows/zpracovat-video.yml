@@ -35,6 +35,7 @@ jobs:
       klice: ${{ steps.f.outputs.klice }}
       test: ${{ steps.f.outputs.test }}
       zacatek: ${{ steps.f.outputs.zacatek }}
+      bez_ai: ${{ steps.f.outputs.bez_ai }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,6 +46,8 @@ jobs:
           ZAPAS: ${{ github.event.client_payload.zapas || inputs.zapas }}
           KLICE: ${{ github.event.client_payload.klice || inputs.klice }}
           TEST: ${{ github.event.client_payload.test && '1' || '' }}
+          # bez_ai: jen znovu převést video (např. po změně kvality), akce zůstanou beze změny
+          BEZ_AI: ${{ github.event.client_payload.bez_ai && '1' || '' }}
         run: |
           python3 - <<'PY'
           import json, os, re, time, urllib.request
@@ -59,7 +62,7 @@ jobs:
           ok = re.fullmatch(r"\d+", z or "") and all(re.fullmatch(r"syrove/\d+/[\w.-]+", x) for x in k.split(","))
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               if ok:
-                  f.write(f"zapas={z}\nklice={k}\ntest={'1' if test else ''}\nzacatek={int(time.time())}\n")
+                  f.write(f"zapas={z}\nklice={k}\ntest={'1' if test else ''}\nzacatek={int(time.time())}\nbez_ai={os.environ.get('BEZ_AI', '')}\n")
           print("ke zpracování:", z if ok else "nic")
           PY
   useky:
@@ -103,6 +106,7 @@ jobs:
     env:
       ZAPAS: ${{ needs.fronta.outputs.zapas }}
       TEST: ${{ needs.fronta.outputs.test }}
+      BEZ_AI: ${{ needs.fronta.outputs.bez_ai }}
       ZACATEK: ${{ needs.fronta.outputs.zacatek }}
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID || 'fb6b5c487b6865d086e1601de5020a6f' }}
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -129,7 +133,7 @@ jobs:
           pattern: usek_*
           path: useky
       - name: Spojit a najít akce
-        run: python3 scripts/zpracuj_video.py --zapas "$ZAPAS" --useky useky --prace prace ${TEST:+--test}
+        run: python3 scripts/zpracuj_video.py --zapas "$ZAPAS" --useky useky --prace prace ${TEST:+--test} ${BEZ_AI:+--bez-ai}
       - name: Zapsat na web
         id: zapis
         if: env.TEST != '1'
