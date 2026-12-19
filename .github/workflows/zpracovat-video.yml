@@ -172,13 +172,17 @@ jobs:
           b, z = os.environ["R2_BUCKET"], os.environ["ZAPAS"]
           fk = f"fronta/{z}.json"
           if os.environ["VYSLEDEK"] == "success":
-              # původní části zůstávají (smaže je pravidlo úložiště po 14 dnech), aby šlo k zápasu
+              # původní části zůstávají (smaže je pravidlo úložiště po 3 dnech), aby šlo k zápasu
               # později doplnit další části bez nového nahrávání těch dnešních
               s3.delete_object(Bucket=b, Key=fk)
               if os.environ.get("TEST") != "1":  # starší video zápasu (nahrazené novým) zabírá místo zbytečně
-                  vs = s3.list_objects_v2(Bucket=b, Prefix=f"zapasy/{z}/").get("Contents", [])
-                  for o in sorted(vs, key=lambda o: o["LastModified"])[:-1]:
-                      s3.delete_object(Bucket=b, Key=o["Key"]); print("smazáno starší video", o["Key"])
+                  import re
+                  vs = sorted(s3.list_objects_v2(Bucket=b, Prefix=f"zapasy/{z}/").get("Contents", []), key=lambda o: o["LastModified"])
+                  # nejnovější video = všechny soubory se stejným razítkem (plná i úsporná verze)
+                  m = vs and re.search(r"zapas-\d+-(\d+)", vs[-1]["Key"])
+                  for o in vs:
+                      if m and f"-{m.group(1)}" not in o["Key"]:
+                          s3.delete_object(Bucket=b, Key=o["Key"]); print("smazáno starší video", o["Key"])
           else:  # neúspěch: zkusí se znovu, nejvýš 3×
               try:
                   e = json.load(s3.get_object(Bucket=b, Key=fk)["Body"])

@@ -708,16 +708,40 @@
   }
 
   // ---- přehrávač: YouTube i vlastní MP4 se stejným ovládáním ----
+  // Nový přehrávač má dvě <video>: jedno hraje, druhé si v tichosti předem načte další akci,
+  // takže skok na ni je okamžitý (jen se přepne, které je vidět). Kvalita HD / SD (úsporná verze „nizsi“).
+  const LS_KVALITA = "pv-kvalita";
   function makePlayer(host, vids) {
-    let cur = -1, kind = null, yt = null, video = null;
+    let cur = -1, kind = null, yt = null, video = null, zaloha = null;
+    const pomalyNet = () => { const c = navigator.connection; return !!(c && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || ""))); };
+    let kvalita = localStorage.getItem(LS_KVALITA) || (pomalyNet() ? "sd" : "hd");
+    const srcOf = (x) => (kvalita === "sd" && x.nizsi ? x.nizsi : x.url);
+    const prohod = () => {
+      const old = video;
+      old.pause();
+      video = zaloha; zaloha = old;
+      video.muted = false; video.playbackRate = old.playbackRate;
+      zaloha.muted = true; zaloha.pre = null;
+      video.classList.add("on"); zaloha.classList.remove("on");
+    };
     const show = async (i, start, play) => {
       const x = vids[i];
       if (x.kind === "mp4") {
         if (kind !== "mp4") {
-          host.innerHTML = `<video ${NOVY_PREHRAVAC ? "" : "controls"} playsinline preload="metadata"></video>`; video = host.querySelector("video"); yt = null; kind = "mp4"; cur = -1;
-          if (NOVY_PREHRAVAC) video.addEventListener("click", () => (video.paused ? video.play().catch(() => {}) : video.pause()));
+          host.innerHTML = NOVY_PREHRAVAC
+            ? `<video class="pv-v on" playsinline preload="metadata"></video><video class="pv-v" playsinline muted preload="auto"></video>`
+            : `<video controls playsinline preload="metadata"></video>`;
+          [video, zaloha] = host.querySelectorAll("video"); yt = null; kind = "mp4"; cur = -1;
+          if (NOVY_PREHRAVAC) host.querySelectorAll("video").forEach((v) => v.addEventListener("click", () => (video.paused ? video.play().catch(() => {}) : video.pause())));
         }
-        if (cur !== i) video.src = x.url;
+        const src = srcOf(x);
+        // předem načtená akce: jen přepnout na druhé video
+        if (zaloha && zaloha.pre && zaloha.pre.src === src && Math.abs(zaloha.pre.t - start) < 0.6 && zaloha.readyState >= 2) {
+          prohod(); cur = i;
+          if (play) video.play().catch(() => {});
+          return;
+        }
+        if (cur !== i || video.getAttribute("src") !== src) video.src = src;
         cur = i;
         const go = () => { video.currentTime = start; if (play) video.play().catch(() => {}); };
         video.readyState >= 1 ? go() : video.addEventListener("loadedmetadata", go, { once: true });
@@ -750,8 +774,36 @@
       paused: () => (kind === "mp4" ? video.paused : !(yt && yt.getPlayerState && yt.getPlayerState() === 1)),
       seek: (t) => (kind === "mp4" ? (video.currentTime = t) : yt && yt.seekTo && yt.seekTo(t, true)),
       rate: (r) => (kind === "mp4" ? (video.playbackRate = r) : yt && yt.setPlaybackRate && yt.setPlaybackRate(r)),
-      buffered: () => (kind === "mp4" && video.buffered.length ? video.buffered.end(video.buffered.length - 1) : 0),
+      buffered: () => {
+        if (kind !== "mp4") return 0;
+        const b = video.buffered, t = video.currentTime;
+        for (let k = 0; k < b.length; k++) if (b.start(k) <= t + 0.5 && b.end(k) >= t) return b.end(k);
+        return t;
+      },
       video: () => video,
+      // předem načíst místo v záložním videu (další akce)
+      preload: (i, t) => {
+        if (kind !== "mp4" || !zaloha || !vids[i] || vids[i].kind !== "mp4") return;
+        const src = srcOf(vids[i]);
+        t = Math.max(0, t);
+        if (zaloha.pre && zaloha.pre.src === src && Math.abs(zaloha.pre.t - t) < 0.6) return;
+        zaloha.pre = { src, t };
+        if (zaloha.getAttribute("src") !== src) zaloha.src = src;
+        const go = () => { zaloha.currentTime = t; };
+        zaloha.readyState >= 1 ? go() : zaloha.addEventListener("loadedmetadata", go, { once: true });
+      },
+      maSd: () => kind === "mp4" && !!(vids[Math.max(0, cur)] || {}).nizsi,
+      kvalita: () => kvalita,
+      setKvalita: (q) => {
+        kvalita = q; localStorage.setItem(LS_KVALITA, q);
+        if (kind !== "mp4") return;
+        const x = vids[Math.max(0, cur)], src = srcOf(x);
+        if (zaloha) zaloha.pre = null;
+        if (video.getAttribute("src") === src) return;
+        const t = video.currentTime, hral = !video.paused;
+        video.src = src;
+        video.addEventListener("loadedmetadata", () => { video.currentTime = t; if (hral) video.play().catch(() => {}); }, { once: true });
+      },
     };
   }
 
@@ -781,6 +833,7 @@
           <span class="pv-time" id="pv-time">0:00</span>
           <button class="pv-reel" id="pv-reel" hidden></button>
           <button data-pv="rate" class="pv-rate" id="pv-rate" title="Rychlost přehrávání">1×</button>
+          <button data-pv="q" class="pv-q-b" id="pv-q" title="Kvalita videa (SD = úsporná pro pomalý internet)" hidden>HD</button>
           <button data-pv="fs" aria-label="Celá obrazovka" title="Celá obrazovka">${ICO.fs}</button>
         </div></div>` : "";
     if (NOVY_PREHRAVAC) el.classList.add("pv-mode");
@@ -886,6 +939,13 @@
           }
         }
       }
+      // přednačíst další akci (v sestřihu další položku, jinak další střelu po aktuálním čase)
+      const dalsi = r ? r.items[r.i + 1] : pv.rows.slice().sort((x, y) => (x.v || 0) - (y.v || 0) || x.t - y.t)
+        .find((x) => (x.v || 0) > P.part() || ((x.v || 0) === P.part() && x.t - 4 > t + 0.5));
+      if (dalsi && P.preload) P.preload(dalsi.v || 0, dalsi.t - 4);
+      const qb = $("pv-q");
+      qb.hidden = !P.maSd || !P.maSd();
+      if (!qb.hidden) qb.textContent = P.kvalita() === "sd" ? "SD" : "HD";
       const rb = $("pv-reel");
       rb.hidden = !r;
       if (r) rb.textContent = "✕ Sestřih";
@@ -932,6 +992,7 @@
       if (k === "play") P.paused() ? P.play() : P.pause();
       else if (k === "back") P.seek(Math.max(0, P.time() - 5));
       else if (k === "prev" || k === "next") skok(k === "next" ? 1 : -1);
+      else if (k === "q") P.setKvalita(P.kvalita() === "sd" ? "hd" : "sd");
       else if (k === "rate") {
         const rs = [1, 1.5, 2, 0.5];
         rate = rs[(rs.indexOf(rate) + 1) % rs.length];

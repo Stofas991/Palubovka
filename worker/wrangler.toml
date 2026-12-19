@@ -12,7 +12,7 @@ bucket_name = "palubovka-videa"
 [vars]
 GH_REPO = "Stofas991/Palubovka"
 # strop pro hotová videa a výřezy (zdarma je 10 GB, dál 0,015 $ za GB měsíčně)
-LIMIT_GB = "50"
+LIMIT_GB = "100"
 # odkud smí web volat API (čárkou oddělené)
 POVOLENE_ORIGINY = "https://palubovka.cz,https://www.palubovka.cz,https://stofas991.github.io"
 

@@ -488,3 +488,8 @@
   .pv-ctl .pv-play:hover { background: var(--accent); filter: brightness(1.08); }
   .pv-mode .shots-list .sh-b:hover { background: var(--grid); color: var(--text); }
 }
+.pv .player-wrap video.pv-v { opacity: 0; pointer-events: none; }
+.pv .player-wrap video.pv-v.on { opacity: 1; pointer-events: auto; }
+.pv-ctl .pv-q-b { font-size: 12px; font-weight: 800; letter-spacing: .02em; }
+.pv-ctl .pv-q-b:not([hidden]) { display: grid; }
+@media (max-width: 520px) { .pv-ctl .pv-reel:not([hidden]) ~ .pv-q-b { display: none; } }

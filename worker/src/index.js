@@ -150,7 +150,7 @@ async function misto(env, nove) {
     }
     cursor = l.truncated ? l.cursor : undefined;
   } while (cursor);
-  const odhad = Math.min(nove * 0.6, 2.5e9) + 1e8; // výsledné video bývá menší než originál z telefonu
+  const odhad = Math.min(nove * 0.8, 5e9) + 1e8; // výsledné video (HD + úsporná SD) bývá menší než originál z telefonu
   const vejde = trvale + odhad <= limit && syrove + nove <= 25e9;
   const gb = (x) => Math.round(x / 1e8) / 10;
   return {

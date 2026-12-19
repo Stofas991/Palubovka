@@ -70,8 +70,8 @@ def r2():
 
 
 # ---------- 1. spojení ----------
-WEB_VYSKA = 720  # rozlišení menší verze pro web
-WEB_MENSI = False  # True = na web (R2) jde menší verze (půl místa); teď se nahrává plné 1080p
+WEB_VYSKA = 720  # rozlišení úsporné verze (pro pomalý internet, v přehrávači volba „SD“)
+WEB_MENSI = True  # vedle plného 1080p se uloží i úsporná verze
 
 
 def verze_web(video):
@@ -94,15 +94,16 @@ def spoj(vstupy, vystup, od=0.0, trvani=None, web=WEB_MENSI):
     # concat demuxer předpokládá stejné parametry částí (z jednoho telefonu ano);
     # jinak se použije pomalejší concat filtr
     zaklad = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning", "-stats"]
-    kod = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-r", "30",
+    # klíčový snímek každé 2 s: skok na akci (přetočení) je na webu rychlejší
+    kod = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-maxrate", "7000k", "-bufsize", "14000k", "-g", "60", "-pix_fmt", "yuv420p", "-r", "30",
            "-c:a", "aac", "-b:a", "128k", "-ac", "2", "-movflags", "+faststart"]
     scale = "scale=-2:'min(1080,ih)'"
     # menší verze pro web vzniká ve stejném běhu ffmpeg (video se dekóduje jen jednou)
     male = vystup[:-4] + f"-{WEB_VYSKA}.mp4" if web else None
     kod_m = [x for x in kod]
-    kod_m[kod_m.index("-crf") + 1] = "25"
-    kod_m[kod_m.index("-maxrate") + 1] = "2200k"
-    kod_m[kod_m.index("-bufsize") + 1] = "4400k"
+    kod_m[kod_m.index("-crf") + 1] = "24"
+    kod_m[kod_m.index("-maxrate") + 1] = "2500k"
+    kod_m[kod_m.index("-bufsize") + 1] = "5000k"
     mensi = f"scale=-2:'min({WEB_VYSKA},ih)'"
     # části z různých telefonů (např. Android + iPhone) mají jiný kodek/rozlišení/fps:
     # rychlé spojení by je slepilo špatně, rovnou se použije concat filtr
@@ -757,7 +758,10 @@ def zapis(vysledek):
     akce = json.load(open(pa)) if os.path.exists(pa) else {}
     e = videa.get(gid) or {"videa": [], "udalosti": []}
     stare_casti = e.get("casti")
-    e["videa"] = [{"url": vysledek["url"], "nazev": "Celý zápas"}] + [v for v in e.get("videa", []) if v.get("youtube")]
+    hlavni = {"url": vysledek["url"], "nazev": "Celý zápas"}
+    if vysledek.get("url_sd"):
+        hlavni["nizsi"] = vysledek["url_sd"]  # úsporná verze pro pomalý internet
+    e["videa"] = [hlavni] + [v for v in e.get("videa", []) if v.get("youtube")]
     if vysledek.get("casti"):
         e["casti"] = vysledek["casti"]
     videa[gid] = e
@@ -832,18 +836,25 @@ def main():
             casti_info = [{"klic": x, "delka": round(d, 3)} for x, d in zip(filter(None, a.klice.split(",")), delky)]
     delka = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]).strip())
     log(f"hotové video: {delka / 60:.1f} min, {os.path.getsize(video) / 1e9:.2f} GB")
-    na_web = verze_web(video)
-    if na_web != video:
-        log(f"na web jde verze {WEB_VYSKA}p: {os.path.getsize(na_web) / 1e9:.2f} GB")
+    sd = verze_web(video)
+    sd = sd if sd != video else None
+    if sd:
+        log(f"úsporná verze {WEB_VYSKA}p: {os.path.getsize(sd) / 1e9:.2f} GB")
 
     # 2. nahrát do R2
     key = f"{'test/' if a.test else ''}zapasy/{a.zapas}/zapas-{a.zapas}-{int(time.time())}.mp4"
     url = f"{cfg.get('video_api', '').rstrip('/')}/v/{key}"
+    key_sd = key[:-4] + f"-{WEB_VYSKA}.mp4"
+    url_sd = f"{cfg.get('video_api', '').rstrip('/')}/v/{key_sd}" if sd else None
     if not a.bez_r2:
         from boto3.s3.transfer import TransferConfig
         log("nahrávám do R2", key)
-        r2().upload_file(na_web, os.environ["R2_BUCKET"], key, ExtraArgs={"ContentType": "video/mp4"},
+        r2().upload_file(video, os.environ["R2_BUCKET"], key, ExtraArgs={"ContentType": "video/mp4"},
                          Config=TransferConfig(multipart_chunksize=64 * 1024 * 1024, max_concurrency=8))
+        if sd:
+            log("nahrávám do R2", key_sd)
+            r2().upload_file(sd, os.environ["R2_BUCKET"], key_sd, ExtraArgs={"ContentType": "video/mp4"},
+                             Config=TransferConfig(multipart_chunksize=64 * 1024 * 1024, max_concurrency=8))
 
     # 3.–5. akce
     akce = None
@@ -899,7 +910,7 @@ def main():
     print("::notice title=Souhrn::" + souhrn.replace("\n", " · "), flush=True)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(souhrn + "\n")
-    json.dump({"zapas": a.zapas, "url": url, "akce": akce, "modely": modely, "souhrn": souhrn.splitlines()[0], "casti": casti_info},
+    json.dump({"zapas": a.zapas, "url": url, "url_sd": url_sd, "akce": akce, "modely": modely, "souhrn": souhrn.splitlines()[0], "casti": casti_info},
               open(os.path.join(a.prace, "vysledek.json"), "w"), ensure_ascii=False)
 
 
