@@ -154,7 +154,7 @@
   .beta main[data-page="domu"], .beta main[data-page="zapas"], .beta main[data-page="tym"] { max-width: 1200px; }
   .b-home { grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
   .b-main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .b-main > .b-strip, .b-main > .b-scout, .b-main > .b-cal, .b-main > .b-seg, .b-main > .b-list, .b-main > .section, .b-main > .b-other { grid-column: 1 / -1; }
+  .b-main > .b-strip, .b-main > .b-scout, .b-main > .b-cal, .b-main > .b-acts, .b-main > .b-seg, .b-main > .b-list, .b-main > .section, .b-main > .b-other { grid-column: 1 / -1; }
   .b-main > .b-seg { justify-self: end; width: 320px; }
   .b-row { padding: 12px 18px; }
   .b-date { width: 64px; }
@@ -398,3 +398,9 @@
   .b-scout .b-sc-t { margin-top: 2px; }
   .b-scout .b-ss-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+.b-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.b-acts .b-cal { margin: 0; font-size: 14px; padding: 12px 8px; }
+.b-acts .b-cal[hidden] { display: none; }
+.b-acts:has(.b-cal[hidden]) { grid-template-columns: 1fr; }
+.b-acts .b-cal.on { border-style: solid; color: var(--muted); }
+.b-steps { margin: 4px 0; padding-left: 22px; display: grid; gap: 10px; line-height: 1.45; }

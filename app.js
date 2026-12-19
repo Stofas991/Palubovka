@@ -1687,6 +1687,75 @@
     };
   }
 
+  // Upozornění do telefonu (Web Push) – „výsledek / video je venku“. Odesílá worker (cron), viz worker/src/index.js.
+  const VAPID_PUB = "BLJ679BK10lzYG9AwhAjIC40siDj6eow6PDAZwPNVQeoVSGMBknNt7xX5_ngXHnYgijFHa1OSlEJ29FxJFJj-5c";
+  const LS_PUSH = "palubovka-push";
+  async function pushButton(btn, team) {
+    const api = (state.config.video_api || "").replace(/\/$/, "");
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+    if (!api || !("serviceWorker" in navigator)) return;
+    if (ios && !standalone) {
+      // na iPhonu chodí upozornění jen z webu přidaného na plochu
+      btn.hidden = false;
+      btn.onclick = () => pushHint();
+      return;
+    }
+    if (!("PushManager" in window) || !("Notification" in window)) return;
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (!reg) return;
+    const label = async () => {
+      const sub = await reg.pushManager.getSubscription();
+      const on = sub && Notification.permission === "granted" && localStorage.getItem(LS_PUSH) === team;
+      btn.textContent = on ? "🔕 Upozornění zapnutá · vypnout" : "🔔 Upozornit na výsledek";
+      btn.classList.toggle("on", !!on);
+      return { sub, on };
+    };
+    btn.hidden = false;
+    await label();
+    btn.onclick = async () => {
+      btn.disabled = true;
+      try {
+        const { sub, on } = await label();
+        if (on) {
+          await fetch(`${api}/push/odhlasit`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {});
+          await sub.unsubscribe();
+          localStorage.removeItem(LS_PUSH);
+        } else {
+          const perm = await Notification.requestPermission();
+          if (perm !== "granted") { alert("Upozornění jsou v prohlížeči zakázaná. Povol je v nastavení webu (ikona zámku vedle adresy) a zkus to znovu."); return; }
+          const s = sub || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: VAPID_PUB });
+          const r = await fetch(`${api}/push/prihlasit`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sub: s.toJSON(), tym: team }) });
+          if (!r.ok) throw new Error((await r.json().catch(() => ({}))).chyba || r.status);
+          localStorage.setItem(LS_PUSH, team);
+        }
+      } catch (e) {
+        alert("Upozornění se nepodařilo zapnout: " + (e.message || e));
+      } finally {
+        btn.disabled = false;
+        label();
+      }
+    };
+  }
+  function pushHint() {
+    const box = document.createElement("div");
+    box.className = "b-sheet";
+    box.innerHTML = `<div class="b-sheet-bg" data-close></div><div class="b-sheet-in" role="dialog" aria-label="Upozornění na iPhonu">
+      <div class="b-sheet-h"><div><b>🔔 Upozornění na iPhonu</b><small class="muted">iPhone je posílá jen webům přidaným na plochu</small></div><button data-close aria-label="Zavřít">✕</button></div>
+      <div class="b-cal-list">
+        <ol class="b-steps"><li>Dole v Safari klepni na <b>Sdílet</b> <span aria-hidden="true">(čtvereček se šipkou ↑)</span>.</li>
+        <li>Vyber <b>Přidat na plochu</b> a potvrď.</li>
+        <li>Otevři Palubovku <b>z ikony na ploše</b> a tady klepni na <b>🔔 Upozornit na výsledek</b>.</li></ol>
+        <p class="muted small b-cal-note">Potřebuješ iOS 16.4 nebo novější. Upozornění přijde, až bude venku výsledek nebo video ze zápasu.</p>
+      </div></div>`;
+    document.body.appendChild(box);
+    document.body.classList.add("b-noscroll");
+    const close = () => { box.remove(); document.body.classList.remove("b-noscroll"); document.removeEventListener("keydown", k); };
+    const k = (e) => { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", k);
+    box.querySelectorAll("[data-close]").forEach((x) => x.onclick = close);
+  }
+
   // „Soupeř pod lupou“: forma, útok/obrana s pořadím v lize, nejlepší střelci a minulý vzájemný zápas.
   // Střelci se doplní, až se načtou statistiky hráčů (data/hraci.json).
   function scoutCard(g, team) {
@@ -1797,7 +1866,7 @@
         <button data-tab="vysledky" class="${tab === "vysledky" ? "on" : ""}">Výsledky</button>
         <button data-tab="program" class="${tab === "program" ? "on" : ""}">Program${upcoming.length ? ` (${upcoming.length})` : ""}</button></div>
       <div class="card b-list">${list.length ? list.map((g, i) => (i === 4 ? `<div class="b-more" hidden>` : "") + bRow(g, team)).join("") + (list.length > 4 ? `</div><button class="b-full" data-more>Zobrazit vše (${list.length}) ▾</button>` : "") : `<p class="empty">${tab === "program" ? "Žádné nadcházející zápasy." : "Zatím žádné výsledky."}</p>`}</div>
-      ${team ? `<button class="b-cal" data-cal>📅 ${isOther ? "Zápasy týmu" : "Naše zápasy"} do kalendáře v telefonu</button>` : ""}
+      ${team ? `<div class="b-acts"><button class="b-cal" data-cal>📅 Zápasy do kalendáře</button><button class="b-cal" data-push hidden>🔔 Upozornit na výsledek</button></div>` : ""}
       ${tab === "program" && pending.length ? `<h2 class="section">Čeká na výsledek / odloženo</h2><div class="card b-list">${pending.map((g) => bRow(g, team)).join("")}</div>` : ""}
       ${team ? seasonCard(team) : ""}
 `;
@@ -1816,6 +1885,7 @@
     if (sm) sm.onclick = () => { localStorage.setItem(LS_TEAM, myTeam() === team ? "" : team); brandBeta(); again(); };
     app.querySelectorAll(".b-seg button").forEach((b) => b.onclick = () => { localStorage.setItem(LS_TAB, b.dataset.tab); again(); });
     const cb = app.querySelector("[data-cal]"); if (cb) cb.onclick = () => calSheet(team);
+    const pb = app.querySelector("[data-push]"); if (pb) pushButton(pb, team);
     const mb = app.querySelector("[data-more]");
     if (mb) mb.onclick = () => {
       const box = app.querySelector(".b-more"), open = box.hidden;

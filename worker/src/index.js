@@ -16,6 +16,7 @@
 //   GET  /stav                    kolik místa v úložišti je zabráno
 //   POST /api/misto               {velikost} -> vejde se nové video?
 //   POST /api/sync                spustí stažení dat z ČBF (tlačítko na webu)
+//   POST /push/prihlasit|odhlasit odběr upozornění do telefonu (viz dole)
 
 const KUS = 50 * 1024 * 1024; // velikost kousku – musí sedět s webem
 
@@ -28,6 +29,7 @@ export default {
       if (url.pathname.startsWith("/v/") && (req.method === "GET" || req.method === "HEAD")) return await serve(req, env, url);
       if (url.pathname === "/fronta" && req.method === "GET") return json(await fronta(env), 200, cors);
       if (url.pathname === "/stav" && req.method === "GET") return json(await misto(env, 0), 200, cors);
+      if (url.pathname.startsWith("/push/") && req.method === "POST") return json(await pushApi(req, env, url), 200, cors);
       if (!url.pathname.startsWith("/api/")) return new Response("Palubovka video", { headers: cors });
       if (!okPin(req, env)) return json({ chyba: "Špatný PIN" }, 401, cors);
       const r = await api(req, env, url);
@@ -35,6 +37,9 @@ export default {
     } catch (e) {
       return json({ chyba: String(e.message || e) }, e.status || 500, cors);
     }
+  },
+  async scheduled(ev, env, ctx) {
+    ctx.waitUntil(hlidat(env).then((r) => console.log(JSON.stringify(r)), (e) => console.log("chyba", e.message)));
   },
 };
 
@@ -208,3 +213,144 @@ const json = (o, status, h) => new Response(JSON.stringify(o), { status, headers
 const chyba = (m, status) => Object.assign(new Error(m), { status });
 const cislo = (x) => { const s = String(x || ""); if (!/^\d{3,9}$/.test(s)) throw chyba("Špatné číslo zápasu", 400); return s; };
 const klic = (k) => { const s = String(k || ""); if (!/^(syrove|zapasy)\/\d+\/[\w.-]+$/.test(s)) throw chyba("Špatný klíč souboru", 400); return s; };
+
+// ---------------------------------------------------------------------------
+// Upozornění do telefonu (Web Push): „výsledek je venku“, „video je venku“.
+//
+//   POST /push/prihlasit   {sub, tym}  – telefon se přihlásí k odběru (bez PINu)
+//   POST /push/odhlasit    {endpoint}
+//   cron každých 10 min    – porovná data webu s minulým stavem a pošle novinky
+//
+// Odběry leží v R2 pod push/subs/, stav pod push/stav.json.
+// Tajný klíč VAPID_JWK (ES256) je secret workeru; veřejná část je v app.js.
+
+const WEB = "https://palubovka.cz";
+const PUSH_HOSTY = /^(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|[\w.-]+\.push\.apple\.com|[\w.-]+\.notify\.windows\.com|[\w.-]+\.push\.services\.mozilla\.com)$/;
+
+async function pushApi(req, env, url) {
+  const b = await req.json().catch(() => ({}));
+  if (url.pathname === "/push/prihlasit") {
+    const sub = b.sub || {}, k = sub.keys || {};
+    let host = "";
+    try { const u = new URL(sub.endpoint); host = u.protocol === "https:" ? u.hostname : ""; } catch {}
+    if (!PUSH_HOSTY.test(host) || !k.p256dh || !k.auth || JSON.stringify(sub).length > 1500) throw chyba("Neplatný odběr", 400);
+    const tym = String(b.tym || "");
+    if (!/^\d{3,9}$/.test(tym)) throw chyba("Neplatný tým", 400);
+    const rec = { sub: { endpoint: sub.endpoint, keys: { p256dh: k.p256dh, auth: k.auth } }, tym, od: new Date().toISOString() };
+    await env.VIDEA.put(`push/subs/${await hash(sub.endpoint)}.json`, JSON.stringify(rec));
+    // uvítací upozornění – hned je vidět, že to funguje
+    const r = await poslat(env, rec.sub, { title: "Upozornění zapnutá 🏀", body: "Dáme vědět, až bude venku výsledek nebo video ze zápasu.", url: `${WEB}/#/` });
+    return { ok: true, test: r.status };
+  }
+  if (url.pathname === "/push/odhlasit") {
+    if (!b.endpoint) throw chyba("Chybí endpoint", 400);
+    await env.VIDEA.delete(`push/subs/${await hash(String(b.endpoint))}.json`);
+    return { ok: true };
+  }
+  throw chyba("Neznámá adresa", 404);
+}
+
+async function hlidat(env) {
+  const t = Date.now();
+  const [liga, videa] = await Promise.all([
+    fetch(`${WEB}/data/liga.json?t=${t}`).then((r) => r.json()),
+    fetch(`${WEB}/data/videa.json?t=${t}`).then((r) => r.json()),
+  ]);
+  const hotove = liga.zapasy.filter((g) => g.skore && !g.live).map((g) => g.id);
+  const sVideem = Object.keys(videa).filter((id) => /^\d+$/.test(id) && (videa[id].videa || []).length);
+  const o = await env.VIDEA.get("push/stav.json");
+  const stav = o ? await o.json() : null;
+  await env.VIDEA.put("push/stav.json", JSON.stringify({ vysledky: hotove, videa: sVideem, cas: new Date().toISOString() }));
+  if (!stav) return { prvni: true };
+  const noveV = hotove.filter((id) => !stav.vysledky.includes(id));
+  const noveVid = sVideem.filter((id) => !stav.videa.includes(id));
+  if (!noveV.length && !noveVid.length) return { nic: true };
+
+  const zap = Object.fromEntries(liga.zapasy.map((g) => [g.id, g]));
+  const kratce = (n) => String(n || "").replace(/^(TJ|BK|BC|SK|Sokol|Basketbal|Basket)\s+/i, "");
+  const udalosti = [];
+  for (const id of noveV) {
+    const g = zap[id]; if (!g) continue;
+    udalosti.push({ g, druh: "vysledek" });
+  }
+  for (const id of noveVid) {
+    const g = zap[id]; if (!g) continue;
+    udalosti.push({ g, druh: "video" });
+  }
+  const subs = [];
+  let cursor;
+  do {
+    const l = await env.VIDEA.list({ prefix: "push/subs/", cursor });
+    for (const x of l.objects) { const r = await env.VIDEA.get(x.key); if (r) subs.push({ key: x.key, ...(await r.json()) }); }
+    cursor = l.truncated ? l.cursor : undefined;
+  } while (cursor);
+
+  let poslano = 0, smazano = 0;
+  for (const s of subs) {
+    const moje = udalosti.filter((u) => [u.g.domaci.id, u.g.hoste.id].map(String).includes(s.tym));
+    if (!moje.length) continue;
+    // jedno upozornění na odběratele (víc novinek se spojí)
+    const u = moje[moje.length - 1], g = u.g;
+    const doma = String(g.domaci.id) === s.tym;
+    const my = doma ? g.domaci : g.hoste, oni = doma ? g.hoste : g.domaci;
+    const sk = g.skore ? (doma ? g.skore : [g.skore[1], g.skore[0]]) : null;
+    let title, body;
+    if (u.druh === "vysledek") {
+      title = sk ? `${sk[0] > sk[1] ? "Výhra" : "Prohra"} ${sk[0]}:${sk[1]} 🏀` : "Výsledek je venku 🏀";
+      body = `${kratce(my.nazev)} – ${kratce(oni.nazev)}. Mrkni na statistiky.`;
+    } else {
+      title = "Video ze zápasu je venku 🎬";
+      body = `${kratce(my.nazev)} – ${kratce(oni.nazev)}${sk ? ` (${sk[0]}:${sk[1]})` : ""}. Koše a akce najdeš u zápasu.`;
+    }
+    if (moje.length > 1) body += ` (+${moje.length - 1} další novinka)`;
+    try {
+      const r = await poslat(env, s.sub, { title, body, url: `${WEB}/#/zapas/${g.id}`, tag: `${u.druh}-${g.id}` });
+      if (r.status === 404 || r.status === 410) { await env.VIDEA.delete(s.key); smazano++; }
+      else if (r.ok) poslano++;
+    } catch {}
+  }
+  return { udalosti: udalosti.length, poslano, smazano };
+}
+
+// --- Web Push: šifrování (RFC 8291, aes128gcm) a podpis VAPID (RFC 8292) ---
+const enc = new TextEncoder();
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64u = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+const cat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
+async function hash(s) { return b64u(await crypto.subtle.digest("SHA-256", enc.encode(s))).slice(0, 32); }
+async function hkdf(salt, ikm, info, len) {
+  const k = await crypto.subtle.importKey("raw", ikm, "HKDF", false, ["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: "HKDF", hash: "SHA-256", salt, info }, k, len * 8));
+}
+async function sifrovat(sub, data) {
+  const uaPub = unb64u(sub.keys.p256dh), auth = unb64u(sub.keys.auth);
+  const as = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]);
+  const asPub = new Uint8Array(await crypto.subtle.exportKey("raw", as.publicKey));
+  const ua = await crypto.subtle.importKey("raw", uaPub, { name: "ECDH", namedCurve: "P-256" }, false, []);
+  const ecdh = new Uint8Array(await crypto.subtle.deriveBits({ name: "ECDH", public: ua }, as.privateKey, 256));
+  const ikm = await hkdf(auth, ecdh, cat(enc.encode("WebPush: info\0"), uaPub, asPub), 32);
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const cek = await hkdf(salt, ikm, enc.encode("Content-Encoding: aes128gcm\0"), 16);
+  const nonce = await hkdf(salt, ikm, enc.encode("Content-Encoding: nonce\0"), 12);
+  const key = await crypto.subtle.importKey("raw", cek, "AES-GCM", false, ["encrypt"]);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: nonce }, key, cat(data, new Uint8Array([2]))));
+  const rs = new Uint8Array([0, 0, 16, 0]); // 4096
+  return cat(salt, rs, new Uint8Array([65]), asPub, ct);
+}
+async function vapid(env, endpoint) {
+  const jwk = JSON.parse(env.VAPID_JWK);
+  const key = await crypto.subtle.importKey("jwk", jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const head = b64u(enc.encode(JSON.stringify({ typ: "JWT", alg: "ES256" })));
+  const claims = b64u(enc.encode(JSON.stringify({ aud: new URL(endpoint).origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: "https://palubovka.cz" })));
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, enc.encode(`${head}.${claims}`));
+  const pub = b64u(cat(new Uint8Array([4]), unb64u(jwk.x), unb64u(jwk.y)));
+  return `vapid t=${head}.${claims}.${b64u(sig)}, k=${pub}`;
+}
+async function poslat(env, sub, zprava) {
+  const body = await sifrovat(sub, enc.encode(JSON.stringify(zprava)));
+  return fetch(sub.endpoint, {
+    method: "POST",
+    headers: { authorization: await vapid(env, sub.endpoint), ttl: "86400", urgency: "normal", "content-encoding": "aes128gcm", "content-type": "application/octet-stream" },
+    body,
+  });
+}
