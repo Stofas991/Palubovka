@@ -1142,11 +1142,12 @@
           <div class="rv-row"><button class="btn" id="rv-q">⏱ Tady začíná čtvrtina</button><span class="muted small">pusť video na rozskok / první míč čtvrtiny a klikni</span></div>
           ${done ? kontrolaHtml(list).replace("<details", !zbyva ? "<details open" : "<details") : ""}
           <div class="rv-row"><button class="btn primary" id="rv-send">Uložit na web</button><button class="btn" id="rv-close">Zavřít</button></div>
-          <p class="muted small kbd-hint" style="margin:4px 0 0">Klávesy: <kbd>K</kbd> koš · <kbd>N</kbd> nedáno · <kbd>X</kbd> není střela · číslo dresu = hráč · <kbd>?</kbd> nevím · <kbd>S</kbd> druhý tým · <kbd>T</kbd>/<kbd>D</kbd>/<kbd>Y</kbd> TH/za 2/trojka · <kbd>←</kbd><kbd>→</kbd> akce · <kbd>R</kbd> znovu · <kbd>Esc</kbd> zavřít</p>
+          <p class="muted small kbd-hint" style="margin:4px 0 0">Klávesy: <kbd>K</kbd> koš · <kbd>N</kbd> nedáno · <kbd>X</kbd> není střela · číslo dresu = hráč (<kbd>Enter</kbd> hned) · <kbd>?</kbd> nevím · <kbd>S</kbd> druhý tým · <kbd>T</kbd>/<kbd>D</kbd>/<kbd>Y</kbd> TH/za 2/trojka · <kbd>←</kbd><kbd>→</kbd> akce · <kbd>R</kbd> znovu · <kbd>Esc</kbd> zavřít</p>
           <p class="muted small" style="margin:8px 0 0">Rozpracované se ukládá v tomto zařízení. „Uložit na web“ otevře GitHub – stačí tam kliknout na Create (Submit new issue).</p>
         </div>`;
         flash = false;
         bind();
+        markTyped();
       };
       const bind = () => {
         const a = list[cur];
@@ -1204,21 +1205,62 @@
         host.querySelector("#rv-send").onclick = () => send(list);
       };
       // klávesové zkratky (hlavně pro počítač); číslo dresu se píše číslicemi
+      // Hledá se jen v právě otevřeném týmu. Jednoznačné číslo se vybere hned,
+      // jinak se 500 ms čeká na další číslici; výběr jde přes click() jako myší.
       let typed = "", typedT = null;
-      const pick = () => {
-        const num = typed; typed = "";
-        const all = bx ? bx.hraci : [];
-        const p = all.find((x) => x.tym === team && x.cislo === num) || all.find((x) => x.cislo === num);
-        if (!p) return;
-        if (p.tym !== team) { team = p.tym; draw(); }
-        const b = host.querySelector(`[data-h="${p.hrac_id}"]`); if (b) b.click();
+      const rosterNow = () => (bx ? bx.hraci : []).filter((x) => x.tym === team && x.cislo);
+      const typedBox = () => {
+        let el = document.getElementById("rv-typed");
+        if (!el) { el = document.createElement("div"); el.id = "rv-typed"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); document.body.appendChild(el); }
+        return el;
       };
+      // zvýraznění tlačítek a ukazatel „#1_“; volá se i po každém překreslení panelu
+      const markTyped = () => {
+        const ro = rosterNow(), exact = typed && ro.find((x) => x.cislo === typed);
+        host.querySelectorAll("[data-h]").forEach((b) => {
+          const p = b.dataset.h && ro.find((x) => x.hrac_id === b.dataset.h);
+          b.classList.toggle("typed", !!(exact && p === exact));
+          b.classList.toggle("typed-maybe", !!(typed && p && p !== exact && p.cislo.startsWith(typed)));
+        });
+        const el = document.getElementById("rv-typed") || (typed ? typedBox() : null);
+        if (!el) return;
+        el.classList.remove("bad");
+        el.textContent = typed ? `#${typed}_` : "";
+        el.classList.toggle("show", !!typed);
+      };
+      const typedReset = () => { clearTimeout(typedT); typed = ""; markTyped(); };
+      const typedBad = (num) => {
+        clearTimeout(typedT); typed = ""; markTyped();
+        const el = typedBox(); el.textContent = `#${num} – nikdo`; el.classList.add("show", "bad");
+        clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show", "bad"), 1100);
+        const grid = host.querySelector(".rv-players");
+        if (grid) { grid.classList.remove("typed-bad"); void grid.offsetWidth; grid.classList.add("typed-bad"); }
+      };
+      const pick = () => {
+        const num = typed; if (!num) return;
+        const p = rosterNow().find((x) => x.cislo === num);
+        if (!p) return typedBad(num);
+        typedReset();
+        const b = host.querySelector(`.rv-players [data-h="${p.hrac_id}"]`); if (b) b.click();
+      };
+      const typeDigit = (d) => {
+        const num = typed + d, ro = rosterNow();
+        const exact = ro.find((x) => x.cislo === num), longer = ro.some((x) => x.cislo !== num && x.cislo.startsWith(num));
+        if (!exact && !longer) return typedBad(num);
+        typed = num; clearTimeout(typedT); markTyped();
+        if (exact && !longer) return pick();
+        typedT = setTimeout(pick, 500);
+      };
+      // kliknutí myší ruší rozepsané číslo (jinak by ho časovač použil už na další akci)
+      host.addEventListener("click", (e) => { if (e.isTrusted && typed) typedReset(); }, true);
+      const inText = (t) => t && t.closest && (t.closest("input, textarea, select") || t.isContentEditable);
       const onKey = (e) => {
-        if (!document.body.contains(host) || !document.getElementById("video")?.classList.contains("reviewing")) return document.removeEventListener("keydown", onKey);
-        if (e.ctrlKey || e.metaKey || e.altKey || (e.target.closest && e.target.closest("input, textarea, select"))) return;
+        if (!document.body.contains(host) || !document.getElementById("video")?.classList.contains("reviewing")) { typedReset(); return document.removeEventListener("keydown", onKey); }
+        if (e.ctrlKey || e.metaKey || e.altKey || inText(e.target)) return;
         const click = (sel) => { const b = host.querySelector(sel); if (b && !b.disabled) b.click(); e.preventDefault(); };
-        if (/^\d$/.test(e.key)) { typed += e.key; clearTimeout(typedT); typedT = setTimeout(pick, 600); return e.preventDefault(); }
+        if (/^\d$/.test(e.key) && host.querySelector(".rv-players")) { typeDigit(e.key); return e.preventDefault(); }
         if (e.key === "Enter" && typed) { clearTimeout(typedT); pick(); return e.preventDefault(); }
+        if (typed && e.key !== "Shift") typedReset();
         const map = { k: '[data-s="dano"]', n: '[data-s="nedano"]', x: '[data-s="neni"]', arrowleft: '[data-go="-1"]', arrowright: '[data-go="1"]',
           r: "#rv-replay", " ": "#rv-replay", escape: "#rv-close", t: '[data-b="1"]', d: '[data-b="2"]', y: '[data-b="3"]', "?": '[data-h=""]', s: "[data-t]:not(.on)" };
         const sel = map[e.key.toLowerCase()];

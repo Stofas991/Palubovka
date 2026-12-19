@@ -313,6 +313,16 @@ td .fb { width: 20px; height: 20px; font-size: 11px; }
 .rv-players button small.over { color: var(--p); }
 .rv-players button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 .rv-players button.on small { color: #fff; }
+/* psaní čísla dresu z klávesnice */
+[data-h].typed { outline: 3px solid var(--accent); outline-offset: 1px; }
+[data-h].typed-maybe { outline: 2px dashed var(--accent); outline-offset: 1px; }
+.rv-players.typed-bad { animation: rv-shake .3s; }
+@keyframes rv-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+#rv-typed { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 84px); transform: translateX(-50%) translateY(8px); z-index: 60;
+  background: var(--text); color: var(--bg); font: 700 22px/1 ui-monospace, Menlo, monospace; padding: 8px 14px; border-radius: 10px;
+  opacity: 0; pointer-events: none; transition: opacity .12s, transform .12s; }
+#rv-typed.show { opacity: .92; transform: translateX(-50%); }
+#rv-typed.bad { background: var(--p); color: #fff; font-size: 16px; }
 /* při potvrzování zůstává video nahoře, tlačítka se posouvají pod ním */
 .reviewing .player-wrap { position: sticky; top: env(safe-area-inset-top); z-index: 11; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
 .rv-players { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
