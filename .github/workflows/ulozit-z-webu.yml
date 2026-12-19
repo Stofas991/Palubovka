@@ -1,0 +1,50 @@
+# Uloží změny poslané z webu (potvrzené akce, odkazy na YouTube) do data/ a web nasadí.
+# Web je pošle na worker (s PINem), ten je dá do R2 pod zive/fronta/ a spustí tenhle workflow.
+# Na webu se změna ukáže hned (čte ji z workeru), tady se jen trvale zapíše do repozitáře.
+name: Uložit změny z webu
+on:
+  repository_dispatch:
+    types: [ulozit-web]
+  schedule:
+    - cron: "41 * * * *"   # pojistka, kdyby se spuštění z workeru nepovedlo
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: data-write
+  cancel-in-progress: false
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    outputs:
+      zmeny: ${{ steps.save.outputs.zmeny }}
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID || 'fb6b5c487b6865d086e1601de5020a6f' }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET || 'palubovka-videa' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q boto3
+      - id: save
+        name: Zapsat změny z fronty
+        run: python3 scripts/ulozit_z_webu.py zapsat
+      - name: Commit
+        if: steps.save.outputs.zmeny == 'true'
+        run: |
+          git config user.name "basket-liga-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/akce.json data/videa.json
+          git diff --cached --quiet || { git commit -m "Změny z webu: ${{ steps.save.outputs.popis }}"; git pull --rebase; git push; }
+      - name: Uklidit frontu
+        if: steps.save.outputs.hotovo != ''
+        run: python3 scripts/ulozit_z_webu.py uklidit
+  deploy:
+    needs: save
+    if: needs.save.outputs.zmeny == 'true'
+    uses: ./.github/workflows/deploy.yml

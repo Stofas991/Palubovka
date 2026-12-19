@@ -93,6 +93,8 @@ def main():
     entry = data.get(gid, {})
     entry["akce"] = akce
     entry["upraveno"] = dt.date.today().isoformat()
+    if os.environ.get("ULOZENO"):  # čas uložení na webu (worker) – web podle něj pozná, co je novější
+        entry["ulozeno"] = os.environ["ULOZENO"]
     entry["potvrzeno"] = all("stav" in a for a in akce)
     data[gid] = entry
     AKCE.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")

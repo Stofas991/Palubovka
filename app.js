@@ -1273,11 +1273,28 @@
       autoTeam(); draw(); play();
     };
 
-    // Odeslání: GitHub issue s kompaktním zápisem, workflow ho zapíše do data/akce.json
+    // Odeslání: na worker (s PINem) – na webu je to hned, do data/akce.json to v pozadí zapíše
+    // workflow „Uložit změny z webu“. Bez PINu nebo při chybě se dá použít původní GitHub issue.
     const send = async (list) => {
       const code = { dano: "d", nedano: "n", neni: "x", q: "q" };
       const lines = list.map((a) => [Number(a.t).toFixed(1), a.v || 0, code[a.stav] || "-", a.tym || "-", a.hrac || "-", a.body || "-", a.typ || "-", code[a.ai] || ({ nejiste: "q", kandidat: "k", nic: "z" })[a.ai] || "-", a.kos || "-"].join("_"));
       const body = `<!-- palubovka-akce -->\nZápas: ${g.id}\n\nAkce (čas_část_výsledek_tým_hráč_body_typ_ai_koš):\n${lines.join("\n")}\n`;
+      const api = (state.config.video_api || "").replace(/\/$/, ""), pin = localStorage.getItem("nahravani-pin") || "";
+      const btn = host.querySelector("#rv-send");
+      if (api && pin) {
+        if (btn) { btn.disabled = true; btn.textContent = "Ukládám…"; }
+        try {
+          const r = await fetch(api + "/api/akce", { method: "POST", headers: { "x-pin": pin, "content-type": "application/json" }, body: JSON.stringify({ zapas: g.id, body, akce: list }) });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok) throw new Error(j.chyba || `chyba ${r.status}`);
+          state.akce[g.id] = ziveEntry(state.akce[g.id], { akce: list.map((a) => ({ ...a })), cas: j.cas });
+          if (btn) { btn.textContent = "✓ Uloženo na web"; setTimeout(() => { btn.disabled = false; btn.textContent = "Uložit na web"; }, 2500); }
+          return;
+        } catch (e) {
+          if (btn) { btn.disabled = false; btn.textContent = "Uložit na web"; }
+          if (!confirm(`Uložení se nepovedlo (${e.message}). Zkusit to přes GitHub jako dřív?`)) return;
+        }
+      }
       const repo = state.config.github_repo || "";
       const title = `Akce: ${g.domaci.nazev} – ${g.hoste.nazev} (${fmtShort(g.datum)})`;
       let url = `https://github.com/${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
@@ -2268,6 +2285,87 @@
     return pageGames();
   }
 
+  // Akce uložené z webu, které ještě nejsou v data/akce.json (zápis do repozitáře chvíli trvá)
+  function ziveEntry(st, z) {
+    return { ...(st || {}), akce: z.akce, ulozeno: z.cas, upraveno: z.cas.slice(0, 10), potvrzeno: z.akce.every((a) => a.stav) };
+  }
+  async function nactiZive() {
+    const api = (state.config.video_api || "").replace(/\/$/, "");
+    if (!api) return;
+    try {
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 2000);
+      const zive = await fetch(api + "/zive/akce", { signal: ctl.signal, cache: "no-store" }).then((r) => r.json());
+      clearTimeout(t);
+      for (const [id, z] of Object.entries(zive || {})) {
+        const st = state.akce[id];
+        const novejsi = !st || (st.ulozeno ? z.cas > st.ulozeno : z.cas.slice(0, 10) >= (st.upraveno || ""));
+        if (novejsi && Array.isArray(z.akce)) state.akce[id] = ziveEntry(st, z);
+      }
+    } catch (_) { /* bez workeru se použije data/akce.json */ }
+  }
+
+  // „＋ Odkaz na YouTube“: s PINem se video přidá přes worker (bez GitHubu)
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="template=pridat-video.yml"]');
+    if (!a || !localStorage.getItem("nahravani-pin") || !state.config.video_api) return;
+    const m = /[?&]zapas=(\d+)/.exec(a.href);
+    if (!m) return;
+    e.preventDefault();
+    ytSheet(m[1]);
+  });
+  function ytSheet(id) {
+    const g = state.liga.zapasy.find((x) => x.id === id);
+    const has = ((state.videa[id] || {}).videa || []).length;
+    const box = document.createElement("div");
+    box.className = "b-sheet";
+    box.innerHTML = `<div class="b-sheet-bg" data-close></div><div class="b-sheet-in" role="dialog" aria-label="Přidat video z YouTube">
+      <div class="b-sheet-h"><div><b>＋ Video z YouTube</b><small class="muted">${g ? esc(`${g.domaci.nazev} – ${g.hoste.nazev} · ${fmtShort(g.datum)}`) : id}</small></div><button data-close aria-label="Zavřít">✕</button></div>
+      <form class="b-cal-list b-yt">
+        <label><b>Odkazy na YouTube</b><small class="muted">Každé video na řádek, za odkaz můžeš napsat název (např. „1. poločas“).</small>
+          <textarea name="videa" rows="3" required placeholder="https://youtu.be/xxxxxxxxxxx 1. poločas"></textarea></label>
+        <label><b>Časové značky</b> <small class="muted">nepovinné – „12:34 trojka – Novák“, u více videí „2/5:10 …“</small>
+          <textarea name="udalosti" rows="3"></textarea></label>
+        ${has ? `<label class="b-yt-r"><input type="checkbox" name="nahradit"> Nahradit videa, která už u zápasu jsou (${has})</label>` : ""}
+        <p class="b-yt-err" hidden></p>
+        <button class="btn primary" type="submit">Přidat video</button>
+      </form></div>`;
+    document.body.appendChild(box);
+    document.body.classList.add("b-noscroll");
+    const close = () => { box.remove(); document.body.classList.remove("b-noscroll"); document.removeEventListener("keydown", k); };
+    const k = (e) => { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", k);
+    box.querySelectorAll("[data-close]").forEach((x) => x.onclick = close);
+    const f = box.querySelector("form"), err = box.querySelector(".b-yt-err");
+    f.videa.focus();
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      const yt = /(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/;
+      const lines = f.videa.value.split("\n").map((l) => l.trim()).filter(Boolean);
+      const vids = lines.map((l) => { const m = yt.exec(l); return m && { youtube: `https://youtu.be/${m[1]}`, nazev: l.slice(m.index + m[0].length).replace(/^\S*/, "").trim() }; }).filter(Boolean);
+      if (!vids.length) { err.textContent = "Nenašel jsem žádný odkaz na YouTube."; err.hidden = false; return; }
+      const nahradit = f.nahradit && f.nahradit.checked;
+      const body = `### Zápas\n\n${id}\n\n### Videa\n\n${lines.join("\n")}\n\n### Časové značky (nepovinné)\n\n${f.udalosti.value.trim() || "_No response_"}\n\n### Když už u zápasu videa jsou\n\n${nahradit ? "Nahradit existující" : "Přidat k existujícím"}\n`;
+      const btn = f.querySelector("button[type=submit]");
+      btn.disabled = true; btn.textContent = "Ukládám…"; err.hidden = true;
+      try {
+        const api = state.config.video_api.replace(/\/$/, "");
+        const r = await fetch(api + "/api/video", { method: "POST", headers: { "x-pin": localStorage.getItem("nahravani-pin"), "content-type": "application/json" }, body: JSON.stringify({ zapas: id, body }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.chyba || `chyba ${r.status}`);
+        // hned ukázat na webu; časové značky a trvalý zápis doplní workflow do pár minut
+        const en = nahradit ? { videa: [], udalosti: [] } : { videa: [], udalosti: [], ...(state.videa[id] || {}) };
+        const known = new Set(en.videa.map((v) => v.youtube));
+        en.videa = [...en.videa, ...vids.filter((v) => !known.has(v.youtube)).map((v, i) => ({ ...v, nazev: v.nazev || `Část ${en.videa.length + i + 1}` }))];
+        state.videa[id] = en;
+        close();
+        route();
+      } catch (e2) {
+        err.textContent = "Nepovedlo se: " + e2.message; err.hidden = false;
+        btn.disabled = false; btn.textContent = "Přidat video";
+      }
+    };
+  }
+
   async function init() {
     try {
       const [liga, videa, config, akce] = await Promise.all([
@@ -2277,6 +2375,7 @@
         getJSON("data/akce.json").catch(() => ({})),
       ]);
       state.liga = liga; state.videa = videa; state.config = config; state.akce = akce;
+      await nactiZive();
       const appName = config.aplikace || liga.nazev;
       const ln = document.getElementById("liga-nazev"), ls = document.getElementById("liga-sezona");
       if (ln) ln.textContent = appName;

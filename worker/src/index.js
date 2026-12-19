@@ -17,6 +17,9 @@
 //   POST /api/misto               {velikost} -> vejde se nové video?
 //   POST /api/sync                spustí stažení dat z ČBF (tlačítko na webu)
 //   POST /push/prihlasit|odhlasit odběr upozornění do telefonu (viz dole)
+//   POST /api/akce                {zapas, body, akce} -> uloží potvrzené akce (na webu hned)
+//   POST /api/video               {zapas, body} -> přidá odkazy na YouTube
+//   GET  /zive/akce               akce uložené z webu za poslední týden (web je bere místo starších)
 
 const KUS = 50 * 1024 * 1024; // velikost kousku – musí sedět s webem
 
@@ -29,6 +32,7 @@ export default {
       if (url.pathname.startsWith("/v/") && (req.method === "GET" || req.method === "HEAD")) return await serve(req, env, url);
       if (url.pathname === "/fronta" && req.method === "GET") return json(await fronta(env), 200, cors);
       if (url.pathname === "/stav" && req.method === "GET") return json(await misto(env, 0), 200, cors);
+      if (url.pathname === "/zive/akce" && req.method === "GET") return json(await ziveAkce(env), 200, { ...cors, "cache-control": "no-store" });
       if (url.pathname.startsWith("/push/") && req.method === "POST") return json(await pushApi(req, env, url), 200, cors);
       if (!url.pathname.startsWith("/api/")) return new Response("Palubovka video", { headers: cors });
       if (!okPin(req, env)) return json({ chyba: "Špatný PIN" }, 401, cors);
@@ -128,6 +132,7 @@ async function api(req, env, url) {
     if (!r.ok) throw chyba(`GitHub odmítl spuštění (${r.status})`, 502);
     return { ok: true, sledovat };
   }
+  if (p === "/api/akce" || p === "/api/video") return await zWebu(req, env, p === "/api/akce" ? "akce" : "video");
   throw chyba("Neznámá adresa", 404);
 }
 
@@ -353,4 +358,43 @@ async function poslat(env, sub, zprava) {
     headers: { authorization: await vapid(env, sub.endpoint), ttl: "86400", urgency: "normal", "content-encoding": "aes128gcm", "content-type": "application/octet-stream" },
     body,
   });
+}
+
+// ---------------------------------------------------------------------------
+// Ukládání z webu bez GitHubu: změna jde do R2 (zive/fronta/), na webu je vidět hned
+// (akce přes GET /zive/akce) a workflow „Uložit změny z webu“ ji v pozadí zapíše do repozitáře.
+async function zWebu(req, env, druh) {
+  const b = await req.json();
+  const zapas = cislo(b.zapas);
+  const body = String(b.body || "");
+  if (!body || body.length > 300000) throw chyba("Prázdný nebo příliš dlouhý zápis", 400);
+  const cas = new Date().toISOString();
+  await env.VIDEA.put(`zive/fronta/${cas.replace(/[:.]/g, "-")}-${druh}-${zapas}.json`, JSON.stringify({ druh, zapas, body, cas }));
+  if (druh === "akce") {
+    if (!Array.isArray(b.akce) || b.akce.length > 2000) throw chyba("Špatný seznam akcí", 400);
+    await env.VIDEA.put(`zive/akce/${zapas}.json`, JSON.stringify({ akce: b.akce, cas }));
+  }
+  let hned = false;
+  if (env.GH_TOKEN) {
+    const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/dispatches`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${env.GH_TOKEN}`, accept: "application/vnd.github+json", "user-agent": "palubovka-video" },
+      body: JSON.stringify({ event_type: "ulozit-web", client_payload: { druh, zapas } }),
+    });
+    hned = r.ok;
+  }
+  return { ok: true, cas, hned };
+}
+
+async function ziveAkce(env) {
+  const od = new Date(Date.now() - 7 * 864e5).toISOString(), out = {};
+  const l = await env.VIDEA.list({ prefix: "zive/akce/" });
+  for (const o of l.objects) {
+    const x = await env.VIDEA.get(o.key);
+    if (!x) continue;
+    const j = await x.json();
+    if (j.cas >= od) out[o.key.slice(10, -5)] = j;
+    else await env.VIDEA.delete(o.key);
+  }
+  return out;
 }
