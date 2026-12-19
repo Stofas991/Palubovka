@@ -1656,6 +1656,83 @@
     </section>`;
   }
 
+  // Odběr rozpisu do kalendáře v telefonu (soubor data/kalendar/<tým>.ics generuje synchronizace s ČBF)
+  function calSheet(team) {
+    const t = state.liga.tabulka.find((x) => x.id === team) || { nazev: teamName(team) };
+    const https = new URL(`${ROOT}data/kalendar/${team}.ics`, location.href).href;
+    const webcal = https.replace(/^https?:/, "webcal:");
+    const ua = navigator.userAgent, ios = /iPhone|iPad|iPod|Macintosh/.test(ua), android = /Android/.test(ua);
+    const opt = (href, title, sub, primary) => `<a class="b-cal-o ${primary ? "on" : ""}" href="${href}" target="_blank" rel="noopener"><b>${title}</b><small class="muted">${sub}</small></a>`;
+    const box = document.createElement("div");
+    box.className = "b-sheet";
+    box.innerHTML = `<div class="b-sheet-bg" data-close></div><div class="b-sheet-in" role="dialog" aria-label="Zápasy do kalendáře">
+      <div class="b-sheet-h"><div><b>📅 Zápasy do kalendáře</b><small class="muted">${esc(t.nazev)} · všechny zápasy sezóny</small></div><button data-close aria-label="Zavřít">✕</button></div>
+      <div class="b-cal-list">
+        ${opt(webcal, "iPhone, iPad, Mac", "otevře Kalendář a nabídne odběr", ios)}
+        ${opt(`https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal)}`, "Google Kalendář", "Android i počítač – přidá se k tvému Google účtu", android)}
+        ${opt(`https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(https)}&name=${encodeURIComponent(t.nazev + " – zápasy")}`, "Outlook", "Outlook.com / Microsoft 365", false)}
+        <button class="b-cal-o" data-copy><b>Kopírovat odkaz</b><small class="muted">pro jinou aplikaci kalendáře</small></button>
+        <p class="muted small b-cal-note">Zápasy se v kalendáři aktualizují samy – nový čas, změna haly i výsledek po zápase. Odběr jde kdykoli zrušit v nastavení kalendáře.</p>
+      </div></div>`;
+    document.body.appendChild(box);
+    document.body.classList.add("b-noscroll");
+    const close = () => { box.remove(); document.body.classList.remove("b-noscroll"); document.removeEventListener("keydown", esc1); };
+    const esc1 = (e) => { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", esc1);
+    box.querySelectorAll("[data-close]").forEach((x) => x.onclick = close);
+    const cp = box.querySelector("[data-copy]");
+    cp.onclick = async () => {
+      try { await navigator.clipboard.writeText(https); cp.querySelector("b").textContent = "✓ Odkaz zkopírován"; }
+      catch (_) { prompt("Zkopíruj odkaz:", https); }
+    };
+  }
+
+  // „Soupeř pod lupou“: forma, útok/obrana s pořadím v lize, nejlepší střelci a minulý vzájemný zápas.
+  // Střelci se doplní, až se načtou statistiky hráčů (data/hraci.json).
+  function scoutCard(g, team) {
+    const opp = oppOf(g, team), ot = state.liga.tabulka.find((t) => t.id === opp.id);
+    const o = teamSplit(opp.id);
+    const all = state.liga.tabulka.map((t) => ({ id: t.id, o: teamSplit(t.id) })).filter((x) => x.o.z);
+    const rank = (f, asc) => all.slice().sort((a, b) => (asc ? f(a.o) - f(b.o) : f(b.o) - f(a.o))).findIndex((x) => x.id === opp.id) + 1;
+    const off = (x) => x.dal / x.z, def = (x) => x.dostal / x.z;
+    const prev = h2h(g.domaci.id, g.hoste.id).filter((x) => x.skore && x.id !== g.id).pop();
+    const tile = (v, l, sub) => `<div class="b-ss"><b>${v}</b><span>${l}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
+    let prevTxt = "";
+    if (prev) {
+      const my = prev.domaci.id === team ? prev.skore[0] : prev.skore[1], their = prev.domaci.id === team ? prev.skore[1] : prev.skore[0];
+      prevTxt = `<a class="b-ss-rec" href="#/zapas/${prev.id}"><span>Minule ${fmtShort(prev.datum)}</span><b class="${my > their ? "v" : "p"}">${my}:${their}</b><small class="muted" data-scout-prev>${my > their ? "vyhráli jsme" : "prohráli jsme"}</small></a>`;
+    }
+    const html = `<section class="card pad b-scout" data-scout="${g.id}">
+      <div class="b-cardh"><span>Soupeř pod lupou</span><a href="#/tym/${opp.id}">Profil týmu ›</a></div>
+      <a class="b-sc-head" href="#/tym/${opp.id}">${crest(opp, 40)}<span class="b-sc-n"><b>${esc(opp.nazev)}</b><small class="muted">${[ot ? `${ot.poradi}. místo · ${ot.v}–${ot.p}` : "", o.z ? `doma ${o.doma[0]}–${o.doma[1]}, venku ${o.venku[0]}–${o.venku[1]}` : ""].filter(Boolean).join(" · ")}</small></span>${formBadges(opp.id).replace(/<a /g, "<span ").replace(/<\/a>/g, "</span>")}</a>
+      ${o.z ? `<div class="b-ss-grid">
+        ${tile(num(off(o)), "dávají na zápas", `${rank(off)}. útok ligy`)}
+        ${tile(num(def(o)), "dostávají", `${rank(def, true)}. obrana ligy`)}
+        ${(() => { const d = (o.dal - o.dostal) / o.z; return `<div class="b-ss ${d >= 0 ? "v" : "p"}"><b>${d > 0 ? "+" : ""}${num(d)}</b><span>rozdíl na zápas</span></div>`; })()}
+      </div>` : ""}
+      <div class="b-sc-pl" data-scout-pl></div>
+      ${prevTxt}
+    </section>`;
+    stats().then((st) => {
+      const el = document.querySelector(`[data-scout="${g.id}"]`);
+      if (!st || !el) return;
+      const ps = st.players.filter((p) => p.tym === opp.id && p.z >= 2);
+      const top = ps.slice().sort((a, b) => b.avg - a.avg).slice(0, 3);
+      const tri = ps.filter((p) => !top.includes(p) && p.tri / p.z >= 1).sort((a, b) => b.tri / b.z - a.tri / a.z)[0];
+      const rows = top.map((p) => [p, `${num(p.avg)} b/z`, p.tri / p.z >= 1 ? `${num(p.tri / p.z)} trojky na zápas` : p.thPct != null && p.tvp >= 8 ? `TH ${pct(p.thPct)}` : `${p.z} zápasů`]);
+      if (tri) rows.push([tri, `${num(tri.tri / tri.z)} 3b/z`, "trojkař"]);
+      const pl = el.querySelector("[data-scout-pl]");
+      if (pl && rows.length) pl.innerHTML = `<p class="muted small b-sc-t">Na koho si dát pozor</p>` + rows.map(([p, v, k]) =>
+        `<a class="b-leadrow" href="#/hrac/${encodeURIComponent(p.id)}"><span class="muted">${esc(p.cislo || "")}</span><span><b>${esc(p.jmeno)}</b><small class="muted">${esc(k)}</small></span><strong>${v}</strong></a>`).join("");
+      if (prev) {
+        const best = st.rows.filter((r) => r.g.id === prev.id && r.tym === opp.id).sort((a, b) => b.body - a.body)[0];
+        const pe = el.querySelector("[data-scout-prev]");
+        if (best && pe) pe.textContent += ` · nejvíc nám dal ${(st.byPid.get(best.pid) || {}).jmeno || ""} (${best.body})`;
+      }
+    });
+    return html;
+  }
+
   // karta odehraného zápasu: loga po stranách, skóre uprostřed, vítěz zvýrazněný, tlačítko na video/detail
   function resultCardBeta(last, team, label) {
     const r = resultFor(last, team);
@@ -1688,7 +1765,7 @@
     const tt = state.liga.tabulka.find((t) => t.id === team);
     const next = team ? upcoming[0] : null, last = team ? played[0] : null;
 
-    let main = "";
+    let main = "", scoutNext = "";
     if (next) {
       const home = next.domaci.id === team, opp = home ? next.hoste : next.domaci;
       const ot = state.liga.tabulka.find((t) => t.id === opp.id);
@@ -1709,15 +1786,18 @@
         ${place ? `<a class="b-nx-place" href="${mapUrl}" target="_blank" rel="noopener">📍 ${esc(place)}</a>` : ""}
         <div class="b-nx-foot muted small">${[home ? "doma" : "venku", ot ? `soupeř je ${ot.poradi}. v tabulce` : "", prevTxt].filter(Boolean).join(" · ")}</div>
       </section>`;
+      if (!isOther) scoutNext = scoutCard(next, team);
     }
     if (last) {
       main += resultCardBeta(last, team, "Poslední zápas");
     }
+    main += scoutNext;
     const list = tab === "program" ? upcoming : played;
     main += `<div class="seg b-seg" role="tablist">
         <button data-tab="vysledky" class="${tab === "vysledky" ? "on" : ""}">Výsledky</button>
         <button data-tab="program" class="${tab === "program" ? "on" : ""}">Program${upcoming.length ? ` (${upcoming.length})` : ""}</button></div>
       <div class="card b-list">${list.length ? list.map((g, i) => (i === 4 ? `<div class="b-more" hidden>` : "") + bRow(g, team)).join("") + (list.length > 4 ? `</div><button class="b-full" data-more>Zobrazit vše (${list.length}) ▾</button>` : "") : `<p class="empty">${tab === "program" ? "Žádné nadcházející zápasy." : "Zatím žádné výsledky."}</p>`}</div>
+      ${team ? `<button class="b-cal" data-cal>📅 ${isOther ? "Zápasy týmu" : "Naše zápasy"} do kalendáře v telefonu</button>` : ""}
       ${tab === "program" && pending.length ? `<h2 class="section">Čeká na výsledek / odloženo</h2><div class="card b-list">${pending.map((g) => bRow(g, team)).join("")}</div>` : ""}
       ${team ? seasonCard(team) : ""}
 `;
@@ -1735,6 +1815,7 @@
     const sm = document.getElementById("setmine");
     if (sm) sm.onclick = () => { localStorage.setItem(LS_TEAM, myTeam() === team ? "" : team); brandBeta(); again(); };
     app.querySelectorAll(".b-seg button").forEach((b) => b.onclick = () => { localStorage.setItem(LS_TAB, b.dataset.tab); again(); });
+    const cb = app.querySelector("[data-cal]"); if (cb) cb.onclick = () => calSheet(team);
     const mb = app.querySelector("[data-more]");
     if (mb) mb.onclick = () => {
       const box = app.querySelector(".b-more"), open = box.hidden;
@@ -1811,7 +1892,7 @@
         ${v ? `<div class="b-cards2">
           <button class="card b-vidcard" data-go="video"><span class="b-play">▶</span><span><b>Přehrát video</b><small class="muted">celý zápas${v.videa.length > 1 ? ` · ${v.videa.length} části` : ""}</small></span></button>
           ${nShots ? `<button class="card b-vidcard" data-go="video"><span class="b-num2">${nShots}</span><span><b>Střely z videa</b><small class="muted">sestřihy podle hráče, dané i nedané</small></span></button>` : ""}</div>` : ""}
-        ${g.skore ? `<div id="b-top"></div>` : preview(g)}
+        ${g.skore ? `<div id="b-top"></div>` : [g.domaci.id, g.hoste.id].includes(myTeam()) ? scoutCard(g, myTeam()) : preview(g)}
         ${g.skore ? progressChart(g) : ""}
         <div class="links">
           <a class="btn" href="https://cz.basketball/zapas/${id}" target="_blank" rel="noopener">Zápis na cz.basketball</a>

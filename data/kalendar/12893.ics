@@ -1,0 +1,270 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//palubovka.cz//rozpis//CS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Basket Kohouti A – zápasy
+X-WR-TIMEZONE:Europe/Prague
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Prague
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:zapas-553747@palubovka.cz
+DTSTAMP:20260922T000000Z
+DTSTART;TZID=Europe/Prague:20260922T201500
+DTEND;TZID=Europe/Prague:20260922T221500
+SUMMARY:🏀 VSK VETUNI – Basket Kohouti A (55:61)
+DESCRIPTION:1. Brněnská liga\, 1. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553747
+URL:https://palubovka.cz/#/zapas/553747
+LOCATION:Hala VFU Brno\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553754@palubovka.cz
+DTSTAMP:20260930T000000Z
+DTSTART;TZID=Europe/Prague:20260930T201500
+DTEND;TZID=Europe/Prague:20260930T221500
+SUMMARY:🏀 Basket Kohouti A – Slezi Basket (38:79)
+DESCRIPTION:1. Brněnská liga\, 2. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553754
+URL:https://palubovka.cz/#/zapas/553754
+LOCATION:Sportovní hala Sokola Šlapanice\, Šlapanice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553760@palubovka.cz
+DTSTAMP:20261008T000000Z
+DTSTART;TZID=Europe/Prague:20261008T194500
+DTEND;TZID=Europe/Prague:20261008T214500
+SUMMARY:🏀 VSK VUT Brno – Basket Kohouti A (72:59)
+DESCRIPTION:1. Brněnská liga\, 3. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553760
+URL:https://palubovka.cz/#/zapas/553760
+LOCATION:Tělocvična Purkyňova 2\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553765@palubovka.cz
+DTSTAMP:20261014T000000Z
+DTSTART;TZID=Europe/Prague:20261014T201500
+DTEND;TZID=Europe/Prague:20261014T221500
+SUMMARY:🏀 Basket Kohouti A – VSK Mendelu Brno (62:95)
+DESCRIPTION:1. Brněnská liga\, 4. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553765
+URL:https://palubovka.cz/#/zapas/553765
+LOCATION:Sportovní hala Sokola Šlapanice\, Šlapanice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553776@palubovka.cz
+DTSTAMP:20261026T000000Z
+DTSTART;TZID=Europe/Prague:20261026T193000
+DTEND;TZID=Europe/Prague:20261026T213000
+SUMMARY:🏀 Sokol Židlochovice – Basket Kohouti A (65:52)
+DESCRIPTION:1. Brněnská liga\, 6. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553776
+URL:https://palubovka.cz/#/zapas/553776
+LOCATION:Sokolovna Židlochovice\, Židlochovice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553773@palubovka.cz
+DTSTAMP:20261105T000000Z
+DTSTART;TZID=Europe/Prague:20261105T201500
+DTEND;TZID=Europe/Prague:20261105T221500
+SUMMARY:🏀 SK Žabovřesky C – Basket Kohouti A (45:36)
+DESCRIPTION:1. Brněnská liga\, 5. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553773
+URL:https://palubovka.cz/#/zapas/553773
+LOCATION:SH Rosnička Brno\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553786@palubovka.cz
+DTSTAMP:20261110T000000Z
+DTSTART;TZID=Europe/Prague:20261110T191500
+DTEND;TZID=Europe/Prague:20261110T211500
+SUMMARY:🏀 Basket Bílovice – Basket Kohouti A (68:55)
+DESCRIPTION:1. Brněnská liga\, 7. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553786
+URL:https://palubovka.cz/#/zapas/553786
+LOCATION:Základní škola\, Bílovice nad Svitavou
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553787@palubovka.cz
+DTSTAMP:20261116T000000Z
+DTSTART;TZID=Europe/Prague:20261116T191500
+DTEND;TZID=Europe/Prague:20261116T211500
+SUMMARY:🏀 TESLA Brno A – Basket Kohouti A (76:47)
+DESCRIPTION:1. Brněnská liga\, 8. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553787
+URL:https://palubovka.cz/#/zapas/553787
+LOCATION:SH Tesla Brno\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553798@palubovka.cz
+DTSTAMP:20261125T000000Z
+DTSTART;TZID=Europe/Prague:20261125T201500
+DTEND;TZID=Europe/Prague:20261125T221500
+SUMMARY:🏀 Basket Kohouti A – SK Renocar Podolí (73:78)
+DESCRIPTION:1. Brněnská liga\, 9. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553798
+URL:https://palubovka.cz/#/zapas/553798
+LOCATION:Sportovní hala Sokola Šlapanice\, Šlapanice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553800@palubovka.cz
+DTSTAMP:20261202T000000Z
+DTSTART;TZID=Europe/Prague:20261202T201500
+DTEND;TZID=Europe/Prague:20261202T221500
+SUMMARY:🏀 Basket Kohouti A – Slovan Černá Pole B (39:92)
+DESCRIPTION:1. Brněnská liga\, 10. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553800
+URL:https://palubovka.cz/#/zapas/553800
+LOCATION:Sportovní hala Sokola Šlapanice\, Šlapanice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553809@palubovka.cz
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Europe/Prague:20261211T194000
+DTEND;TZID=Europe/Prague:20261211T214000
+SUMMARY:🏀 VSK Univerzita Brno – Basket Kohouti A (97:56)
+DESCRIPTION:1. Brněnská liga\, 11. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553809
+URL:https://palubovka.cz/#/zapas/553809
+LOCATION:Hala Pod Hradem\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553813@palubovka.cz
+DTSTAMP:20270106T000000Z
+DTSTART;TZID=Europe/Prague:20270106T201500
+DTEND;TZID=Europe/Prague:20270106T221500
+SUMMARY:🏀 Basket Kohouti A – VSK VETUNI
+DESCRIPTION:1. Brněnská liga\, 12. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553813
+URL:https://palubovka.cz/#/zapas/553813
+LOCATION:Sportovní hala Sokola Šlapanice\, Šlapanice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553820@palubovka.cz
+DTSTAMP:20270111T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:🏀 Slezi Basket – Basket Kohouti A
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 13. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55382
+ 0
+URL:https://palubovka.cz/#/zapas/553820
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553826@palubovka.cz
+DTSTAMP:20270120T000000Z
+DTSTART;TZID=Europe/Prague:20270120T201500
+DTEND;TZID=Europe/Prague:20270120T221500
+SUMMARY:🏀 Basket Kohouti A – VSK VUT Brno
+DESCRIPTION:1. Brněnská liga\, 14. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553826
+URL:https://palubovka.cz/#/zapas/553826
+LOCATION:Sportovní hala Sokola Šlapanice\, Šlapanice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553831@palubovka.cz
+DTSTAMP:20270125T000000Z
+DTSTART;TZID=Europe/Prague:20270125T202000
+DTEND;TZID=Europe/Prague:20270125T222000
+SUMMARY:🏀 VSK Mendelu Brno – Basket Kohouti A
+DESCRIPTION:1. Brněnská liga\, 15. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553831
+URL:https://palubovka.cz/#/zapas/553831
+LOCATION:SH ZŠ Čejkovická\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553839@palubovka.cz
+DTSTAMP:20270203T000000Z
+DTSTART;TZID=Europe/Prague:20270203T201500
+DTEND;TZID=Europe/Prague:20270203T221500
+SUMMARY:🏀 Basket Kohouti A – SK Žabovřesky C
+DESCRIPTION:1. Brněnská liga\, 16. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553839
+URL:https://palubovka.cz/#/zapas/553839
+LOCATION:Sportovní hala Sokola Šlapanice\, Šlapanice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553842@palubovka.cz
+DTSTAMP:20270210T000000Z
+DTSTART;TZID=Europe/Prague:20270210T201500
+DTEND;TZID=Europe/Prague:20270210T221500
+SUMMARY:🏀 Basket Kohouti A – Sokol Židlochovice
+DESCRIPTION:1. Brněnská liga\, 17. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553842
+URL:https://palubovka.cz/#/zapas/553842
+LOCATION:Sportovní hala Sokola Šlapanice\, Šlapanice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553852@palubovka.cz
+DTSTAMP:20270217T000000Z
+DTSTART;TZID=Europe/Prague:20270217T201500
+DTEND;TZID=Europe/Prague:20270217T221500
+SUMMARY:🏀 Basket Kohouti A – Basket Bílovice
+DESCRIPTION:1. Brněnská liga\, 18. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553852
+URL:https://palubovka.cz/#/zapas/553852
+LOCATION:Sportovní hala Sokola Šlapanice\, Šlapanice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553853@palubovka.cz
+DTSTAMP:20270224T000000Z
+DTSTART;TZID=Europe/Prague:20270224T201500
+DTEND;TZID=Europe/Prague:20270224T221500
+SUMMARY:🏀 Basket Kohouti A – TESLA Brno A
+DESCRIPTION:1. Brněnská liga\, 19. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553853
+URL:https://palubovka.cz/#/zapas/553853
+LOCATION:Sportovní hala Sokola Šlapanice\, Šlapanice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553864@palubovka.cz
+DTSTAMP:20270308T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:🏀 SK Renocar Podolí – Basket Kohouti A
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 20. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55386
+ 4
+URL:https://palubovka.cz/#/zapas/553864
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553866@palubovka.cz
+DTSTAMP:20270315T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:🏀 Slovan Černá Pole B – Basket Kohouti A
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 21. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55386
+ 6
+URL:https://palubovka.cz/#/zapas/553866
+LOCATION:Hala Univerzity Obrany\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553875@palubovka.cz
+DTSTAMP:20270322T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:🏀 Basket Kohouti A – VSK Univerzita Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 22. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55387
+ 5
+URL:https://palubovka.cz/#/zapas/553875
+END:VEVENT
+END:VCALENDAR

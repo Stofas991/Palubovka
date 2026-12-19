@@ -1,0 +1,269 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//palubovka.cz//rozpis//CS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Slezi Basket – zápasy
+X-WR-TIMEZONE:Europe/Prague
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Prague
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:zapas-553748@palubovka.cz
+DTSTAMP:20260921T000000Z
+DTSTART;TZID=Europe/Prague:20260921T194700
+DTEND;TZID=Europe/Prague:20260921T214700
+SUMMARY:🏀 Slezi Basket – Basket Bílovice (84:37)
+DESCRIPTION:1. Brněnská liga\, 1. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553748
+URL:https://palubovka.cz/#/zapas/553748
+LOCATION:ZŠ Arménská\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553754@palubovka.cz
+DTSTAMP:20260930T000000Z
+DTSTART;TZID=Europe/Prague:20260930T201500
+DTEND;TZID=Europe/Prague:20260930T221500
+SUMMARY:🏀 Basket Kohouti A – Slezi Basket (38:79)
+DESCRIPTION:1. Brněnská liga\, 2. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553754
+URL:https://palubovka.cz/#/zapas/553754
+LOCATION:Sportovní hala Sokola Šlapanice\, Šlapanice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553759@palubovka.cz
+DTSTAMP:20261005T000000Z
+DTSTART;TZID=Europe/Prague:20261005T194400
+DTEND;TZID=Europe/Prague:20261005T214400
+SUMMARY:🏀 Slezi Basket – SK Renocar Podolí (73:77)
+DESCRIPTION:1. Brněnská liga\, 3. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553759
+URL:https://palubovka.cz/#/zapas/553759
+LOCATION:ZŠ Arménská\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553767@palubovka.cz
+DTSTAMP:20261012T000000Z
+DTSTART;TZID=Europe/Prague:20261012T194500
+DTEND;TZID=Europe/Prague:20261012T214500
+SUMMARY:🏀 Slovan Černá Pole B – Slezi Basket (70:59)
+DESCRIPTION:1. Brněnská liga\, 4. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553767
+URL:https://palubovka.cz/#/zapas/553767
+LOCATION:Hala Univerzity Obrany\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553770@palubovka.cz
+DTSTAMP:20261023T000000Z
+DTSTART;TZID=Europe/Prague:20261023T194000
+DTEND;TZID=Europe/Prague:20261023T214000
+SUMMARY:🏀 VSK Univerzita Brno – Slezi Basket (74:58)
+DESCRIPTION:1. Brněnská liga\, 5. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553770
+URL:https://palubovka.cz/#/zapas/553770
+LOCATION:Hala Pod Hradem\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553780@palubovka.cz
+DTSTAMP:20261027T000000Z
+DTSTART;TZID=Europe/Prague:20261027T201500
+DTEND;TZID=Europe/Prague:20261027T221500
+SUMMARY:🏀 VSK VETUNI – Slezi Basket (44:65)
+DESCRIPTION:1. Brněnská liga\, 6. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553780
+URL:https://palubovka.cz/#/zapas/553780
+LOCATION:Hala VFU Brno\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553781@palubovka.cz
+DTSTAMP:20261109T000000Z
+DTSTART;TZID=Europe/Prague:20261109T194800
+DTEND;TZID=Europe/Prague:20261109T214800
+SUMMARY:🏀 Slezi Basket – TESLA Brno A (85:87)
+DESCRIPTION:1. Brněnská liga\, 7. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553781
+URL:https://palubovka.cz/#/zapas/553781
+LOCATION:ZŠ Arménská\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553792@palubovka.cz
+DTSTAMP:20261119T000000Z
+DTSTART;TZID=Europe/Prague:20261119T191900
+DTEND;TZID=Europe/Prague:20261119T211900
+SUMMARY:🏀 Slezi Basket – VSK VUT Brno (89:75)
+DESCRIPTION:1. Brněnská liga\, 8. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553792
+URL:https://palubovka.cz/#/zapas/553792
+LOCATION:ZŠ Arménská\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553794@palubovka.cz
+DTSTAMP:20261123T000000Z
+DTSTART;TZID=Europe/Prague:20261123T202000
+DTEND;TZID=Europe/Prague:20261123T222000
+SUMMARY:🏀 VSK Mendelu Brno – Slezi Basket (82:71)
+DESCRIPTION:1. Brněnská liga\, 9. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553794
+URL:https://palubovka.cz/#/zapas/553794
+LOCATION:SH ZŠ Čejkovická\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553803@palubovka.cz
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Prague:20261130T194800
+DTEND;TZID=Europe/Prague:20261130T214800
+SUMMARY:🏀 Slezi Basket – SK Žabovřesky C (113:79)
+DESCRIPTION:1. Brněnská liga\, 10. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553803
+URL:https://palubovka.cz/#/zapas/553803
+LOCATION:ZŠ Arménská\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553807@palubovka.cz
+DTSTAMP:20261209T000000Z
+DTSTART;TZID=Europe/Prague:20261209T194500
+DTEND;TZID=Europe/Prague:20261209T214500
+SUMMARY:🏀 Sokol Židlochovice – Slezi Basket (80:60)
+DESCRIPTION:1. Brněnská liga\, 11. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553807
+URL:https://palubovka.cz/#/zapas/553807
+LOCATION:Sokolovna Židlochovice\, Židlochovice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553814@palubovka.cz
+DTSTAMP:20270105T000000Z
+DTSTART;TZID=Europe/Prague:20270105T191500
+DTEND;TZID=Europe/Prague:20270105T211500
+SUMMARY:🏀 Basket Bílovice – Slezi Basket
+DESCRIPTION:1. Brněnská liga\, 12. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553814
+URL:https://palubovka.cz/#/zapas/553814
+LOCATION:Základní škola\, Bílovice nad Svitavou
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553820@palubovka.cz
+DTSTAMP:20270111T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:🏀 Slezi Basket – Basket Kohouti A
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 13. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55382
+ 0
+URL:https://palubovka.cz/#/zapas/553820
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553825@palubovka.cz
+DTSTAMP:20270118T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:🏀 SK Renocar Podolí – Slezi Basket
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 14. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55382
+ 5
+URL:https://palubovka.cz/#/zapas/553825
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553833@palubovka.cz
+DTSTAMP:20270125T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:🏀 Slezi Basket – Slovan Černá Pole B
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 15. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55383
+ 3
+URL:https://palubovka.cz/#/zapas/553833
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553836@palubovka.cz
+DTSTAMP:20270201T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:🏀 Slezi Basket – VSK Univerzita Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 16. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55383
+ 6
+URL:https://palubovka.cz/#/zapas/553836
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553846@palubovka.cz
+DTSTAMP:20270208T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:🏀 Slezi Basket – VSK VETUNI
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 17. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55384
+ 6
+URL:https://palubovka.cz/#/zapas/553846
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553847@palubovka.cz
+DTSTAMP:20270215T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:🏀 TESLA Brno A – Slezi Basket
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 18. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55384
+ 7
+URL:https://palubovka.cz/#/zapas/553847
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553858@palubovka.cz
+DTSTAMP:20270225T000000Z
+DTSTART;TZID=Europe/Prague:20270225T194500
+DTEND;TZID=Europe/Prague:20270225T214500
+SUMMARY:🏀 VSK VUT Brno – Slezi Basket
+DESCRIPTION:1. Brněnská liga\, 19. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553858
+URL:https://palubovka.cz/#/zapas/553858
+LOCATION:Tělocvična Purkyňova 2\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553860@palubovka.cz
+DTSTAMP:20270308T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:🏀 Slezi Basket – VSK Mendelu Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 20. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55386
+ 0
+URL:https://palubovka.cz/#/zapas/553860
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553869@palubovka.cz
+DTSTAMP:20270315T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:🏀 SK Žabovřesky C – Slezi Basket
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 21. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55386
+ 9
+URL:https://palubovka.cz/#/zapas/553869
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553873@palubovka.cz
+DTSTAMP:20270322T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:🏀 Slezi Basket – Sokol Židlochovice
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 22. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55387
+ 3
+URL:https://palubovka.cz/#/zapas/553873
+END:VEVENT
+END:VCALENDAR

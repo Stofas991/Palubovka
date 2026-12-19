@@ -1,0 +1,269 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//palubovka.cz//rozpis//CS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:VSK Mendelu Brno – zápasy
+X-WR-TIMEZONE:Europe/Prague
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Prague
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:zapas-553750@palubovka.cz
+DTSTAMP:20260921T000000Z
+DTSTART;TZID=Europe/Prague:20260921T202000
+DTEND;TZID=Europe/Prague:20260921T222000
+SUMMARY:🏀 VSK Mendelu Brno – SK Žabovřesky C (88:35)
+DESCRIPTION:1. Brněnská liga\, 1. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553750
+URL:https://palubovka.cz/#/zapas/553750
+LOCATION:SH ZŠ Čejkovická\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553752@palubovka.cz
+DTSTAMP:20260930T000000Z
+DTSTART;TZID=Europe/Prague:20260930T194500
+DTEND;TZID=Europe/Prague:20260930T214500
+SUMMARY:🏀 Sokol Židlochovice – VSK Mendelu Brno (68:73)
+DESCRIPTION:1. Brněnská liga\, 2. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553752
+URL:https://palubovka.cz/#/zapas/553752
+LOCATION:Sokolovna Židlochovice\, Židlochovice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553761@palubovka.cz
+DTSTAMP:20261005T000000Z
+DTSTART;TZID=Europe/Prague:20261005T202000
+DTEND;TZID=Europe/Prague:20261005T222000
+SUMMARY:🏀 VSK Mendelu Brno – Basket Bílovice (73:49)
+DESCRIPTION:1. Brněnská liga\, 3. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553761
+URL:https://palubovka.cz/#/zapas/553761
+LOCATION:SH ZŠ Čejkovická\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553765@palubovka.cz
+DTSTAMP:20261014T000000Z
+DTSTART;TZID=Europe/Prague:20261014T201500
+DTEND;TZID=Europe/Prague:20261014T221500
+SUMMARY:🏀 Basket Kohouti A – VSK Mendelu Brno (62:95)
+DESCRIPTION:1. Brněnská liga\, 4. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553765
+URL:https://palubovka.cz/#/zapas/553765
+LOCATION:Sportovní hala Sokola Šlapanice\, Šlapanice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553772@palubovka.cz
+DTSTAMP:20261019T000000Z
+DTSTART;TZID=Europe/Prague:20261019T202000
+DTEND;TZID=Europe/Prague:20261019T222000
+SUMMARY:🏀 VSK Mendelu Brno – SK Renocar Podolí (64:51)
+DESCRIPTION:1. Brněnská liga\, 5. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553772
+URL:https://palubovka.cz/#/zapas/553772
+LOCATION:SH ZŠ Čejkovická\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553778@palubovka.cz
+DTSTAMP:20261026T000000Z
+DTSTART;TZID=Europe/Prague:20261026T194500
+DTEND;TZID=Europe/Prague:20261026T214500
+SUMMARY:🏀 Slovan Černá Pole B – VSK Mendelu Brno (53:79)
+DESCRIPTION:1. Brněnská liga\, 6. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553778
+URL:https://palubovka.cz/#/zapas/553778
+LOCATION:Hala Univerzity Obrany\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553783@palubovka.cz
+DTSTAMP:20261113T000000Z
+DTSTART;TZID=Europe/Prague:20261113T194000
+DTEND;TZID=Europe/Prague:20261113T214000
+SUMMARY:🏀 VSK Univerzita Brno – VSK Mendelu Brno (78:84)
+DESCRIPTION:1. Brněnská liga\, 7. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553783
+URL:https://palubovka.cz/#/zapas/553783
+LOCATION:Hala Pod Hradem\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553791@palubovka.cz
+DTSTAMP:20261119T000000Z
+DTSTART;TZID=Europe/Prague:20261119T190000
+DTEND;TZID=Europe/Prague:20261119T210000
+SUMMARY:🏀 VSK VETUNI – VSK Mendelu Brno (64:84)
+DESCRIPTION:1. Brněnská liga\, 8. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553791
+URL:https://palubovka.cz/#/zapas/553791
+LOCATION:Hala VFU Brno\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553794@palubovka.cz
+DTSTAMP:20261123T000000Z
+DTSTART;TZID=Europe/Prague:20261123T202000
+DTEND;TZID=Europe/Prague:20261123T222000
+SUMMARY:🏀 VSK Mendelu Brno – Slezi Basket (82:71)
+DESCRIPTION:1. Brněnská liga\, 9. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553794
+URL:https://palubovka.cz/#/zapas/553794
+LOCATION:SH ZŠ Čejkovická\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553804@palubovka.cz
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Europe/Prague:20261203T194500
+DTEND;TZID=Europe/Prague:20261203T214500
+SUMMARY:🏀 VSK VUT Brno – VSK Mendelu Brno (65:78)
+DESCRIPTION:1. Brněnská liga\, 10. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553804
+URL:https://palubovka.cz/#/zapas/553804
+LOCATION:Tělocvična Purkyňova 2\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553805@palubovka.cz
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Europe/Prague:20261207T202000
+DTEND;TZID=Europe/Prague:20261207T222000
+SUMMARY:🏀 VSK Mendelu Brno – TESLA Brno A (86:70)
+DESCRIPTION:1. Brněnská liga\, 11. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553805
+URL:https://palubovka.cz/#/zapas/553805
+LOCATION:SH ZŠ Čejkovická\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553816@palubovka.cz
+DTSTAMP:20270104T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:🏀 SK Žabovřesky C – VSK Mendelu Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 12. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55381
+ 6
+URL:https://palubovka.cz/#/zapas/553816
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553818@palubovka.cz
+DTSTAMP:20270111T000000Z
+DTSTART;TZID=Europe/Prague:20270111T202000
+DTEND;TZID=Europe/Prague:20270111T222000
+SUMMARY:🏀 VSK Mendelu Brno – Sokol Židlochovice
+DESCRIPTION:1. Brněnská liga\, 13. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553818
+URL:https://palubovka.cz/#/zapas/553818
+LOCATION:SH ZŠ Čejkovická\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553827@palubovka.cz
+DTSTAMP:20270119T000000Z
+DTSTART;TZID=Europe/Prague:20270119T191500
+DTEND;TZID=Europe/Prague:20270119T211500
+SUMMARY:🏀 Basket Bílovice – VSK Mendelu Brno
+DESCRIPTION:1. Brněnská liga\, 14. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553827
+URL:https://palubovka.cz/#/zapas/553827
+LOCATION:Základní škola\, Bílovice nad Svitavou
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553831@palubovka.cz
+DTSTAMP:20270125T000000Z
+DTSTART;TZID=Europe/Prague:20270125T202000
+DTEND;TZID=Europe/Prague:20270125T222000
+SUMMARY:🏀 VSK Mendelu Brno – Basket Kohouti A
+DESCRIPTION:1. Brněnská liga\, 15. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553831
+URL:https://palubovka.cz/#/zapas/553831
+LOCATION:SH ZŠ Čejkovická\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553838@palubovka.cz
+DTSTAMP:20270201T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:🏀 SK Renocar Podolí – VSK Mendelu Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 16. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55383
+ 8
+URL:https://palubovka.cz/#/zapas/553838
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553844@palubovka.cz
+DTSTAMP:20270208T000000Z
+DTSTART;TZID=Europe/Prague:20270208T202000
+DTEND;TZID=Europe/Prague:20270208T222000
+SUMMARY:🏀 VSK Mendelu Brno – Slovan Černá Pole B
+DESCRIPTION:1. Brněnská liga\, 17. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553844
+URL:https://palubovka.cz/#/zapas/553844
+LOCATION:SH ZŠ Čejkovická\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553849@palubovka.cz
+DTSTAMP:20270215T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:🏀 VSK Mendelu Brno – VSK Univerzita Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 18. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55384
+ 9
+URL:https://palubovka.cz/#/zapas/553849
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553857@palubovka.cz
+DTSTAMP:20270301T000000Z
+DTSTART;TZID=Europe/Prague:20270301T202000
+DTEND;TZID=Europe/Prague:20270301T222000
+SUMMARY:🏀 VSK Mendelu Brno – VSK VETUNI
+DESCRIPTION:1. Brněnská liga\, 19. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553857
+URL:https://palubovka.cz/#/zapas/553857
+LOCATION:SH ZŠ Čejkovická\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553860@palubovka.cz
+DTSTAMP:20270308T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:🏀 Slezi Basket – VSK Mendelu Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 20. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55386
+ 0
+URL:https://palubovka.cz/#/zapas/553860
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553870@palubovka.cz
+DTSTAMP:20270315T000000Z
+DTSTART;TZID=Europe/Prague:20270315T202000
+DTEND;TZID=Europe/Prague:20270315T222000
+SUMMARY:🏀 VSK Mendelu Brno – VSK VUT Brno
+DESCRIPTION:1. Brněnská liga\, 21. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553870
+URL:https://palubovka.cz/#/zapas/553870
+LOCATION:SH ZŠ Čejkovická\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553871@palubovka.cz
+DTSTAMP:20270322T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:🏀 TESLA Brno A – VSK Mendelu Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 22. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55387
+ 1
+URL:https://palubovka.cz/#/zapas/553871
+END:VEVENT
+END:VCALENDAR

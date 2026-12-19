@@ -1,0 +1,269 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//palubovka.cz//rozpis//CS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:SK Žabovřesky C – zápasy
+X-WR-TIMEZONE:Europe/Prague
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Prague
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:zapas-553750@palubovka.cz
+DTSTAMP:20260921T000000Z
+DTSTART;TZID=Europe/Prague:20260921T202000
+DTEND;TZID=Europe/Prague:20260921T222000
+SUMMARY:🏀 VSK Mendelu Brno – SK Žabovřesky C (88:35)
+DESCRIPTION:1. Brněnská liga\, 1. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553750
+URL:https://palubovka.cz/#/zapas/553750
+LOCATION:SH ZŠ Čejkovická\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553751@palubovka.cz
+DTSTAMP:20261005T000000Z
+DTSTART;TZID=Europe/Prague:20261005T191500
+DTEND;TZID=Europe/Prague:20261005T211500
+SUMMARY:🏀 TESLA Brno A – SK Žabovřesky C (84:55)
+DESCRIPTION:1. Brněnská liga\, 2. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553751
+URL:https://palubovka.cz/#/zapas/553751
+LOCATION:SH Tesla Brno\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553764@palubovka.cz
+DTSTAMP:20261013T000000Z
+DTSTART;TZID=Europe/Prague:20261013T191500
+DTEND;TZID=Europe/Prague:20261013T211500
+SUMMARY:🏀 Basket Bílovice – SK Žabovřesky C (79:69)
+DESCRIPTION:1. Brněnská liga\, 4. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553764
+URL:https://palubovka.cz/#/zapas/553764
+LOCATION:Základní škola\, Bílovice nad Svitavou
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553762@palubovka.cz
+DTSTAMP:20261015T000000Z
+DTSTART;TZID=Europe/Prague:20261015T201500
+DTEND;TZID=Europe/Prague:20261015T221500
+SUMMARY:🏀 SK Žabovřesky C – Sokol Židlochovice (38:49)
+DESCRIPTION:1. Brněnská liga\, 3. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553762
+URL:https://palubovka.cz/#/zapas/553762
+LOCATION:SH Rosnička Brno\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553777@palubovka.cz
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=Europe/Prague:20261029T201500
+DTEND;TZID=Europe/Prague:20261029T221500
+SUMMARY:🏀 SK Žabovřesky C – SK Renocar Podolí (40:83)
+DESCRIPTION:1. Brněnská liga\, 6. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553777
+URL:https://palubovka.cz/#/zapas/553777
+LOCATION:SH Rosnička Brno\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553773@palubovka.cz
+DTSTAMP:20261105T000000Z
+DTSTART;TZID=Europe/Prague:20261105T201500
+DTEND;TZID=Europe/Prague:20261105T221500
+SUMMARY:🏀 SK Žabovřesky C – Basket Kohouti A (45:36)
+DESCRIPTION:1. Brněnská liga\, 5. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553773
+URL:https://palubovka.cz/#/zapas/553773
+LOCATION:SH Rosnička Brno\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553784@palubovka.cz
+DTSTAMP:20261112T000000Z
+DTSTART;TZID=Europe/Prague:20261112T201500
+DTEND;TZID=Europe/Prague:20261112T221500
+SUMMARY:🏀 SK Žabovřesky C – Slovan Černá Pole B (50:92)
+DESCRIPTION:1. Brněnská liga\, 7. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553784
+URL:https://palubovka.cz/#/zapas/553784
+LOCATION:SH Rosnička Brno\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553790@palubovka.cz
+DTSTAMP:20261120T000000Z
+DTSTART;TZID=Europe/Prague:20261120T193000
+DTEND;TZID=Europe/Prague:20261120T213000
+SUMMARY:🏀 VSK Univerzita Brno – SK Žabovřesky C (85:67)
+DESCRIPTION:1. Brněnská liga\, 8. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553790
+URL:https://palubovka.cz/#/zapas/553790
+LOCATION:Hala Pod Hradem\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553803@palubovka.cz
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Prague:20261130T194800
+DTEND;TZID=Europe/Prague:20261130T214800
+SUMMARY:🏀 Slezi Basket – SK Žabovřesky C (113:79)
+DESCRIPTION:1. Brněnská liga\, 10. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553803
+URL:https://palubovka.cz/#/zapas/553803
+LOCATION:ZŠ Arménská\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553806@palubovka.cz
+DTSTAMP:20261210T000000Z
+DTSTART;TZID=Europe/Prague:20261210T201500
+DTEND;TZID=Europe/Prague:20261210T221500
+SUMMARY:🏀 SK Žabovřesky C – VSK VUT Brno (70:55)
+DESCRIPTION:1. Brněnská liga\, 11. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553806
+URL:https://palubovka.cz/#/zapas/553806
+LOCATION:SH Rosnička Brno\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553795@palubovka.cz
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Europe/Prague:20261217T201500
+DTEND;TZID=Europe/Prague:20261217T221500
+SUMMARY:🏀 SK Žabovřesky C – VSK VETUNI (56:64)
+DESCRIPTION:1. Brněnská liga\, 9. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553795
+URL:https://palubovka.cz/#/zapas/553795
+LOCATION:SH Rosnička Brno\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553816@palubovka.cz
+DTSTAMP:20270104T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:🏀 SK Žabovřesky C – VSK Mendelu Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 12. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55381
+ 6
+URL:https://palubovka.cz/#/zapas/553816
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553817@palubovka.cz
+DTSTAMP:20270111T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:🏀 SK Žabovřesky C – TESLA Brno A
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 13. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55381
+ 7
+URL:https://palubovka.cz/#/zapas/553817
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553828@palubovka.cz
+DTSTAMP:20270118T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:🏀 Sokol Židlochovice – SK Žabovřesky C
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 14. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55382
+ 8
+URL:https://palubovka.cz/#/zapas/553828
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553830@palubovka.cz
+DTSTAMP:20270125T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:🏀 SK Žabovřesky C – Basket Bílovice
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 15. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55383
+ 0
+URL:https://palubovka.cz/#/zapas/553830
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553839@palubovka.cz
+DTSTAMP:20270203T000000Z
+DTSTART;TZID=Europe/Prague:20270203T201500
+DTEND;TZID=Europe/Prague:20270203T221500
+SUMMARY:🏀 Basket Kohouti A – SK Žabovřesky C
+DESCRIPTION:1. Brněnská liga\, 16. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553839
+URL:https://palubovka.cz/#/zapas/553839
+LOCATION:Sportovní hala Sokola Šlapanice\, Šlapanice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553843@palubovka.cz
+DTSTAMP:20270208T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:🏀 SK Renocar Podolí – SK Žabovřesky C
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 17. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55384
+ 3
+URL:https://palubovka.cz/#/zapas/553843
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553850@palubovka.cz
+DTSTAMP:20270215T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:🏀 Slovan Černá Pole B – SK Žabovřesky C
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 18. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55385
+ 0
+URL:https://palubovka.cz/#/zapas/553850
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553856@palubovka.cz
+DTSTAMP:20270222T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:🏀 SK Žabovřesky C – VSK Univerzita Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 19. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55385
+ 6
+URL:https://palubovka.cz/#/zapas/553856
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553861@palubovka.cz
+DTSTAMP:20270308T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:🏀 VSK VETUNI – SK Žabovřesky C
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 20. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55386
+ 1
+URL:https://palubovka.cz/#/zapas/553861
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553869@palubovka.cz
+DTSTAMP:20270315T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:🏀 SK Žabovřesky C – Slezi Basket
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 21. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55386
+ 9
+URL:https://palubovka.cz/#/zapas/553869
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553872@palubovka.cz
+DTSTAMP:20270325T000000Z
+DTSTART;TZID=Europe/Prague:20270325T194500
+DTEND;TZID=Europe/Prague:20270325T214500
+SUMMARY:🏀 VSK VUT Brno – SK Žabovřesky C
+DESCRIPTION:1. Brněnská liga\, 22. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553872
+URL:https://palubovka.cz/#/zapas/553872
+LOCATION:Tělocvična Purkyňova 2\, Brno
+END:VEVENT
+END:VCALENDAR

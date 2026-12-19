@@ -4,6 +4,7 @@
 Výstup:
   data/liga.json            – rozpis + tabulka (malý soubor, načítá se hned)
   data/zapasy/<id>.json     – statistiky hráčů pro odehrané zápasy
+  data/kalendar/<tym>.ics   – rozpis zápasů týmu pro kalendář v telefonu (odběr přes webcal://)
 
 Spuštění:  python3 scripts/sync_cbf.py
            python3 scripts/sync_cbf.py --po-zapase   rychlá kontrola: stáhne jen tehdy,
@@ -169,6 +170,92 @@ def build_players(games) -> int:
     return int(write_json(DATA / "hraci.json", {"hraci": hraci, "radky": radky}))
 
 
+# ---------- kalendář (iCalendar) ----------
+WEB = "https://palubovka.cz/"
+VTIMEZONE = """BEGIN:VTIMEZONE
+TZID:Europe/Prague
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE"""
+
+
+def ics_text(v: str) -> str:
+    return str(v).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+def ics_fold(line: str) -> str:
+    """Řádky iCalendaru mají mít nejvýš 75 bajtů; delší se zalomí (pokračování začíná mezerou)."""
+    out, cur = [], b""
+    for ch in line:
+        b = ch.encode("utf-8")
+        if len(cur) + len(b) > (75 if not out else 74):
+            out.append(cur.decode("utf-8"))
+            cur = b""
+        cur += b
+    out.append(cur.decode("utf-8"))
+    return "\r\n ".join(out)
+
+
+def build_calendars(liga) -> int:
+    """Pro každý tým soubor data/kalendar/<id>.ics se všemi jeho zápasy sezóny.
+
+    Obsah se mění jen při změně rozpisu nebo výsledku (DTSTAMP je odvozený z data
+    zápasu), aby každá synchronizace nevytvářela zbytečný commit.
+    """
+    changed = 0
+    for t in liga["tabulka"]:
+        tid = t["id"]
+        lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//palubovka.cz//rozpis//CS", "CALSCALE:GREGORIAN",
+                 "METHOD:PUBLISH", f"X-WR-CALNAME:{ics_text(t['nazev'])} – zápasy",
+                 "X-WR-TIMEZONE:Europe/Prague", "REFRESH-INTERVAL;VALUE=DURATION:PT6H",
+                 "X-PUBLISHED-TTL:PT6H", *VTIMEZONE.split("\n")]
+        for g in liga["zapasy"]:
+            if tid not in (g["domaci"]["id"], g["hoste"]["id"]) or not g.get("datum"):
+                continue
+            d = g["datum"].replace("-", "")
+            nazev = f"{g['domaci']['nazev']} – {g['hoste']['nazev']}"
+            if g.get("skore"):
+                nazev += f" ({g['skore'][0]}:{g['skore'][1]})"
+            misto = ", ".join(x for x in (g.get("hala"), g.get("mesto")) if x)
+            popis = f"{liga['nazev']}, {g.get('kolo')}. kolo\nDetail, výsledek a video: {WEB}#/zapas/{g['id']}"
+            ev = ["BEGIN:VEVENT", f"UID:zapas-{g['id']}@palubovka.cz", f"DTSTAMP:{d}T000000Z"]
+            if g.get("cas"):
+                h, m = g["cas"].split(":")[:2]
+                zac = dt.datetime.fromisoformat(g["datum"]).replace(hour=int(h), minute=int(m))
+                kon = zac + dt.timedelta(hours=2)
+                ev += [f"DTSTART;TZID=Europe/Prague:{zac:%Y%m%dT%H%M%S}", f"DTEND;TZID=Europe/Prague:{kon:%Y%m%dT%H%M%S}"]
+            else:  # čas ještě není známý: celodenní událost
+                dalsi = (dt.date.fromisoformat(g["datum"]) + dt.timedelta(days=1)).strftime("%Y%m%d")
+                ev += [f"DTSTART;VALUE=DATE:{d}", f"DTEND;VALUE=DATE:{dalsi}"]
+                popis = "Čas začátku zatím není zveřejněný.\n" + popis
+            ev += [f"SUMMARY:🏀 {ics_text(nazev)}", f"DESCRIPTION:{ics_text(popis)}", f"URL:{WEB}#/zapas/{g['id']}"]
+            if misto:
+                ev.append(f"LOCATION:{ics_text(misto)}")
+            ev.append("END:VEVENT")
+            lines += ev
+        lines.append("END:VCALENDAR")
+        body = "\r\n".join(ics_fold(x) for x in lines) + "\r\n"
+        path = DATA / "kalendar" / f"{tid}.ics"
+        if path.exists() and path.read_bytes() == body.encode("utf-8"):
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(body.encode("utf-8"))
+        changed += 1
+    return changed
+
+
 # Po zápase našeho týmu se zkouší stahovat často (každých 15 min), dokud ČBF výsledek
 # a statistiky nezveřejní – od konce zápasu (začátek + KONEC_MIN) nejdéle CEKAT_H hodin.
 KONEC_MIN = 100
@@ -254,6 +341,7 @@ def main():
         liga["aktualizovano"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
         write_json(old, liga)
         changed += 1
+    changed += build_calendars(liga)
     print(f"Hotovo, změněných souborů: {changed}")
 
 

@@ -1,0 +1,269 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//palubovka.cz//rozpis//CS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:VSK Univerzita Brno – zápasy
+X-WR-TIMEZONE:Europe/Prague
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Prague
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:zapas-553746@palubovka.cz
+DTSTAMP:20260925T000000Z
+DTSTART;TZID=Europe/Prague:20260925T194000
+DTEND;TZID=Europe/Prague:20260925T214000
+SUMMARY:🏀 VSK Univerzita Brno – SK Renocar Podolí (49:100)
+DESCRIPTION:1. Brněnská liga\, 1. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553746
+URL:https://palubovka.cz/#/zapas/553746
+LOCATION:Hala Pod Hradem\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553757@palubovka.cz
+DTSTAMP:20261009T000000Z
+DTSTART;TZID=Europe/Prague:20261009T194000
+DTEND;TZID=Europe/Prague:20261009T214000
+SUMMARY:🏀 VSK Univerzita Brno – TESLA Brno A (92:85)
+DESCRIPTION:1. Brněnská liga\, 3. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553757
+URL:https://palubovka.cz/#/zapas/553757
+LOCATION:Hala Pod Hradem\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553770@palubovka.cz
+DTSTAMP:20261023T000000Z
+DTSTART;TZID=Europe/Prague:20261023T194000
+DTEND;TZID=Europe/Prague:20261023T214000
+SUMMARY:🏀 VSK Univerzita Brno – Slezi Basket (74:58)
+DESCRIPTION:1. Brněnská liga\, 5. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553770
+URL:https://palubovka.cz/#/zapas/553770
+LOCATION:Hala Pod Hradem\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553779@palubovka.cz
+DTSTAMP:20261030T000000Z
+DTSTART;VALUE=DATE:20261030
+DTEND;VALUE=DATE:20261031
+SUMMARY:🏀 VSK Univerzita Brno – VSK VUT Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 6. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/553779
+URL:https://palubovka.cz/#/zapas/553779
+LOCATION:Hala Pod Hradem\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553756@palubovka.cz
+DTSTAMP:20261106T000000Z
+DTSTART;TZID=Europe/Prague:20261106T194000
+DTEND;TZID=Europe/Prague:20261106T214000
+SUMMARY:🏀 VSK Univerzita Brno – Slovan Černá Pole B (73:78)
+DESCRIPTION:1. Brněnská liga\, 2. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553756
+URL:https://palubovka.cz/#/zapas/553756
+LOCATION:Hala Pod Hradem\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553783@palubovka.cz
+DTSTAMP:20261113T000000Z
+DTSTART;TZID=Europe/Prague:20261113T194000
+DTEND;TZID=Europe/Prague:20261113T214000
+SUMMARY:🏀 VSK Univerzita Brno – VSK Mendelu Brno (78:84)
+DESCRIPTION:1. Brněnská liga\, 7. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553783
+URL:https://palubovka.cz/#/zapas/553783
+LOCATION:Hala Pod Hradem\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553790@palubovka.cz
+DTSTAMP:20261120T000000Z
+DTSTART;TZID=Europe/Prague:20261120T193000
+DTEND;TZID=Europe/Prague:20261120T213000
+SUMMARY:🏀 VSK Univerzita Brno – SK Žabovřesky C (85:67)
+DESCRIPTION:1. Brněnská liga\, 8. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553790
+URL:https://palubovka.cz/#/zapas/553790
+LOCATION:Hala Pod Hradem\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553796@palubovka.cz
+DTSTAMP:20261125T000000Z
+DTSTART;TZID=Europe/Prague:20261125T194500
+DTEND;TZID=Europe/Prague:20261125T214500
+SUMMARY:🏀 Sokol Židlochovice – VSK Univerzita Brno (64:62)
+DESCRIPTION:1. Brněnská liga\, 9. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553796
+URL:https://palubovka.cz/#/zapas/553796
+LOCATION:Sokolovna Židlochovice\, Židlochovice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553768@palubovka.cz
+DTSTAMP:20261127T000000Z
+DTSTART;TZID=Europe/Prague:20261127T194000
+DTEND;TZID=Europe/Prague:20261127T214000
+SUMMARY:🏀 VSK Univerzita Brno – VSK VETUNI (75:46)
+DESCRIPTION:1. Brněnská liga\, 4. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553768
+URL:https://palubovka.cz/#/zapas/553768
+LOCATION:Hala Pod Hradem\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553801@palubovka.cz
+DTSTAMP:20261204T000000Z
+DTSTART;TZID=Europe/Prague:20261204T194000
+DTEND;TZID=Europe/Prague:20261204T214000
+SUMMARY:🏀 VSK Univerzita Brno – Basket Bílovice (86:87)
+DESCRIPTION:1. Brněnská liga\, 10. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553801
+URL:https://palubovka.cz/#/zapas/553801
+LOCATION:Hala Pod Hradem\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553809@palubovka.cz
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Europe/Prague:20261211T194000
+DTEND;TZID=Europe/Prague:20261211T214000
+SUMMARY:🏀 VSK Univerzita Brno – Basket Kohouti A (97:56)
+DESCRIPTION:1. Brněnská liga\, 11. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553809
+URL:https://palubovka.cz/#/zapas/553809
+LOCATION:Hala Pod Hradem\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553812@palubovka.cz
+DTSTAMP:20270104T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:🏀 SK Renocar Podolí – VSK Univerzita Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 12. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55381
+ 2
+URL:https://palubovka.cz/#/zapas/553812
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553822@palubovka.cz
+DTSTAMP:20270111T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:🏀 Slovan Černá Pole B – VSK Univerzita Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 13. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55382
+ 2
+URL:https://palubovka.cz/#/zapas/553822
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553823@palubovka.cz
+DTSTAMP:20270118T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:🏀 TESLA Brno A – VSK Univerzita Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 14. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55382
+ 3
+URL:https://palubovka.cz/#/zapas/553823
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553834@palubovka.cz
+DTSTAMP:20270125T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:🏀 VSK VETUNI – VSK Univerzita Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 15. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55383
+ 4
+URL:https://palubovka.cz/#/zapas/553834
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553836@palubovka.cz
+DTSTAMP:20270201T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:🏀 Slezi Basket – VSK Univerzita Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 16. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55383
+ 6
+URL:https://palubovka.cz/#/zapas/553836
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553845@palubovka.cz
+DTSTAMP:20270212T000000Z
+DTSTART;TZID=Europe/Prague:20270212T194500
+DTEND;TZID=Europe/Prague:20270212T214500
+SUMMARY:🏀 VSK VUT Brno – VSK Univerzita Brno
+DESCRIPTION:1. Brněnská liga\, 17. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553845
+URL:https://palubovka.cz/#/zapas/553845
+LOCATION:Tělocvična Purkyňova 2\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553849@palubovka.cz
+DTSTAMP:20270215T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:🏀 VSK Mendelu Brno – VSK Univerzita Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 18. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55384
+ 9
+URL:https://palubovka.cz/#/zapas/553849
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553856@palubovka.cz
+DTSTAMP:20270222T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:🏀 SK Žabovřesky C – VSK Univerzita Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 19. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55385
+ 6
+URL:https://palubovka.cz/#/zapas/553856
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553862@palubovka.cz
+DTSTAMP:20270308T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:🏀 VSK Univerzita Brno – Sokol Židlochovice
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 20. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55386
+ 2
+URL:https://palubovka.cz/#/zapas/553862
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553867@palubovka.cz
+DTSTAMP:20270316T000000Z
+DTSTART;TZID=Europe/Prague:20270316T191500
+DTEND;TZID=Europe/Prague:20270316T211500
+SUMMARY:🏀 Basket Bílovice – VSK Univerzita Brno
+DESCRIPTION:1. Brněnská liga\, 21. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553867
+URL:https://palubovka.cz/#/zapas/553867
+LOCATION:Základní škola\, Bílovice nad Svitavou
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553875@palubovka.cz
+DTSTAMP:20270322T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:🏀 Basket Kohouti A – VSK Univerzita Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 22. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55387
+ 5
+URL:https://palubovka.cz/#/zapas/553875
+END:VEVENT
+END:VCALENDAR

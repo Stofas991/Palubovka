@@ -1,0 +1,271 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//palubovka.cz//rozpis//CS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Slovan Černá Pole B – zápasy
+X-WR-TIMEZONE:Europe/Prague
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Prague
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:zapas-553745@palubovka.cz
+DTSTAMP:20260921T000000Z
+DTSTART;TZID=Europe/Prague:20260921T194500
+DTEND;TZID=Europe/Prague:20260921T214500
+SUMMARY:🏀 Slovan Černá Pole B – TESLA Brno A (82:66)
+DESCRIPTION:1. Brněnská liga\, 1. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553745
+URL:https://palubovka.cz/#/zapas/553745
+LOCATION:Hala Univerzity Obrany\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553767@palubovka.cz
+DTSTAMP:20261012T000000Z
+DTSTART;TZID=Europe/Prague:20261012T194500
+DTEND;TZID=Europe/Prague:20261012T214500
+SUMMARY:🏀 Slovan Černá Pole B – Slezi Basket (70:59)
+DESCRIPTION:1. Brněnská liga\, 4. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553767
+URL:https://palubovka.cz/#/zapas/553767
+LOCATION:Hala Univerzity Obrany\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553771@palubovka.cz
+DTSTAMP:20261022T000000Z
+DTSTART;TZID=Europe/Prague:20261022T194500
+DTEND;TZID=Europe/Prague:20261022T214500
+SUMMARY:🏀 VSK VUT Brno – Slovan Černá Pole B (57:85)
+DESCRIPTION:1. Brněnská liga\, 5. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553771
+URL:https://palubovka.cz/#/zapas/553771
+LOCATION:Tělocvična Purkyňova 2\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553778@palubovka.cz
+DTSTAMP:20261026T000000Z
+DTSTART;TZID=Europe/Prague:20261026T194500
+DTEND;TZID=Europe/Prague:20261026T214500
+SUMMARY:🏀 Slovan Černá Pole B – VSK Mendelu Brno (53:79)
+DESCRIPTION:1. Brněnská liga\, 6. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553778
+URL:https://palubovka.cz/#/zapas/553778
+LOCATION:Hala Univerzity Obrany\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553758@palubovka.cz
+DTSTAMP:20261103T000000Z
+DTSTART;TZID=Europe/Prague:20261103T201500
+DTEND;TZID=Europe/Prague:20261103T221500
+SUMMARY:🏀 VSK VETUNI – Slovan Černá Pole B (48:89)
+DESCRIPTION:1. Brněnská liga\, 3. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553758
+URL:https://palubovka.cz/#/zapas/553758
+LOCATION:Hala VFU Brno\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553756@palubovka.cz
+DTSTAMP:20261106T000000Z
+DTSTART;TZID=Europe/Prague:20261106T194000
+DTEND;TZID=Europe/Prague:20261106T214000
+SUMMARY:🏀 VSK Univerzita Brno – Slovan Černá Pole B (73:78)
+DESCRIPTION:1. Brněnská liga\, 2. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553756
+URL:https://palubovka.cz/#/zapas/553756
+LOCATION:Hala Pod Hradem\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553784@palubovka.cz
+DTSTAMP:20261112T000000Z
+DTSTART;TZID=Europe/Prague:20261112T201500
+DTEND;TZID=Europe/Prague:20261112T221500
+SUMMARY:🏀 SK Žabovřesky C – Slovan Černá Pole B (50:92)
+DESCRIPTION:1. Brněnská liga\, 7. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553784
+URL:https://palubovka.cz/#/zapas/553784
+LOCATION:SH Rosnička Brno\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553800@palubovka.cz
+DTSTAMP:20261202T000000Z
+DTSTART;TZID=Europe/Prague:20261202T201500
+DTEND;TZID=Europe/Prague:20261202T221500
+SUMMARY:🏀 Basket Kohouti A – Slovan Černá Pole B (39:92)
+DESCRIPTION:1. Brněnská liga\, 10. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553800
+URL:https://palubovka.cz/#/zapas/553800
+LOCATION:Sportovní hala Sokola Šlapanice\, Šlapanice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553810@palubovka.cz
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:🏀 SK Renocar Podolí – Slovan Černá Pole B
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 11. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55381
+ 0
+URL:https://palubovka.cz/#/zapas/553810
+LOCATION:SH Podolí u Brna\, Podolí u Brna
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553789@palubovka.cz
+DTSTAMP:20261214T000000Z
+DTSTART;TZID=Europe/Prague:20261214T194500
+DTEND;TZID=Europe/Prague:20261214T214500
+SUMMARY:🏀 Slovan Černá Pole B – Sokol Židlochovice (111:38)
+DESCRIPTION:1. Brněnská liga\, 8. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553789
+URL:https://palubovka.cz/#/zapas/553789
+LOCATION:Hala Univerzity Obrany\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553811@palubovka.cz
+DTSTAMP:20270104T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:🏀 TESLA Brno A – Slovan Černá Pole B
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 12. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55381
+ 1
+URL:https://palubovka.cz/#/zapas/553811
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553822@palubovka.cz
+DTSTAMP:20270111T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:🏀 Slovan Černá Pole B – VSK Univerzita Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 13. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55382
+ 2
+URL:https://palubovka.cz/#/zapas/553822
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553824@palubovka.cz
+DTSTAMP:20270118T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:🏀 Slovan Černá Pole B – VSK VETUNI
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 14. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55382
+ 4
+URL:https://palubovka.cz/#/zapas/553824
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553833@palubovka.cz
+DTSTAMP:20270125T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:🏀 Slezi Basket – Slovan Černá Pole B
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 15. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55383
+ 3
+URL:https://palubovka.cz/#/zapas/553833
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553837@palubovka.cz
+DTSTAMP:20270201T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:🏀 Slovan Černá Pole B – VSK VUT Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 16. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55383
+ 7
+URL:https://palubovka.cz/#/zapas/553837
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553844@palubovka.cz
+DTSTAMP:20270208T000000Z
+DTSTART;TZID=Europe/Prague:20270208T202000
+DTEND;TZID=Europe/Prague:20270208T222000
+SUMMARY:🏀 VSK Mendelu Brno – Slovan Černá Pole B
+DESCRIPTION:1. Brněnská liga\, 17. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553844
+URL:https://palubovka.cz/#/zapas/553844
+LOCATION:SH ZŠ Čejkovická\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553850@palubovka.cz
+DTSTAMP:20270215T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:🏀 Slovan Černá Pole B – SK Žabovřesky C
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 18. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55385
+ 0
+URL:https://palubovka.cz/#/zapas/553850
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553855@palubovka.cz
+DTSTAMP:20270222T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:🏀 Sokol Židlochovice – Slovan Černá Pole B
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 19. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55385
+ 5
+URL:https://palubovka.cz/#/zapas/553855
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553863@palubovka.cz
+DTSTAMP:20270308T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:🏀 Slovan Černá Pole B – Basket Bílovice
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 20. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55386
+ 3
+URL:https://palubovka.cz/#/zapas/553863
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553866@palubovka.cz
+DTSTAMP:20270315T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:🏀 Slovan Černá Pole B – Basket Kohouti A
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 21. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55386
+ 6
+URL:https://palubovka.cz/#/zapas/553866
+LOCATION:Hala Univerzity Obrany\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553876@palubovka.cz
+DTSTAMP:20270322T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:🏀 Slovan Černá Pole B – SK Renocar Podolí
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 22. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55387
+ 6
+URL:https://palubovka.cz/#/zapas/553876
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553797@palubovka.cz
+DTSTAMP:20271101T000000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:🏀 Basket Bílovice – Slovan Černá Pole B
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 9. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/553797
+URL:https://palubovka.cz/#/zapas/553797
+LOCATION:Základní škola\, Bílovice nad Svitavou
+END:VEVENT
+END:VCALENDAR

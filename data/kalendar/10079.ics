@@ -1,0 +1,270 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//palubovka.cz//rozpis//CS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:VSK VUT Brno – zápasy
+X-WR-TIMEZONE:Europe/Prague
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Prague
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:zapas-553749@palubovka.cz
+DTSTAMP:20260924T000000Z
+DTSTART;TZID=Europe/Prague:20260924T194500
+DTEND;TZID=Europe/Prague:20260924T214500
+SUMMARY:🏀 VSK VUT Brno – Sokol Židlochovice (63:54)
+DESCRIPTION:1. Brněnská liga\, 1. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553749
+URL:https://palubovka.cz/#/zapas/553749
+LOCATION:Tělocvična Purkyňova 2\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553753@palubovka.cz
+DTSTAMP:20261001T000000Z
+DTSTART;TZID=Europe/Prague:20261001T194500
+DTEND;TZID=Europe/Prague:20261001T214500
+SUMMARY:🏀 VSK VUT Brno – Basket Bílovice (89:58)
+DESCRIPTION:1. Brněnská liga\, 2. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553753
+URL:https://palubovka.cz/#/zapas/553753
+LOCATION:Tělocvična Purkyňova 2\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553760@palubovka.cz
+DTSTAMP:20261008T000000Z
+DTSTART;TZID=Europe/Prague:20261008T194500
+DTEND;TZID=Europe/Prague:20261008T214500
+SUMMARY:🏀 VSK VUT Brno – Basket Kohouti A (72:59)
+DESCRIPTION:1. Brněnská liga\, 3. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553760
+URL:https://palubovka.cz/#/zapas/553760
+LOCATION:Tělocvična Purkyňova 2\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553766@palubovka.cz
+DTSTAMP:20261015T000000Z
+DTSTART;TZID=Europe/Prague:20261015T194500
+DTEND;TZID=Europe/Prague:20261015T214500
+SUMMARY:🏀 VSK VUT Brno – SK Renocar Podolí (59:73)
+DESCRIPTION:1. Brněnská liga\, 4. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553766
+URL:https://palubovka.cz/#/zapas/553766
+LOCATION:Tělocvična Purkyňova 2\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553771@palubovka.cz
+DTSTAMP:20261022T000000Z
+DTSTART;TZID=Europe/Prague:20261022T194500
+DTEND;TZID=Europe/Prague:20261022T214500
+SUMMARY:🏀 VSK VUT Brno – Slovan Černá Pole B (57:85)
+DESCRIPTION:1. Brněnská liga\, 5. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553771
+URL:https://palubovka.cz/#/zapas/553771
+LOCATION:Tělocvična Purkyňova 2\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553779@palubovka.cz
+DTSTAMP:20261030T000000Z
+DTSTART;VALUE=DATE:20261030
+DTEND;VALUE=DATE:20261031
+SUMMARY:🏀 VSK Univerzita Brno – VSK VUT Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 6. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/553779
+URL:https://palubovka.cz/#/zapas/553779
+LOCATION:Hala Pod Hradem\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553782@palubovka.cz
+DTSTAMP:20261112T000000Z
+DTSTART;TZID=Europe/Prague:20261112T194500
+DTEND;TZID=Europe/Prague:20261112T214500
+SUMMARY:🏀 VSK VUT Brno – VSK VETUNI (57:58)
+DESCRIPTION:1. Brněnská liga\, 7. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553782
+URL:https://palubovka.cz/#/zapas/553782
+LOCATION:Tělocvična Purkyňova 2\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553792@palubovka.cz
+DTSTAMP:20261119T000000Z
+DTSTART;TZID=Europe/Prague:20261119T191900
+DTEND;TZID=Europe/Prague:20261119T211900
+SUMMARY:🏀 Slezi Basket – VSK VUT Brno (89:75)
+DESCRIPTION:1. Brněnská liga\, 8. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553792
+URL:https://palubovka.cz/#/zapas/553792
+LOCATION:ZŠ Arménská\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553793@palubovka.cz
+DTSTAMP:20261126T000000Z
+DTSTART;TZID=Europe/Prague:20261126T194500
+DTEND;TZID=Europe/Prague:20261126T214500
+SUMMARY:🏀 VSK VUT Brno – TESLA Brno A (67:74)
+DESCRIPTION:1. Brněnská liga\, 9. kolo\nDetail\, výsledek a video: https
+ ://palubovka.cz/#/zapas/553793
+URL:https://palubovka.cz/#/zapas/553793
+LOCATION:Tělocvična Purkyňova 2\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553804@palubovka.cz
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Europe/Prague:20261203T194500
+DTEND;TZID=Europe/Prague:20261203T214500
+SUMMARY:🏀 VSK VUT Brno – VSK Mendelu Brno (65:78)
+DESCRIPTION:1. Brněnská liga\, 10. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553804
+URL:https://palubovka.cz/#/zapas/553804
+LOCATION:Tělocvična Purkyňova 2\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553806@palubovka.cz
+DTSTAMP:20261210T000000Z
+DTSTART;TZID=Europe/Prague:20261210T201500
+DTEND;TZID=Europe/Prague:20261210T221500
+SUMMARY:🏀 SK Žabovřesky C – VSK VUT Brno (70:55)
+DESCRIPTION:1. Brněnská liga\, 11. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553806
+URL:https://palubovka.cz/#/zapas/553806
+LOCATION:SH Rosnička Brno\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553815@palubovka.cz
+DTSTAMP:20270104T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:🏀 Sokol Židlochovice – VSK VUT Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 12. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55381
+ 5
+URL:https://palubovka.cz/#/zapas/553815
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553819@palubovka.cz
+DTSTAMP:20270112T000000Z
+DTSTART;TZID=Europe/Prague:20270112T191500
+DTEND;TZID=Europe/Prague:20270112T211500
+SUMMARY:🏀 Basket Bílovice – VSK VUT Brno
+DESCRIPTION:1. Brněnská liga\, 13. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553819
+URL:https://palubovka.cz/#/zapas/553819
+LOCATION:Základní škola\, Bílovice nad Svitavou
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553826@palubovka.cz
+DTSTAMP:20270120T000000Z
+DTSTART;TZID=Europe/Prague:20270120T201500
+DTEND;TZID=Europe/Prague:20270120T221500
+SUMMARY:🏀 Basket Kohouti A – VSK VUT Brno
+DESCRIPTION:1. Brněnská liga\, 14. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553826
+URL:https://palubovka.cz/#/zapas/553826
+LOCATION:Sportovní hala Sokola Šlapanice\, Šlapanice
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553832@palubovka.cz
+DTSTAMP:20270125T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:🏀 SK Renocar Podolí – VSK VUT Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 15. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55383
+ 2
+URL:https://palubovka.cz/#/zapas/553832
+LOCATION:SH Podolí u Brna\, Podolí u Brna
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553837@palubovka.cz
+DTSTAMP:20270201T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:🏀 Slovan Černá Pole B – VSK VUT Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 16. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55383
+ 7
+URL:https://palubovka.cz/#/zapas/553837
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553845@palubovka.cz
+DTSTAMP:20270212T000000Z
+DTSTART;TZID=Europe/Prague:20270212T194500
+DTEND;TZID=Europe/Prague:20270212T214500
+SUMMARY:🏀 VSK VUT Brno – VSK Univerzita Brno
+DESCRIPTION:1. Brněnská liga\, 17. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553845
+URL:https://palubovka.cz/#/zapas/553845
+LOCATION:Tělocvična Purkyňova 2\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553848@palubovka.cz
+DTSTAMP:20270215T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:🏀 VSK VETUNI – VSK VUT Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 18. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55384
+ 8
+URL:https://palubovka.cz/#/zapas/553848
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553858@palubovka.cz
+DTSTAMP:20270225T000000Z
+DTSTART;TZID=Europe/Prague:20270225T194500
+DTEND;TZID=Europe/Prague:20270225T214500
+SUMMARY:🏀 VSK VUT Brno – Slezi Basket
+DESCRIPTION:1. Brněnská liga\, 19. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553858
+URL:https://palubovka.cz/#/zapas/553858
+LOCATION:Tělocvična Purkyňova 2\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553859@palubovka.cz
+DTSTAMP:20270308T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:🏀 TESLA Brno A – VSK VUT Brno
+DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
+ , 20. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55385
+ 9
+URL:https://palubovka.cz/#/zapas/553859
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553870@palubovka.cz
+DTSTAMP:20270315T000000Z
+DTSTART;TZID=Europe/Prague:20270315T202000
+DTEND;TZID=Europe/Prague:20270315T222000
+SUMMARY:🏀 VSK Mendelu Brno – VSK VUT Brno
+DESCRIPTION:1. Brněnská liga\, 21. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553870
+URL:https://palubovka.cz/#/zapas/553870
+LOCATION:SH ZŠ Čejkovická\, Brno
+END:VEVENT
+BEGIN:VEVENT
+UID:zapas-553872@palubovka.cz
+DTSTAMP:20270325T000000Z
+DTSTART;TZID=Europe/Prague:20270325T194500
+DTEND;TZID=Europe/Prague:20270325T214500
+SUMMARY:🏀 VSK VUT Brno – SK Žabovřesky C
+DESCRIPTION:1. Brněnská liga\, 22. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553872
+URL:https://palubovka.cz/#/zapas/553872
+LOCATION:Tělocvična Purkyňova 2\, Brno
+END:VEVENT
+END:VCALENDAR
