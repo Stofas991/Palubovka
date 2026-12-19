@@ -1,7 +1,7 @@
 """Zpracování videa ze zápasu: spojení částí, nalezení střel na koš (AI), zápis na web.
 
 Spouští GitHub Action „Zpracovat video“ (po nahrání z webu). Kroky:
-  1. stáhne nahrané části z R2 a spojí je do jednoho MP4 (H.264, 1080p)
+  1. stáhne nahrané části z R2 a spojí je do jednoho MP4 (H.264, 1080p pro AI, 720p na web)
   2. nahraje výsledek zpět do R2 (to pak hraje web)
   3. v každém snímku najde herní koše podle referenčních výřezů haly
      (haly/<hala>/; neznámou halu si jednou označí AI sama)
@@ -70,7 +70,16 @@ def r2():
 
 
 # ---------- 1. spojení ----------
-def spoj(vstupy, vystup, od=0.0, trvani=None):
+WEB_VYSKA = 720  # na web (R2) jde menší verze; AI pracuje s plným rozlišením
+
+
+def verze_web(video):
+    """Cesta k menší verzi pro web (vedle plné), pokud existuje."""
+    p = video[:-4] + f"-{WEB_VYSKA}.mp4"
+    return p if os.path.exists(p) else video
+
+
+def spoj(vstupy, vystup, od=0.0, trvani=None, web=True):
     """Spojí části do jednoho MP4 (H.264, max 1080p, rychlé přetáčení na webu).
     S od/trvani převede jen úsek (pro souběžné zpracování po částech)."""
     seznam = vystup + ".txt"
@@ -87,6 +96,13 @@ def spoj(vstupy, vystup, od=0.0, trvani=None):
     kod = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-r", "30",
            "-c:a", "aac", "-b:a", "128k", "-ac", "2", "-movflags", "+faststart"]
     scale = "scale=-2:'min(1080,ih)'"
+    # menší verze pro web vzniká ve stejném běhu ffmpeg (video se dekóduje jen jednou)
+    male = vystup[:-4] + f"-{WEB_VYSKA}.mp4" if web else None
+    kod_m = [x for x in kod]
+    kod_m[kod_m.index("-crf") + 1] = "25"
+    kod_m[kod_m.index("-maxrate") + 1] = "2200k"
+    kod_m[kod_m.index("-bufsize") + 1] = "4400k"
+    mensi = f"scale=-2:'min({WEB_VYSKA},ih)'"
     # části z různých telefonů (např. Android + iPhone) mají jiný kodek/rozlišení/fps:
     # rychlé spojení by je slepilo špatně, rovnou se použije concat filtr
     druhy = {parametry(p) for p in vstupy}
@@ -94,15 +110,26 @@ def spoj(vstupy, vystup, od=0.0, trvani=None):
         log("části mají různý formát:", "; ".join(sorted(druhy)))
         r = subprocess.CompletedProcess([], 1)
     else:
-        r = subprocess.run(zaklad + vyber_in + ["-f", "concat", "-safe", "0", "-i", seznam, "-vf", scale] + kod + vyber_out + [vystup])
+        vstup = zaklad + vyber_in + ["-f", "concat", "-safe", "0", "-i", seznam]
+        if male:
+            r = subprocess.run(vstup + ["-filter_complex", f"[0:v]{scale},split=2[v1][v2];[v2]{mensi}[v3]",
+                                        "-map", "[v1]", "-map", "0:a?"] + kod + vyber_out + [vystup]
+                               + ["-map", "[v3]", "-map", "0:a?"] + kod_m + vyber_out + [male])
+        else:
+            r = subprocess.run(vstup + ["-vf", scale] + kod + vyber_out + [vystup])
     if r.returncode != 0:
         log("spojuji přes concat filtr (pomalejší, zvládne různé formáty)")
         ins = sum([["-i", p] for p in vstupy], [])
         n = len(vstupy)
         flt = "".join(f"[{i}:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30[v{i}];[{i}:a]aresample=48000[a{i}];" for i in range(n))
         flt += "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
-        subprocess.run(zaklad + ins + ["-filter_complex", flt, "-map", "[v]", "-map", "[a]"] + kod
-                       + (["-ss", f"{od:.3f}"] if od > 0 else []) + vyber_out + [vystup], check=True)
+        vyber = (["-ss", f"{od:.3f}"] if od > 0 else []) + vyber_out
+        if male:
+            flt += f";[v]split=2[v1][v2];[v2]{mensi}[v3];[a]asplit=2[a1][a2]"
+            subprocess.run(zaklad + ins + ["-filter_complex", flt, "-map", "[v1]", "-map", "[a1]"] + kod + vyber + [vystup]
+                           + ["-map", "[v3]", "-map", "[a2]"] + kod_m + vyber + [male], check=True)
+        else:
+            subprocess.run(zaklad + ins + ["-filter_complex", flt, "-map", "[v]", "-map", "[a]"] + kod + vyber + [vystup], check=True)
     return delky
 
 
@@ -674,6 +701,13 @@ def spoj_useky(adr, prace):
             f.write("file '%s'\n" % os.path.abspath(os.path.join(adr, d, "usek.mp4")).replace("'", "'\\''"))
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning", "-f", "concat", "-safe", "0", "-i", seznam,
                     "-c", "copy", "-movflags", "+faststart", video], check=True)
+    male = [os.path.join(adr, d, f"usek-{WEB_VYSKA}.mp4") for d in dirs]
+    if all(os.path.exists(x) for x in male):
+        with open(seznam, "w") as f:
+            for x in male:
+                f.write("file '%s'\n" % os.path.abspath(x).replace("'", "'\\''"))
+        subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning", "-f", "concat", "-safe", "0", "-i", seznam,
+                        "-c", "copy", "-movflags", "+faststart", video[:-4] + f"-{WEB_VYSKA}.mp4"], check=True)
     casti = infos[0].get("casti")
     if any(i["loc"] is None for i in infos):
         return video, None, None, casti
@@ -797,6 +831,9 @@ def main():
             casti_info = [{"klic": x, "delka": round(d, 3)} for x, d in zip(filter(None, a.klice.split(",")), delky)]
     delka = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]).strip())
     log(f"hotové video: {delka / 60:.1f} min, {os.path.getsize(video) / 1e9:.2f} GB")
+    na_web = verze_web(video)
+    if na_web != video:
+        log(f"na web jde verze {WEB_VYSKA}p: {os.path.getsize(na_web) / 1e9:.2f} GB")
 
     # 2. nahrát do R2
     key = f"{'test/' if a.test else ''}zapasy/{a.zapas}/zapas-{a.zapas}-{int(time.time())}.mp4"
@@ -804,7 +841,7 @@ def main():
     if not a.bez_r2:
         from boto3.s3.transfer import TransferConfig
         log("nahrávám do R2", key)
-        r2().upload_file(video, os.environ["R2_BUCKET"], key, ExtraArgs={"ContentType": "video/mp4"},
+        r2().upload_file(na_web, os.environ["R2_BUCKET"], key, ExtraArgs={"ContentType": "video/mp4"},
                          Config=TransferConfig(multipart_chunksize=64 * 1024 * 1024, max_concurrency=8))
 
     # 3.–5. akce

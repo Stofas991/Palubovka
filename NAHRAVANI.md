@@ -44,7 +44,7 @@ web ◀──zápis── slepení úseků ─▶ AI (Claude Haiku) označí chv
 
 ### Doplnění částí později (např. video od dalšího člověka)
 
-Nahrané části z telefonu zůstávají v úložišti **14 dní**. Když u zápasu otevřeš nahrávání znovu,
+Nahrané části z telefonu zůstávají v úložišti **3 dny**. Když u zápasu otevřeš nahrávání znovu,
 dřívější části se ukážou v seznamu jako „už nahráno“. Přidáš k nim jen nové, šipkami je seřadíš podle času
 a dáš **Nahrát a zpracovat**. Video se pak spojí znovu celé (znovu se nahrávají jen nové části).
 
@@ -82,10 +82,11 @@ Přesná částka za AI je vždy v souhrnu běhu na GitHubu (Actions → Zpracov
 
 ## Úložiště a hlídání útraty
 
-- Hotová videa a výřezy smí zabrat nejvýš **9 GB** (zdarma je 10 GB). Video zápasu má po převodu
-  asi 1,5–2,5 GB, vejdou se tedy zhruba 4 zápasy. Když by se nové nevešlo, web nahrávání odmítne
-  a napíše, že je potřeba smazat starší videa. Stav místa je vidět na stránce nahrávání.
-- Nedokončená nahrávání se samy zruší po 3 dnech. Nahrané části z telefonu se smažou po 14 dnech
+- Hotová videa a výřezy smí zabrat nejvýš **50 GB** (zdarma je 10 GB, nad to 0,015 $ za GB měsíčně,
+  tj. při plném limitu asi 14 Kč měsíčně). Na web se ukládá verze v 720p, asi 1 GB na zápas,
+  vejde se tedy zhruba 45 zápasů (dvě sezóny). AI pracuje s plnou kvalitou. Když by se nové video
+  nevešlo, web nahrávání odmítne a napíše, že je potřeba smazat starší videa. Stav místa je vidět na stránce nahrávání.
+- Nedokončená nahrávání se samy zruší po 3 dnech. Nahrané části z telefonu se smažou po 3 dnech
   (do té doby k nim jde doplňovat). Smazání hotového videa ani výřezů to neovlivní.
 - Cloudflare pošle e-mail (na adresu účtu), kdyby útrata za měsíc dosáhla 1 $.
 - AI: v console.anthropic.com → Billing jde nastavit měsíční limit a vypnout automatické dobíjení.

@@ -84,7 +84,7 @@ async function api(req, env, url) {
     return { ok: true };
   }
   if (p === "/api/casti") {
-    // části nahrané k zápasu dřív (zůstávají 14 dní) – na webu jde k nim doplnit další
+    // části nahrané k zápasu dřív (zůstávají 3 dny) – na webu jde k nim doplnit další
     const zapas = cislo((await req.json()).zapas);
     const l = await env.VIDEA.list({ prefix: `syrove/${zapas}/`, include: ["customMetadata"] });
     return {
