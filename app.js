@@ -1702,8 +1702,10 @@
       return;
     }
     if (!("PushManager" in window) || !("Notification" in window)) return;
-    const reg = await navigator.serviceWorker.getRegistration();
-    if (!reg) return;
+    // service worker se registruje při startu – na první návštěvě chvíli počkat
+    const reg = (await navigator.serviceWorker.getRegistration()) ||
+      (IN_BETA_DIR ? null : await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(r, 4000))]));
+    if (!reg || !btn.isConnected) return;
     const label = async () => {
       const sub = await reg.pushManager.getSubscription();
       const on = sub && Notification.permission === "granted" && localStorage.getItem(LS_PUSH) === team;
