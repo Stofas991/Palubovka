@@ -166,7 +166,7 @@
   .b-team .b-ini { width: 56px !important; height: 56px !important; }
   .b-tabs { top: 0; width: 420px; }
   .beta #video:not(.reviewing) { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); gap: 0 20px; align-items: start; }
-  .beta #video:not(.reviewing) > .player-wrap, .beta #video:not(.reviewing) > .parts { grid-column: 1; }
+  .beta #video:not(.reviewing) > .player-wrap, .beta #video:not(.reviewing) > .pv, .beta #video:not(.reviewing) > .parts { grid-column: 1; }
   .beta #video:not(.reviewing) > #akce { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 56px; }
   .beta #video:not(.reviewing) .b-shots { display: flex; flex-direction: column; max-height: calc(100vh - 72px); }
   .beta #video:not(.reviewing) .b-shots > * { flex: none; }
@@ -408,3 +408,83 @@
 .b-yt textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px; background: var(--card); color: var(--text); resize: vertical; }
 .b-yt .b-yt-r { display: flex; gap: 8px; align-items: center; }
 .b-yt-err { color: #c0392b; margin: 0; }
+
+/* ---- nový přehrávač (jen /beta/) ---- */
+.pv { position: relative; background: #0d1119; border-radius: var(--radius); overflow: hidden; }
+.pv .player-wrap { border-radius: 0; }
+.pv video { cursor: pointer; }
+.pv-media { position: relative; }
+.pv-cap { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); max-width: calc(100% - 24px);
+  display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: rgba(13,17,25,.78); color: #fff;
+  font-size: 14px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: pv-in .2s ease-out; }
+.pv-cap small { opacity: .7; font-weight: 700; margin-left: 2px; }
+.pv-cap-d.d { color: #4ade80; } .pv-cap-d.n { color: #fca5a5; }
+@keyframes pv-in { from { opacity: 0; transform: translate(-50%, 6px); } }
+.pv-bar { padding: 4px 10px 8px; color: #e8ecf3; }
+.pv-track { position: relative; height: 30px; cursor: pointer; touch-action: none; }
+.pv-track::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.18); }
+.pv-buf, .pv-prog { position: absolute; left: 0; top: 13px; height: 4px; border-radius: 2px; pointer-events: none; }
+.pv-buf { background: rgba(255,255,255,.28); }
+.pv-prog { background: var(--accent); }
+.pv-knob { position: absolute; top: 9px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); pointer-events: none; }
+.pv-osa { position: absolute; inset: 0; pointer-events: none; }
+.pv-q { position: absolute; top: 2px; bottom: 2px; border-left: 1px dashed rgba(255,255,255,.45); }
+.pv-q i { position: absolute; top: -3px; left: 2px; font: 700 9px/1 system-ui, sans-serif; font-style: normal; color: rgba(255,255,255,.6); }
+.pv-d { position: absolute; top: 4px; width: 9px; height: 9px; margin-left: -4.5px; padding: 0; border: 0; border-radius: 50%; pointer-events: auto; cursor: pointer; }
+.pv-d::after { content: ""; position: absolute; inset: -8px -3px; } /* větší plocha pro prst */
+.pv-d.a { top: 19px; }
+.pv-d.d.h { background: var(--s1); } .pv-d.d.a { background: var(--s2); }
+.pv-d.n { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
+.pv-d.n.h { color: var(--s1); } .pv-d.n.a { color: var(--s2); }
+.pv-ctl { display: flex; align-items: center; gap: 2px; }
+.pv-ctl button { display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 6px; border: 0; border-radius: 10px; background: transparent; color: inherit; cursor: pointer; }
+.pv-ctl svg { width: 24px; height: 24px; fill: currentColor; }
+.pv-ctl .pv-play { background: var(--accent); color: #fff; min-width: 46px; }
+.pv-time { margin-left: 6px; font-size: 13px; font-variant-numeric: tabular-nums; opacity: .85; white-space: nowrap; }
+.pv-ctl .pv-reel { margin-left: auto; height: 30px; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.14); white-space: nowrap; }
+.pv-ctl .pv-rate { font-size: 13px; font-weight: 700; margin-left: auto; }
+.pv-ctl .pv-reel:not([hidden]) + .pv-rate { margin-left: 0; }
+.pv:fullscreen { display: flex; flex-direction: column; justify-content: center; border-radius: 0; background: #000; }
+.pv:fullscreen .pv-media { flex: 1; display: flex; }
+.pv:fullscreen .player-wrap { flex: 1; aspect-ratio: auto; }
+/* filtry v jednom řádku */
+.pv-f { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; }
+.pv-f select, .pv-f .reel-hrac select { appearance: none; -webkit-appearance: none; padding: 8px 28px 8px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600;
+  background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23888'/%3E%3C/svg%3E") no-repeat right 11px center / 9px; color: var(--text); max-width: 100%; }
+.pv-f .reel-hrac { display: contents; }
+.pv-f .reel-hrac.on select { border-color: var(--accent); color: var(--accent); }
+.pv-f .reel-go { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+.pv-f .reel-go .btn { flex: 1; justify-content: center; }
+.pv-f .reel-go .muted { flex: 1 1 100%; text-align: center; }
+/* seznam: právě hraná akce + sdílení */
+.pv-mode .shots-list li { position: relative; }
+.pv-mode .shots-list li.now > button[data-a] { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+.pv-mode .shots-list .sh-b { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+.pv-mode .shots-list .sh-b svg { width: 18px; height: 18px; fill: currentColor; }
+.pv-mode .shots-list .sh-b.ok { color: #16a34a; }
+.pv-mode .shots-list li > button[data-a] { padding-right: 52px; }
+/* telefon: video zůstává nahoře, seznam se posouvá pod ním */
+@media (max-width: 899px) {
+  .pv-mode:not(.reviewing) > .pv { position: sticky; top: var(--hdr, 0px); z-index: 6; box-shadow: 0 8px 18px rgba(0,0,0,.22); margin: 0 -16px; border-radius: 0; }
+}
+.reviewing > .pv { position: sticky; top: env(safe-area-inset-top); z-index: 11; }
+.reviewing .pv .player-wrap { position: relative; top: auto; box-shadow: none; }
+@media (min-width: 900px) and (hover: hover) {
+  .reviewing > .pv { grid-column: 1; grid-row: 1 / span 2; align-self: center; justify-self: center; position: relative; top: auto;
+    width: min(100%, calc((100vh - 110px) * 16 / 9)); }
+  .reviewing .pv .player-wrap { width: 100%; }
+}
+.pv-ctl [hidden] { display: none; }
+@media (max-width: 520px) {
+  .pv-ctl button { min-width: 38px; padding: 0 4px; }
+  .pv-ctl .pv-play { min-width: 44px; }
+  .pv-time .pv-tot { display: none; }
+  .pv-ctl .pv-reel:not([hidden]) + .pv-rate { display: none; }
+  .pv-ctl .pv-reel:not([hidden]) ~ [data-pv="fs"] { margin-left: 0; }
+}
+@media (hover: hover) {
+  .pv-ctl button:hover { background: rgba(255,255,255,.1); }
+  .pv-ctl .pv-play:hover { background: var(--accent); filter: brightness(1.08); }
+  .pv-mode .shots-list .sh-b:hover { background: var(--grid); color: var(--text); }
+}

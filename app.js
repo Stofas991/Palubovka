@@ -10,6 +10,8 @@
   const BETA = !!window.PALUBOVKA_BETA;
   const IN_BETA_DIR = /\/beta\//.test(location.pathname);
   const ROOT = IN_BETA_DIR ? "../" : "";
+  // nový přehrávač (vlastní ovládání, tečky střel na ose, popisek ve videu) – zatím jen v betě
+  const NOVY_PREHRAVAC = IN_BETA_DIR;
   const state = { liga: null, videa: {}, akce: {}, config: {}, boxes: new Map() };
   const LS_TEAM = "mujTym";
   const LS_TAB = "zapasyTab";
@@ -711,7 +713,10 @@
     const show = async (i, start, play) => {
       const x = vids[i];
       if (x.kind === "mp4") {
-        if (kind !== "mp4") { host.innerHTML = `<video controls playsinline preload="metadata"></video>`; video = host.querySelector("video"); yt = null; kind = "mp4"; cur = -1; }
+        if (kind !== "mp4") {
+          host.innerHTML = `<video ${NOVY_PREHRAVAC ? "" : "controls"} playsinline preload="metadata"></video>`; video = host.querySelector("video"); yt = null; kind = "mp4"; cur = -1;
+          if (NOVY_PREHRAVAC) video.addEventListener("click", () => (video.paused ? video.play().catch(() => {}) : video.pause()));
+        }
         if (cur !== i) video.src = x.url;
         cur = i;
         const go = () => { video.currentTime = start; if (play) video.play().catch(() => {}); };
@@ -741,6 +746,12 @@
       time: () => (kind === "mp4" ? video.currentTime : yt && yt.getCurrentTime ? yt.getCurrentTime() : 0),
       pause: () => (kind === "mp4" ? video.pause() : yt && yt.pauseVideo && yt.pauseVideo()),
       duration: () => (kind === "mp4" ? video.duration || 0 : yt && yt.getDuration ? yt.getDuration() : 0),
+      play: () => (kind === "mp4" ? video.play().catch(() => {}) : yt && yt.playVideo && yt.playVideo()),
+      paused: () => (kind === "mp4" ? video.paused : !(yt && yt.getPlayerState && yt.getPlayerState() === 1)),
+      seek: (t) => (kind === "mp4" ? (video.currentTime = t) : yt && yt.seekTo && yt.seekTo(t, true)),
+      rate: (r) => (kind === "mp4" ? (video.playbackRate = r) : yt && yt.setPlaybackRate && yt.setPlaybackRate(r)),
+      buffered: () => (kind === "mp4" && video.buffered.length ? video.buffered.end(video.buffered.length - 1) : 0),
+      video: () => video,
     };
   }
 
@@ -752,8 +763,29 @@
     const players = [...new Set(events.map((e) => e.hrac).filter(Boolean))].sort((x, y) => x.localeCompare(y, "cs"));
     let filter = "";
 
+    const ICO = {
+      play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+      pause: '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+      prev: '<svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 18V6z"/></svg>',
+      next: '<svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>',
+      back: '<svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16.2" font-size="6.5" text-anchor="middle" font-weight="700" font-family="system-ui">5</text></svg>',
+      fs: '<svg viewBox="0 0 24 24"><path d="M5 5h5v2H7v3H5zm9 0h5v5h-2V7h-3zM5 14h2v3h3v2H5zm12 0h2v5h-5v-2h3z"/></svg>',
+    };
+    const bar = NOVY_PREHRAVAC ? `<div class="pv-bar">
+        <div class="pv-track" id="pv-track" aria-label="Časová osa – klepni pro přetočení"><div class="pv-buf" id="pv-buf"></div><div class="pv-prog" id="pv-prog"></div><div class="pv-osa" id="pv-osa"></div><div class="pv-knob" id="pv-knob"></div></div>
+        <div class="pv-ctl">
+          <button data-pv="prev" aria-label="Předchozí akce" title="Předchozí akce">${ICO.prev}</button>
+          <button data-pv="back" aria-label="5 sekund zpět" title="5 s zpět">${ICO.back}</button>
+          <button data-pv="play" class="pv-play" aria-label="Přehrát / pauza">${ICO.play}</button>
+          <button data-pv="next" aria-label="Další akce" title="Další akce">${ICO.next}</button>
+          <span class="pv-time" id="pv-time">0:00</span>
+          <button class="pv-reel" id="pv-reel" hidden></button>
+          <button data-pv="rate" class="pv-rate" id="pv-rate" title="Rychlost přehrávání">1×</button>
+          <button data-pv="fs" aria-label="Celá obrazovka" title="Celá obrazovka">${ICO.fs}</button>
+        </div></div>` : "";
+    if (NOVY_PREHRAVAC) el.classList.add("pv-mode");
     el.innerHTML = `
-      <div class="player-wrap" id="pw"></div>
+      ${NOVY_PREHRAVAC ? `<div class="pv" id="pv"><div class="pv-media"><div class="player-wrap" id="pw"></div><div class="pv-cap" id="pv-cap" hidden></div></div>${bar}</div>` : `<div class="player-wrap" id="pw"></div>`}
       ${vids.length > 1 ? `<div class="parts">${vids.map((x, i) => `<button data-i="${i}" class="${i === 0 ? "on" : ""}">${esc(x.nazev || `Část ${i + 1}`)}</button>`).join("")}</div>` : ""}
       <div id="akce"></div>
       ${events.length ? `<h2 class="section">Momenty zápasu</h2><div class="card">
@@ -792,8 +824,136 @@
       seekTo(e.v, e.s - 3); // 3 s před akcí
     });
 
+    if (NOVY_PREHRAVAC) ovladani(el, P, seekTo, ICO);
     await (jump && jump.t != null ? select(jump.v, Math.max(0, jump.t - 4), true) : select(0));
     renderAkce(g, vids, P, seekTo, jump && jump.hrac, jump && jump.vysl);
+  }
+
+  // Vlastní ovládání přehrávače: osa s tečkami střel a čtvrtinami, skok na předchozí/další akci,
+  // 5 s zpět, rychlost, celá obrazovka a popisek právě přehrávané akce přímo ve videu.
+  // Seznam střel (P.pv.rows) a sestřih dodává renderAkce.
+  function ovladani(el, P, seekTo, ICO) {
+    const pv = (P.pv = { rows: [], qs: [], label: () => "", reel: () => null, krok: null, stopReel: () => {}, idx: () => -1 });
+    const $ = (id) => el.querySelector("#" + id);
+    const track = $("pv-track");
+    let osaKey = "", rate = 1, tazeni = false, lastNow = null;
+    const fmt = (t) => fmtSec(Math.max(0, Math.floor(t || 0)));
+    const okno = (a, t) => (a.v || 0) === P.part() && t >= a.t - 4.5 && t <= a.t + 3;
+    const kresliOsu = () => {
+      const d = P.duration(), part = P.part();
+      const key = `${d}|${part}|${pv.rows.length}|${pv.rows[0]?.t}|${pv.qs.length}`;
+      if (key === osaKey || !d) return;
+      osaKey = key;
+      const pct = (t) => `${Math.min(100, Math.max(0, (t / d) * 100)).toFixed(2)}%`;
+      $("pv-osa").innerHTML =
+        pv.qs.filter((m) => (m.v || 0) === part).map((m, i) => `<span class="pv-q" style="left:${pct(m.t)}"><i>${m.body >= 5 ? "P" : m.body || i + 1}</i></span>`).join("") +
+        pv.rows.filter((a) => (a.v || 0) === part).map((a) => `<button class="pv-d ${a.stav === "dano" ? "d" : "n"} ${a.tym === pv.home ? "h" : "a"}" style="left:${pct(a.t)}" data-pvd="${pv.idx(a)}" aria-label="${esc(pv.label(a).replace(/<[^>]+>/g, ""))}"></button>`).join("");
+    };
+    pv.redraw = () => { osaKey = ""; kresliOsu(); };
+    const tick = () => {
+      if (!document.body.contains(el)) return clearInterval(timer);
+      const t = P.time(), d = P.duration();
+      if (!tazeni && d) {
+        $("pv-prog").style.width = `${(t / d) * 100}%`;
+        $("pv-knob").style.left = `${(t / d) * 100}%`;
+        $("pv-buf").style.width = `${(P.buffered() / d) * 100}%`;
+      }
+      $("pv-time").innerHTML = d ? `${fmt(t)}<span class="pv-tot"> / ${fmt(d)}</span>` : fmt(t);
+      el.querySelector(".pv-play").innerHTML = P.paused() ? ICO.play : ICO.pause;
+      kresliOsu();
+      // popisek ve videu + zvýraznění v seznamu
+      const r = pv.reel();
+      const a = r ? r.items[r.i] : pv.rows.find((x) => okno(x, t));
+      const cap = $("pv-cap");
+      if (a && okno(a, t)) {
+        cap.innerHTML = `<span class="pv-cap-d ${a.stav === "dano" ? "d" : "n"}">${a.stav === "dano" ? "●" : "○"}</span>${pv.label(a)}${r ? `<small>${r.i + 1}/${r.items.length}</small>` : ""}`;
+        cap.hidden = false;
+      } else cap.hidden = true;
+      const now = a && okno(a, t) ? pv.idx(a) : null;
+      if (now !== lastNow) {
+        lastNow = now;
+        document.querySelectorAll("#shots .now").forEach((x) => x.classList.remove("now"));
+        const li = now != null && document.querySelector(`#shots [data-a="${now}"]`);
+        if (li) {
+          li.closest("li").classList.add("now");
+          // při sestřihu se seznam posouvá s ním (pod přilepeným videem)
+          if (r) {
+            const pvBox = el.querySelector("#pv").getBoundingClientRect(), b = li.getBoundingClientRect();
+            const sticky = getComputedStyle(el.querySelector("#pv")).position === "sticky";
+            const shots = document.getElementById("shots");
+            if (shots && shots.scrollHeight > shots.clientHeight + 4 && getComputedStyle(shots).overflowY === "auto") li.scrollIntoView({ block: "nearest" });
+            else if (sticky && (b.top < pvBox.bottom || b.bottom > innerHeight - 80)) scrollBy({ top: b.top - pvBox.bottom - 12, behavior: "smooth" });
+          }
+        }
+      }
+      const rb = $("pv-reel");
+      rb.hidden = !r;
+      if (r) rb.textContent = "✕ Sestřih";
+    };
+    const timer = setInterval(tick, 200);
+    // výška hlavičky – pod ní se na telefonu přilepí video
+    const hdr = document.querySelector("header.top");
+    document.documentElement.style.setProperty("--hdr", `${hdr && getComputedStyle(hdr).position === "sticky" ? hdr.offsetHeight : 0}px`);
+    $("pv-reel").onclick = () => pv.stopReel();
+    // posun po ose (klepnutí i tažení)
+    const naOsu = (e) => {
+      const b = track.getBoundingClientRect(), d = P.duration();
+      const f = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width));
+      $("pv-prog").style.width = $("pv-knob").style.left = `${f * 100}%`;
+      return f * d;
+    };
+    track.addEventListener("pointerdown", (e) => {
+      const dot = e.target.closest("[data-pvd]");
+      if (dot) return;
+      tazeni = true; track.setPointerCapture(e.pointerId); naOsu(e);
+    });
+    track.addEventListener("pointermove", (e) => { if (tazeni) naOsu(e); });
+    track.addEventListener("pointerup", (e) => { if (!tazeni) return; tazeni = false; pv.stopReel(); P.seek(naOsu(e)); });
+    track.addEventListener("click", (e) => {
+      const dot = e.target.closest("[data-pvd]");
+      if (!dot) return;
+      pv.stopReel();
+      const a = pv.byIdx(Number(dot.dataset.pvd));
+      if (a) seekTo(a.v || 0, a.t - 4);
+    });
+    const skok = (smer) => {
+      const r = pv.reel();
+      if (r) return pv.krok(smer);
+      const t = P.time(), part = P.part();
+      const rows = pv.rows.slice().sort((x, y) => (x.v || 0) - (y.v || 0) || x.t - y.t);
+      const za = (a) => (a.v || 0) > part || ((a.v || 0) === part && a.t - 4 > t + 0.5);
+      const a = smer > 0 ? rows.find(za) : rows.filter((x) => (x.v || 0) < part || ((x.v || 0) === part && x.t - 4 < t - 2)).pop();
+      if (a) seekTo(a.v || 0, a.t - 4);
+    };
+    el.querySelector(".pv-ctl").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-pv]");
+      if (!b) return;
+      const k = b.dataset.pv;
+      if (k === "play") P.paused() ? P.play() : P.pause();
+      else if (k === "back") P.seek(Math.max(0, P.time() - 5));
+      else if (k === "prev" || k === "next") skok(k === "next" ? 1 : -1);
+      else if (k === "rate") {
+        const rs = [1, 1.5, 2, 0.5];
+        rate = rs[(rs.indexOf(rate) + 1) % rs.length];
+        P.rate(rate); b.textContent = `${String(rate).replace(".", ",")}×`;
+      } else if (k === "fs") {
+        const box = el.querySelector("#pv"), v = P.video();
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (box.requestFullscreen) box.requestFullscreen().catch(() => v && v.webkitEnterFullscreen && v.webkitEnterFullscreen());
+        else if (v && v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+      }
+      tick();
+    });
+    // klávesy (mimo potvrzování akcí): mezerník, ←/→ = předchozí/další akce
+    const onKey = (e) => {
+      if (!document.body.contains(el)) return document.removeEventListener("keydown", onKey);
+      if (el.classList.contains("reviewing") || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target.closest && e.target.closest("input, textarea, select, button, [contenteditable]")) return;
+      if (e.key === " ") { P.paused() ? P.play() : P.pause(); e.preventDefault(); }
+      else if (e.key === "ArrowRight") { skok(1); e.preventDefault(); }
+      else if (e.key === "ArrowLeft") { skok(-1); e.preventDefault(); }
+    };
+    document.addEventListener("keydown", onKey);
   }
 
   // ---------- střely z videa (data/akce.json) ----------
@@ -972,10 +1132,24 @@
         }, 250);
         hrajReel();
       };
+      const popisek = (a) => {
+        const p = a.hrac && people.get(a.hrac);
+        const who = p ? `<b>#${esc(p.cislo)}</b> ${esc(p.jmeno)}` : esc(teamOf(a.tym)?.nazev || "neurčeno");
+        return `${who} · ${a.stav === "dano" ? "koš" : "nedáno"} ${typTxt(a)}`;
+      };
+      const pvSync = (rows) => {
+        if (!P.pv) return;
+        Object.assign(P.pv, {
+          rows, home: g.domaci.id, qs, label: popisek,
+          reel: () => reel, krok, stopReel: () => stopReel(), idx: (a) => list.indexOf(a), byIdx: (i) => list[i],
+        });
+        P.pv.redraw();
+      };
       const draw = () => {
         const rows = vyber();
+        pvSync(rows);
         const pts = rows.filter((a) => a.stav === "dano").reduce((x, a) => x + (a.body || (isFT(a) ? 1 : 2)), 0);
-        host.querySelector("#osa").innerHTML = osa(rows);
+        host.querySelector("#osa").innerHTML = NOVY_PREHRAVAC ? "" : osa(rows);
         const sel = host.querySelector("#reel-hrac"); sel.value = f.hrac; host.querySelector(".reel-hrac").classList.toggle("on", !!f.hrac);
         const kdo = !f.hrac ? "" : f.hrac.startsWith("tym:") ? esc(teamOf(f.hrac.slice(4))?.nazev || "") : `<b>${esc(people.get(f.hrac)?.cislo || "")}</b> ${esc(people.get(f.hrac)?.jmeno || f.hrac)}`;
         host.querySelector("#reel-kdo").innerHTML = f.hrac ? `<div class="reel-kdo"><span>Vybráno: ${kdo}</span><button data-zrus>✕ Všichni</button></div>` : "";
@@ -991,7 +1165,7 @@
           const q = qs.length ? ctvrtinaOf(qs, a) : -1;
           const head = q !== lastQ && q > 0 ? `<li class="q-head">${qTxt(q)}</li>` : "";
           lastQ = q;
-          return `${head}<li><button data-a="${list.indexOf(a)}"><span class="t">${fmtSec(a.t)}</span>
+          return `${head}<li>${NOVY_PREHRAVAC ? `<button class="sh-b" data-sh="${list.indexOf(a)}" aria-label="Sdílet tuhle akci" title="Sdílet odkaz na akci"><svg viewBox="0 0 24 24"><path d="M14 4h6v6h-2V7.4l-7.3 7.3-1.4-1.4L16.6 6H14zM5 6h6v2H6v10h10v-5h2v7H4V6z"/></svg></button>` : ""}<button data-a="${list.indexOf(a)}"><span class="t">${fmtSec(a.t)}</span>
           <span><span class="${a.stav === "dano" ? "made" : "miss"}">${a.stav === "dano" ? "●" : "○"}</span> ${pname(a) || "<span class='muted'>neurčeno</span>"}<br>
           <span class="who">${a.stav === "dano" ? "koš" : "nedáno"} · ${typTxt(a)}${vids.length > 1 ? ` · ${esc(vids[a.v]?.nazev || `část ${(a.v || 0) + 1}`)}` : ""}</span></span></button></li>`;
         }).join("") + toggle : `<li class="empty small">Nic tu není.</li>`;
@@ -1003,7 +1177,15 @@
       };
       host.innerHTML = `${BETA ? "" : `<h2 class="section">Střely z videa</h2>`}<div class="card ${BETA ? "b-shots" : ""}">${BETA ? `<div class="b-cardh pad b-shots-h"><span>Střely z videa</span></div>` : ""}
         ${shots.length ? `<div class="pad vstats">${teamLine(g.domaci)}${teamLine(g.hoste)}</div>
-        <div class="pad reel-f">
+        ${NOVY_PREHRAVAC ? `<div class="pad pv-f">
+          <label class="reel-hrac"><select id="reel-hrac" aria-label="Hráč"><option value="">Všichni hráči</option>${playerOpts()}</select></label>
+          <select data-k="vysl" aria-label="Výsledek"><option value="dano">Dané koše</option><option value="nedano">Nedané</option><option value="">Dané i nedané</option></select>
+          <select data-k="typ" aria-label="Typ střely"><option value="">Všechny typy</option><option value="2">Za 2</option><option value="3">Za 3</option><option value="TH">Trestné hody</option></select>
+          ${qs.length ? `<select data-k="q" aria-label="Čtvrtina"><option value="">Celý zápas</option>${[...new Set(qs.map((m, i) => m.body || i + 1))].map((n) => `<option value="${n}">${n >= 5 ? "Prodloužení" : `${n}. čtvrtina`}</option>`).join("")}</select>` : ""}
+          <div id="reel-kdo" hidden></div>
+          <div class="reel-go"><button class="btn primary" id="reel-go"></button><span class="muted small" id="reel-info"></span></div>
+          <div id="reel" hidden></div><div id="osa" hidden></div>
+        </div>` : `<div class="pad reel-f">
           <label class="reel-hrac ${BETA ? "b-frow" : ""}"><span>${BETA ? "Hráč" : "Čí střely"}</span>
             <select id="reel-hrac"><option value="">${BETA ? "Všichni hráči" : "Všichni hráči (oba týmy)"}</option>${playerOpts()}</select></label>
           <div id="reel-kdo"></div>
@@ -1013,16 +1195,29 @@
           <div class="reel-go"><button class="btn primary" id="reel-go"></button><span class="muted small" id="reel-info"></span></div>
           <div id="reel"></div>
           <div id="osa"></div>
-        </div>
+        </div>`}
         <ul class="events shots-list" id="shots"></ul>` : `<p class="pad muted" style="margin:0">${!editor() ? "Střely z videa se teprve připravují." : waiting ? `AI našla ${waiting} ${waiting === 1 ? "možnou akci" : waiting < 5 ? "možné akce" : "možných akcí"} u košů. Projdi je a ke každé klikni, kdo střílel – trvá to pár minut.` : "Zatím žádné potvrzené střely."}</p>`}
         ${editor() ? `<div class="pad"><button class="btn ${waiting ? "primary" : ""}" id="review">${waiting ? `Potvrdit akce (${waiting} čeká)` : "Upravit akce"}</button></div>` : ""}</div>`;
       if (shots.length) {
         draw();
-        host.querySelectorAll("[data-k]").forEach((b) => b.onclick = () => { f[b.dataset.k] = b.dataset.v; if (BETA) rozbaleno = false; stopReel(); draw(); });
+        host.querySelectorAll("[data-k]").forEach((b) => {
+          if (b.tagName === "SELECT") { b.value = f[b.dataset.k]; b.onchange = () => { f[b.dataset.k] = b.value; rozbaleno = false; stopReel(); draw(); }; }
+          else b.onclick = () => { f[b.dataset.k] = b.dataset.v; if (BETA) rozbaleno = false; stopReel(); draw(); };
+        });
         host.querySelector("#reel-hrac").onchange = (e) => { f.hrac = e.target.value; if (BETA) rozbaleno = false; stopReel(); draw(); };
         host.querySelector("#reel-go").onclick = startReel;
         const jdi = (ev) => { const b = ev.target.closest("[data-a]"); if (b) { stopReel(); const a = list[Number(b.dataset.a)]; seekTo(a.v || 0, a.t - 4); } };
-        host.querySelector("#shots").onclick = jdi;
+        host.querySelector("#shots").onclick = async (ev) => {
+          const sh = ev.target.closest("[data-sh]");
+          if (!sh) return jdi(ev);
+          const a = list[Number(sh.dataset.sh)];
+          const url = `${location.origin}${location.pathname}#/zapas/${g.id}/t${a.v || 0}-${a.t}`;
+          const text = `${g.domaci.nazev} – ${g.hoste.nazev}: ${popisek(a).replace(/<[^>]+>/g, "")} (${fmtSec(a.t)})`;
+          try {
+            if (navigator.share) await navigator.share({ title: "Palubovka", text, url });
+            else { await navigator.clipboard.writeText(url); sh.classList.add("ok"); setTimeout(() => sh.classList.remove("ok"), 1500); }
+          } catch (_) { /* zrušeno */ }
+        };
         host.querySelector("#osa").onclick = jdi;
         const pv = document.querySelector("#pw video");
         if (pv && !pv.duration) pv.addEventListener("loadedmetadata", draw, { once: true });
