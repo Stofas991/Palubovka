@@ -10,8 +10,8 @@
   const BETA = !!window.PALUBOVKA_BETA;
   const IN_BETA_DIR = /\/beta\//.test(location.pathname);
   const ROOT = IN_BETA_DIR ? "../" : "";
-  // nový přehrávač (vlastní ovládání, tečky střel na ose, popisek ve videu) – zatím jen v betě
-  const NOVY_PREHRAVAC = IN_BETA_DIR;
+  // nový přehrávač (vlastní ovládání, tečky střel na ose, popisek ve videu, HD/SD, přednačítání)
+  const NOVY_PREHRAVAC = true;
   const state = { liga: null, videa: {}, akce: {}, config: {}, boxes: new Map() };
   const LS_TEAM = "mujTym";
   const LS_TAB = "zapasyTab";
