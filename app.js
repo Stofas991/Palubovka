@@ -10,7 +10,7 @@
   const BETA = !!window.PALUBOVKA_BETA;
   const IN_BETA_DIR = /\/beta\//.test(location.pathname);
   const ROOT = IN_BETA_DIR ? "../" : "";
-  const NOVY_VZHLED = IN_BETA_DIR; // modrý vzhled (beta/novy.css) – zatím jen v betě
+  const NOVY_VZHLED = true; // modrý vzhled (beta/novy.css); false = původní vzhled (a odebrat novy.css z index.html)
   const emo = (e) => (NOVY_VZHLED ? "" : `${e} `);
   // nový přehrávač (vlastní ovládání, tečky střel na ose, popisek ve videu, HD/SD, přednačítání)
   const NOVY_PREHRAVAC = true;
