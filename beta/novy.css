@@ -8,7 +8,6 @@
   --radius: 0px;
   --s1: #1467c4; --s2: #e4611c;
   --cond: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
-  --hriste: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 300' fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cpath d='M280 1H0V299H280M0 114A36 36 0 0 1 0 186M280 18H220A135 135 0 0 0 220 282H280M280 101H164V199H280M164 114A36 36 0 0 0 164 186M248 125A25 25 0 0 0 248 175'/%3E%3Cpath d='M164 114A36 36 0 0 1 164 186' stroke-dasharray='6 6'/%3E%3Ccircle cx='248' cy='150' r='5'/%3E%3Cpath d='M256 132V168'/%3E%3C/svg%3E");
   --dres: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 52' preserveAspectRatio='none'%3E%3Cpath d='M14 1C14 9 18 13 24 13S34 9 34 1H41C41 10 42 17 47 21V51H1V21C6 17 7 10 7 1Z'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark) {
@@ -44,12 +43,6 @@ body.beta { font-family: Barlow, system-ui, sans-serif; font-size: 17px; overflo
 .beta main > .back::before, .beta main > .b-hero::before, .beta main > .b-phero::before, .beta main > .b-thead::before, .n-hero::before,
 .beta main:is([data-page="tabulka"], [data-page="statistiky"], [data-page="videa"], [data-page="nahrat"]) > h2.section:first-child::before {
   content: ""; position: absolute; z-index: -2; inset: -1px calc(50% - 50vw) 0; background: var(--klub);
-}
-/* čáry hřiště */
-.beta main > .b-hero::after, .beta main > .b-phero::after, .n-hero::after,
-.beta main:is([data-page="tabulka"], [data-page="statistiky"], [data-page="videa"], [data-page="nahrat"]) > h2.section:first-child::after {
-  content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw) 0; pointer-events: none; opacity: .15;
-  background: var(--hriste) right center / auto 150% no-repeat;
 }
 .beta main > .back { display: block; padding: 10px 0 0; color: #cfe1f5; font-weight: 500; }
 .beta main > h2.section:first-child { font-family: var(--cond); font-weight: 800; font-size: 52px; line-height: 1; padding: 26px 0 28px; margin-bottom: 18px !important; }
@@ -97,24 +90,23 @@ body.beta { font-family: Barlow, system-ui, sans-serif; font-size: 17px; overflo
 .beta .b-chip.v { background: var(--accent); color: var(--bg); }
 .beta .b-chip.p { background: none; color: var(--text); box-shadow: inset 0 0 0 2px var(--text); }
 
-/* ---- úvod: příští zápas ---- */
-.n-hero { padding: 20px 0 0; }
-.n-foto { position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); overflow: hidden; pointer-events: none; }
-.n-kdy { margin: 0; font-size: 17px; font-weight: 500; color: #d6e6f8; }
-.n-hero h1 { margin: 8px 0 0; font-family: var(--cond); font-weight: 800; font-size: clamp(64px, 19vw, 128px); line-height: .84; max-width: 9ch; text-wrap: balance; }
-.n-hero h1 a { text-decoration: none; }
-.n-hero h1.dl { font-size: clamp(50px, 14.5vw, 104px); }
-.n-cas { margin: 16px 0 0; font-family: var(--cond); font-weight: 700; font-size: 32px; line-height: 1; }
-.n-cas a { text-decoration: none; }
-.n-info { margin: 10px 0 0; font-size: 16px; color: #d6e6f8; max-width: 34ch; }
-.n-info a { color: #fff; text-underline-offset: 3px; }
-.n-liska { position: absolute; right: -48px; top: 34px; width: 188px; height: auto; }
-.n-hero .b-strip { display: flex; gap: 22px; padding: 14px 0 16px; margin-top: 22px; border-top: 1px solid rgba(255,255,255,.35); color: #fff; }
-.n-hero .b-strip > i { display: none; }
-.n-hero .b-strip b { font-family: var(--cond); font-size: 32px; font-weight: 800; line-height: 1; }
-.n-hero .b-strip small { color: #d6e6f8; font-size: 15px; }
-.n-hero .b-strip .form { margin-left: auto; }
-.n-hero .b-strip em { display: none; }
+/* ---- úvod: příští zápas jako duel, uprostřed středový kruh ---- */
+.n-hero { padding: 22px 0 26px; overflow: visible; }
+.n-hlava { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
+.n-hlava h1 { margin: 0; font-family: var(--cond); font-weight: 800; font-size: 44px; line-height: 1; }
+.n-hlava span { font-family: var(--cond); font-weight: 700; font-size: 26px; color: #d6e6f8; }
+.n-duel { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; margin: 22px 0 24px; }
+.n-tym { display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; }
+.n-tym .b-crest { width: 84px !important; height: 90px !important; font-size: 30px; }
+.n-tym span:not(.b-ini) { margin-top: 12px; font-family: var(--cond); font-weight: 800; font-size: 24px; line-height: .95; }
+.n-tym small { margin-top: 5px; font-size: 14px; color: #d6e6f8; }
+.n-kruh { width: 154px; height: 154px; border-radius: 50%; border: 2px solid rgba(255,255,255,.45); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; text-decoration: none; font-family: var(--cond); line-height: 1; }
+.n-kruh span { font-size: 19px; font-weight: 700; color: #d6e6f8; }
+.n-kruh b { font-size: 25px; font-weight: 800; margin-top: 2px; white-space: nowrap; }
+.n-kruh strong { font-size: 52px; font-weight: 800; line-height: .9; margin-top: 5px; }
+.n-pata { display: flex; flex-direction: column; align-items: center; gap: 16px; font-size: 16px; text-align: center; }
+.n-pata > a:first-child:not(.btn) { text-underline-offset: 3px; }
+.beta .n-pata .btn { border-color: #fff; color: #fff; font-family: var(--cond); font-size: 21px; font-weight: 700; padding: 8px 18px; }
 
 /* poslední zápas */
 .beta .b-last > .b-cardh { padding: 10px 0 0; margin: 0; }
@@ -300,7 +292,6 @@ body.beta { font-family: Barlow, system-ui, sans-serif; font-size: 17px; overflo
 .footer { font-size: 14px; text-align: left; margin: 44px 0 20px; }
 
 /* míň věcí najednou */
-.n-vice { margin: 20px 0 0; } .n-vice .btn { border-color: #fff; color: #fff; font-family: var(--cond); font-size: 21px; font-weight: 700; padding: 8px 18px; }
 .n-det { margin: 0; } .n-det > summary { list-style: none; cursor: pointer; padding: 12px 0; min-height: 44px; font-size: 16px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .n-det > summary::-webkit-details-marker { display: none; }
 .n-det[open] > summary { color: var(--muted); }
@@ -312,14 +303,13 @@ body.beta { font-family: Barlow, system-ui, sans-serif; font-size: 17px; overflo
 
 /* doladění */
 .b-hero + .b-pane { padding-top: 28px; } .beta .up-cta { margin: 0 0 26px; }
-.b-thead ~ .b-home .b-strip { padding: 0; } .b-thead ~ .b-home .b-strip b { font-family: var(--cond); font-size: 32px; font-weight: 800; line-height: 1; } .b-thead ~ .b-home .b-strip small { font-size: 15px; }
-.b-thead ~ .b-home .b-strip > i { display: none; }
+.b-home .b-strip { padding: 0; } .b-home .b-strip b { font-family: var(--cond); font-size: 32px; font-weight: 800; line-height: 1; } .b-home .b-strip small { font-size: 15px; }
+.b-home .b-strip > i { display: none; }
 .beta .b-next { overflow: visible; } .beta .b-cardh.soft { background: none; }
 .b-nx-date strong { font-family: var(--cond); font-size: 34px; letter-spacing: 0; } .b-nx-time { border-radius: 0; background: none; padding: 0; font-size: 18px; }
 .b-nx-foot, .b-nx-place { font-size: 15px; }
 .beta .b-last-btn .btn:not([href$="/video"]) { background: none; border-color: var(--rule); color: var(--text); }
 .beta .b-isme:not(.on) { background: var(--klub-tm); color: #fff; }
-.beta main > .b-hero::after { background-size: auto 112%; }
 .beta .res { border-radius: 0; } .beta .res.v { color: var(--accent); }
 .pv-cap[hidden] { display: none; }
 
@@ -330,15 +320,13 @@ body.beta { font-family: Barlow, system-ui, sans-serif; font-size: 17px; overflo
   .b-palbar, .b-top { padding-left: 24px; padding-right: 24px; }
   .b-brand strong { font-size: 36px; }
   .beta main > h2.section:first-child { font-size: 80px; padding: 34px 0 36px; margin-bottom: 26px !important; }
-  .n-hero { padding-top: 34px; min-height: 430px; display: flex; flex-direction: column; }
-  .n-hero .b-strip { margin-top: auto; }
-  .n-hero .n-info { margin-bottom: 0; } .n-hero .n-vice { margin: 22px 0 30px; }
-  .n-hero h1 { font-size: 140px; } .n-hero h1.dl { font-size: 108px; max-width: 11ch; }
-  .n-cas { font-size: 44px; margin-top: 20px; }
-  .n-info { max-width: none; font-size: 18px; }
-  .n-liska { width: 330px; right: calc(50% - 530px); top: auto; bottom: 92px; }
-  .beta .n-hero::after { opacity: .26; }
-  .n-hero .b-strip { gap: 40px; justify-content: flex-start; } .n-hero .b-strip .form { margin-left: 0; }
+  .n-hero { padding: 34px 0 40px; }
+  .n-hlava { justify-content: center; gap: 18px; } .n-hlava h1 { font-size: 60px; } .n-hlava span { font-size: 34px; }
+  .n-duel { max-width: 1060px; margin: 26px auto 28px; gap: 32px; }
+  .n-tym .b-crest { width: 168px !important; height: 180px !important; font-size: 58px; }
+  .n-tym span:not(.b-ini) { font-size: 46px; margin-top: 16px; } .n-tym small { font-size: 17px; }
+  .n-kruh { width: 280px; height: 280px; } .n-kruh span { font-size: 28px; } .n-kruh b { font-size: 42px; } .n-kruh strong { font-size: 100px; }
+  .n-pata { flex-direction: row; justify-content: center; gap: 28px; font-size: 18px; }
   .b-home { grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; padding-top: 40px; }
   .b-main { gap: 48px; }
   .b-main > .b-next { grid-column: 1 / -1; }
@@ -368,8 +356,9 @@ body.beta { font-family: Barlow, system-ui, sans-serif; font-size: 17px; overflo
   .b-pgrid { gap: 56px; }
 }
 @media (max-width: 899px) {
-  /* telefon: čisté modré pole bez čar pod textem, tabulka bez formy, žebříčky bez proužků */
-  .beta main > .b-hero::after, .beta main > .b-phero::after, .beta .n-hero::after { display: none; }
+  .n-duel { align-items: start; gap: 4px; } .n-kruh { margin-top: 2px; }
+  .n-tym span:not(.b-ini) { margin: 14px -14px 0; max-width: 106px; font-size: 22px; } .n-tym { position: relative; z-index: 1; }
+  /* telefon: tabulka bez formy, žebříčky bez proužků */
   .b-home, .b-main, .b-side { gap: 56px; } .lead-grid { gap: 52px; }
   .beta main[data-page="tabulka"] :is(th, td):last-child { display: none; }
   .beta main[data-page="tabulka"] :is(th, td) { padding: 13px 6px !important; }

@@ -2125,11 +2125,12 @@
       const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
       const side = (t) => `<a class="b-nx-team" href="#/tym/${t.id}">${crest(t, 52)}<span>${esc(t.nazev)}</span></a>`;
       const kdy = parseDate(next.datum);
-      if (NOVY_VZHLED && my) hero = `<p class="n-kdy">Příští zápas ${zaKdy(dnyDo(next.datum))}, ${home ? "doma" : "venku"}</p>
-        <h1 class="${opp.nazev.length > 14 ? "dl" : ""}"><a href="#/tym/${opp.id}">${esc(opp.nazev)}</a></h1>
-        <p class="n-cas"><a href="#/zapas/${next.id}">${DNY[kdy.getDay()]} ${kdy.getDate()}. ${MES[kdy.getMonth()]}${next.cas ? ` v ${next.cas}` : ""}</a></p>
-        <p class="n-info">${place ? `<a href="${mapUrl}" target="_blank" rel="noopener">${esc(place)}</a>` : ""}</p>
-        <p class="n-vice"><a class="btn" href="#/zapas/${next.id}">Co čekat od soupeře</a></p>`;
+      const duel = (t) => `<a class="n-tym" href="#/tym/${t.id}">${crest(t, 96)}<span>${esc(t.nazev)}</span><small>${t.id === next.domaci.id ? "domácí" : "hosté"}</small></a>`;
+      if (NOVY_VZHLED && my) hero = `<div class="n-hlava"><h1>Příští zápas</h1><span>${zaKdy(dnyDo(next.datum))}</span></div>
+        <div class="n-duel">${duel(next.domaci)}
+          <a class="n-kruh" href="#/zapas/${next.id}"><span>${DNY[kdy.getDay()]}</span><b>${kdy.getDate()}. ${MES[kdy.getMonth()]}</b>${next.cas ? `<strong>${next.cas}</strong>` : ""}</a>
+          ${duel(next.hoste)}</div>
+        <div class="n-pata">${place ? `<a href="${mapUrl}" target="_blank" rel="noopener">${esc(place)}</a>` : ""}<a class="btn" href="#/zapas/${next.id}">Co čekat od soupeře</a></div>`;
       else main += `<section class="card b-next">
         <div class="b-cardh soft"><span>Příští zápas</span><span>${zaKdy(dnyDo(next.datum))}</span></div>
         <div class="b-nx">
@@ -2164,7 +2165,7 @@
     const head = isOther ? `<a class="back" href="#/tabulka" onclick="if(history.length>1){history.back();return false}">‹ Zpět</a>
       <div class="card b-thead">${crest(tObj, 52)}<div class="b-thead-n"><small class="muted">Tým · ${esc(state.liga.nazev || "")}</small><h1>${esc(tObj.nazev)}</h1></div>
         <button class="btn ${myTeam() === team ? "" : "primary"}" id="setmine">${myTeam() === team ? "✓ Můj tým" : "☆ Nastavit jako můj tým"}</button></div>` : "";
-    app.innerHTML = `${head}${NOVY_VZHLED && !isOther && (hero || strip) ? `<section class="n-hero">${hero}${isMyClub(tObj) && hero ? `<div class="n-foto"><img class="n-liska" src="${ROOT}assets/logo-bilovice.png" alt=""></div>` : ""}${strip}</section>` : ""}<div class="b-home"><div class="b-main">${NOVY_VZHLED && !isOther ? "" : strip}${main}</div>
+    app.innerHTML = `${head}${NOVY_VZHLED && !isOther ? `<section class="n-hero">${hero || `<div class="n-hlava"><h1>${esc(tObj.nazev)}</h1><span>další zápas zatím není v rozpisu</span></div>`}</section>` : ""}<div class="b-home"><div class="b-main">${strip}${main}</div>
       <aside class="b-side">${isOther || NOVY_VZHLED ? "" : `<section class="card pad b-lead" id="b-lead" hidden></section>`}<section class="card b-roster" id="b-roster" hidden></section></aside></div>` + footer();
     const sm = document.getElementById("setmine");
     if (sm) sm.onclick = () => { localStorage.setItem(LS_TEAM, myTeam() === team ? "" : team); brandBeta(); again(); };
