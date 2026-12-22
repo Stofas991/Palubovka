@@ -8,6 +8,8 @@
   --radius: 0px;
   --s1: #1467c4; --s2: #e4611c;
   --cond: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --kos-p: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='300' viewBox='0 0 170 300' fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cpath d='M168 0V300M168 18H108A135 135 0 0 0 108 282H168M168 101H52V199H168M52 114A36 36 0 0 0 52 186M136 125A25 25 0 0 0 136 175M144 132V168'/%3E%3Cpath d='M52 114A36 36 0 0 1 52 186' stroke-dasharray='6 6'/%3E%3Ccircle cx='136' cy='150' r='5'/%3E%3C/svg%3E");
+  --kos-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='300' viewBox='0 0 170 300' fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cg transform='translate(170) scale(-1 1)'%3E%3Cpath d='M168 0V300M168 18H108A135 135 0 0 0 108 282H168M168 101H52V199H168M52 114A36 36 0 0 0 52 186M136 125A25 25 0 0 0 136 175M144 132V168'/%3E%3Cpath d='M52 114A36 36 0 0 1 52 186' stroke-dasharray='6 6'/%3E%3Ccircle cx='136' cy='150' r='5'/%3E%3C/g%3E%3C/svg%3E");
   --dres: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 52' preserveAspectRatio='none'%3E%3Cpath d='M14 1C14 9 18 13 24 13S34 9 34 1H41C41 10 42 17 47 21V51H1V21C6 17 7 10 7 1Z'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark) {
@@ -44,6 +46,12 @@ body.beta { font-family: Barlow, system-ui, sans-serif; font-size: 17px; overflo
 .beta main:is([data-page="tabulka"], [data-page="statistiky"], [data-page="videa"], [data-page="nahrat"]) > h2.section:first-child::before {
   content: ""; position: absolute; z-index: -2; inset: -1px calc(50% - 50vw) 0; background: var(--klub);
 }
+/* čáry hřiště: u zápasu obě poloviny souměrně od středu (mimo loga a texty), u nadpisů koš u pravého okraje */
+.n-hero::after, .beta main > .b-hero::after,
+.beta main:is([data-page="tabulka"], [data-page="statistiky"], [data-page="videa"], [data-page="nahrat"]) > h2.section:first-child::after {
+  content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); pointer-events: none; opacity: .24; background-repeat: no-repeat;
+}
+.beta main > h2.section:first-child::after { background-image: var(--kos-p); background-size: auto 270%; background-position: right -14px center; }
 .beta main > .back { display: block; padding: 10px 0 0; color: #cfe1f5; font-weight: 500; }
 .beta main > h2.section:first-child { font-family: var(--cond); font-weight: 800; font-size: 52px; line-height: 1; padding: 26px 0 28px; margin-bottom: 18px !important; }
 .beta h2.section { font-family: var(--cond); font-weight: 800; font-size: 32px; line-height: 1; margin: 36px 0 12px; }
@@ -338,6 +346,8 @@ body.beta { font-family: Barlow, system-ui, sans-serif; font-size: 17px; overflo
   .b-brand strong { font-size: 36px; }
   .beta main > h2.section:first-child { font-size: 80px; padding: 34px 0 36px; margin-bottom: 26px !important; }
   .n-hero { padding: 34px 0 40px; }
+  .n-hero::after, .beta main > .b-hero::after { background-image: var(--kos-p), var(--kos-l); background-size: auto 125%; background-position: left calc(50vw + 575px) center, right calc(50vw + 575px) center; }
+  .beta main > .b-hero::after { background-size: auto 150%; background-position: left calc(50vw + 625px) center, right calc(50vw + 625px) center; }
   .n-hlava { justify-content: center; gap: 18px; } .n-hlava h1 { font-size: 60px; } .n-hlava span { font-size: 34px; }
   .n-duel { max-width: 1060px; margin: 26px auto 28px; gap: 32px; }
   .n-tym .b-crest { width: 168px !important; height: 180px !important; font-size: 58px; }
