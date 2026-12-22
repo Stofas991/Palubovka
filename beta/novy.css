@@ -108,6 +108,23 @@ body.beta { font-family: Barlow, system-ui, sans-serif; font-size: 17px; overflo
 .n-pata > a:first-child:not(.btn) { text-underline-offset: 3px; }
 .beta .n-pata .btn { border-color: #fff; color: #fff; font-family: var(--cond); font-size: 21px; font-weight: 700; padding: 8px 18px; }
 
+/* stránka před zápasem */
+.n-hero + .b-pane { padding-top: 32px; }
+.back + .n-hero { padding-top: 12px; }
+.n-pred { display: grid; grid-template-columns: minmax(0, 1fr); gap: 52px; margin-bottom: 36px; }
+.beta .n-srov table { table-layout: fixed; }
+.beta .n-srov thead td { font-size: 17px; font-weight: 600; line-height: 1.2; vertical-align: bottom; padding: 4px 0 10px; border-bottom: 2px solid var(--rule); }
+.beta .n-srov thead th { border-bottom: 2px solid var(--rule); }
+.beta .n-srov tbody td { font-family: var(--cond); font-size: 34px; font-weight: 700; line-height: 1; color: var(--muted); padding: 13px 0; }
+.beta .n-srov tbody td.lep { color: var(--accent); font-weight: 800; }
+.beta .n-srov td:first-child { text-align: left; } .beta .n-srov td:last-child { text-align: right; }
+.beta .n-srov tbody th { text-align: center; font-size: 15px; font-weight: 500; color: var(--text); padding: 13px 4px; line-height: 1.25; }
+.n-srov .form { vertical-align: middle; } .n-popis { margin: -4px 0 6px; font-size: 16px; }
+.n-pozor .b-leadrow strong { text-align: right; line-height: 1; } .n-pozor .b-leadrow strong small { font-family: Barlow, system-ui, sans-serif; font-weight: 400; margin-top: 3px; }
+.n-minule p { margin: 14px 0 0; font-size: 16px; }
+
+.beta .n-srov tbody tr:last-child th { border-bottom: 0; }
+
 /* poslední zápas */
 .beta .b-last > .b-cardh { padding: 10px 0 0; margin: 0; }
 .beta .b-nx { padding: 18px 0 8px; align-items: center; }
@@ -327,6 +344,9 @@ body.beta { font-family: Barlow, system-ui, sans-serif; font-size: 17px; overflo
   .n-tym span:not(.b-ini) { font-size: 46px; margin-top: 16px; } .n-tym small { font-size: 17px; }
   .n-kruh { width: 280px; height: 280px; } .n-kruh span { font-size: 28px; } .n-kruh b { font-size: 42px; } .n-kruh strong { font-size: 100px; }
   .n-pata { flex-direction: row; justify-content: center; gap: 28px; font-size: 18px; }
+  .n-pred { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 56px; align-items: start; }
+  .n-srov:first-child + .n-minule { grid-column: 2 !important; }
+  .n-pozor { grid-row: span 2; grid-column: 2; } .n-srov, .n-minule { grid-column: 1; }
   .b-home { grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; padding-top: 40px; }
   .b-main { gap: 48px; }
   .b-main > .b-next { grid-column: 1 / -1; }
@@ -356,6 +376,7 @@ body.beta { font-family: Barlow, system-ui, sans-serif; font-size: 17px; overflo
   .b-pgrid { gap: 56px; }
 }
 @media (max-width: 899px) {
+  .beta .n-srov .fb { width: 19px; height: 19px; font-size: 13px; } .beta .n-srov .form { gap: 2px; }
   .n-duel { align-items: start; gap: 4px; } .n-kruh { margin-top: 2px; }
   .n-tym span:not(.b-ini) { margin: 14px -14px 0; max-width: 106px; font-size: 22px; } .n-tym { position: relative; z-index: 1; }
   /* telefon: tabulka bez formy, žebříčky bez proužků */

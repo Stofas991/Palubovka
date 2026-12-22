@@ -2081,6 +2081,59 @@
     return html;
   }
 
+  // nový vzhled: hlavička neodehraného zápasu – týmy proti sobě, uprostřed datum a čas
+  function duelHlava(g, nadpis, tlacitko = "") {
+    const kdy = parseDate(g.datum), n = dnyDo(g.datum), place = [g.hala, g.mesto].filter(Boolean).join(", ");
+    const tym = (t, kde) => `<a class="n-tym" href="#/tym/${t.id}">${crest(t, 96)}<span>${esc(t.nazev)}</span><small>${kde}</small></a>`;
+    const stred = `<span>${DNY[kdy.getDay()]}</span><b>${kdy.getDate()}. ${MES[kdy.getMonth()]}</b>${g.cas ? `<strong>${g.cas}</strong>` : ""}`;
+    return `<div class="n-hlava"><h1>${nadpis}</h1><span>${n < 0 ? "zatím bez výsledku" : g.cas ? zaKdy(n) : "čas se upřesní"}</span></div>
+      <div class="n-duel">${tym(g.domaci, "domácí")}${tlacitko ? `<a class="n-kruh" href="#/zapas/${g.id}">${stred}</a>` : `<div class="n-kruh">${stred}</div>`}${tym(g.hoste, "hosté")}</div>
+      <div class="n-pata">${place ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}" target="_blank" rel="noopener">${esc(place)}</a>` : ""}${tlacitko}</div>`;
+  }
+
+  // nový vzhled: stránka před zápasem – srovnání týmů, na koho si dát pozor, minulé zápasy
+  function predZapasem(g, team) {
+    const [A, B] = [g.domaci, g.hoste].map((t) => ({ t, tab: state.liga.tabulka.find((x) => x.id === t.id), o: teamSplit(t.id) }));
+    const opp = team ? oppOf(g, team) : null;
+    const radek = (popis, a, b, lepsi) => `<tr><td class="${lepsi > 0 ? "lep" : ""}">${a}</td><th scope="row">${popis}</th><td class="${lepsi < 0 ? "lep" : ""}">${b}</td></tr>`;
+    const forma = (t) => formBadges(t.id) || "–";
+    let srov = "";
+    if (A.tab && B.tab && A.o.z && B.o.z) {
+      const da = A.o.dal / A.o.z, db = B.o.dal / B.o.z, oa = A.o.dostal / A.o.z, ob = B.o.dostal / B.o.z;
+      srov = `<section class="n-srov"><div class="b-cardh"><span>Srovnání týmů</span><span>lepší číslo je modře</span></div>
+        <table><thead><tr><td>${esc(A.t.nazev)}</td><th></th><td>${esc(B.t.nazev)}</td></tr></thead><tbody>
+        ${radek("místo v tabulce", `${A.tab.poradi}.`, `${B.tab.poradi}.`, B.tab.poradi - A.tab.poradi)}
+        ${radek("výhry a prohry", `${A.tab.v}–${A.tab.p}`, `${B.tab.v}–${B.tab.p}`, A.tab.v / (A.tab.z || 1) - B.tab.v / (B.tab.z || 1))}
+        ${radek("dává bodů na zápas", num(da), num(db), da - db)}
+        ${radek("dostává bodů na zápas", num(oa), num(ob), ob - oa)}
+        ${radek("posledních 5 zápasů", forma(A.t), forma(B.t), 0)}
+        </tbody></table></section>`;
+    }
+    const minule = h2h(g.domaci.id, g.hoste.id).filter((x) => x.skore && x.id !== g.id);
+    const html = `<div class="n-pred" data-pred="${g.id}">${srov}
+      ${opp ? `<section class="n-pozor" hidden></section>` : ""}
+      ${minule.length ? `<section class="n-minule"><div class="b-cardh"><span>${team ? "Jak jsme spolu hráli" : "Vzájemné zápasy"}</span></div><div class="b-list">${minule.slice().reverse().map((x) => bRow(x, team)).join("")}</div><p class="muted" data-nejvic hidden></p></section>` : ""}</div>`;
+    if (opp) stats().then((st) => {
+      const el = document.querySelector(`[data-pred="${g.id}"]`);
+      if (!st || !el) return;
+      const ps = st.players.filter((p) => p.tym === opp.id && p.z >= 2);
+      const top = ps.slice().sort((a, b) => b.avg - a.avg).slice(0, 3);
+      const tri = ps.filter((p) => !top.includes(p) && p.tri / p.z >= 1).sort((a, b) => b.tri / b.z - a.tri / a.z)[0];
+      const rows = top.map((p) => [p, num(p.avg), "bodů na zápas", p.tri / p.z >= 1 ? `střílí i trojky, ${num(p.tri / p.z)} na zápas` : p.thPct != null && p.tvp >= 8 ? `trestné hody ${pct(p.thPct)}` : `${p.z} odehraných zápasů`]);
+      if (tri) rows.push([tri, num(tri.tri / tri.z), "trojky na zápas", "nejlepší trojkař z ostatních"]);
+      const po = el.querySelector(".n-pozor");
+      if (rows.length) {
+        po.innerHTML = `<div class="b-cardh"><span>Na koho si dát pozor</span></div><p class="muted n-popis">Nejlepší střelci týmu ${esc(opp.nazev)}</p>` + rows.map(([p, v, j, k]) =>
+          `<a class="b-leadrow" href="#/hrac/${encodeURIComponent(p.id)}"><span>${esc(p.cislo || "")}</span><span><b>${esc(p.jmeno)}</b><small class="muted">${esc(k)}</small></span><strong>${v}<small class="muted">${j}</small></strong></a>`).join("");
+        po.hidden = false;
+      }
+      const prev = minule[minule.length - 1], ne = el.querySelector("[data-nejvic]");
+      const best = prev && st.rows.filter((x) => x.g.id === prev.id && x.tym === opp.id).sort((a, b) => b.body - a.body)[0];
+      if (best && ne) { ne.textContent = `Naposledy nám nejvíc bodů dal ${(st.byPid.get(best.pid) || {}).jmeno || "soupeř"} (${best.body}).`; ne.hidden = false; }
+    });
+    return html;
+  }
+
   // karta odehraného zápasu: loga po stranách, skóre uprostřed, vítěz zvýrazněný, tlačítko na video/detail
   function resultCardBeta(last, team, label) {
     const r = resultFor(last, team);
@@ -2124,13 +2177,7 @@
       const place = [next.hala, next.mesto].filter(Boolean).join(", ");
       const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
       const side = (t) => `<a class="b-nx-team" href="#/tym/${t.id}">${crest(t, 52)}<span>${esc(t.nazev)}</span></a>`;
-      const kdy = parseDate(next.datum);
-      const duel = (t) => `<a class="n-tym" href="#/tym/${t.id}">${crest(t, 96)}<span>${esc(t.nazev)}</span><small>${t.id === next.domaci.id ? "domácí" : "hosté"}</small></a>`;
-      if (NOVY_VZHLED && my) hero = `<div class="n-hlava"><h1>Příští zápas</h1><span>${zaKdy(dnyDo(next.datum))}</span></div>
-        <div class="n-duel">${duel(next.domaci)}
-          <a class="n-kruh" href="#/zapas/${next.id}"><span>${DNY[kdy.getDay()]}</span><b>${kdy.getDate()}. ${MES[kdy.getMonth()]}</b>${next.cas ? `<strong>${next.cas}</strong>` : ""}</a>
-          ${duel(next.hoste)}</div>
-        <div class="n-pata">${place ? `<a href="${mapUrl}" target="_blank" rel="noopener">${esc(place)}</a>` : ""}<a class="btn" href="#/zapas/${next.id}">Co čekat od soupeře</a></div>`;
+      if (NOVY_VZHLED && my) hero = duelHlava(next, "Příští zápas", `<a class="btn" href="#/zapas/${next.id}">Co čekat od soupeře</a>`);
       else main += `<section class="card b-next">
         <div class="b-cardh soft"><span>Příští zápas</span><span>${zaKdy(dnyDo(next.datum))}</span></div>
         <div class="b-nx">
@@ -2233,25 +2280,26 @@
     const addUrl = repo && g.datum <= todayStr()
       ? `https://github.com/${repo}/issues/new?template=pridat-video.yml&zapas=${id}&title=${encodeURIComponent(`Video: ${g.domaci.nazev} – ${g.hoste.nazev} (${fmtShort(g.datum)})`)}` : "";
     const nShots = shotsOf(id).length;
+    const prvni = persp && state.liga.zapasy.filter((x) => !x.skore && x.datum >= todayStr() && [x.domaci.id, x.hoste.id].includes(persp)).sort((x, y) => (x.datum + (x.cas || "")).localeCompare(y.datum + (y.cas || "")))[0];
 
     app.innerHTML = `
       <a class="back" href="#/" onclick="if(history.length>1){history.back();return false}">‹ Zpět</a>
-      <div class="card b-hero">
+      ${NOVY_VZHLED && !g.skore ? `<section class="n-hero">${duelHlava(g, prvni && prvni.id === id ? "Příští zápas" : `Zápas ${g.kolo}. kola`)}</section>` : `<div class="card b-hero">
         <div class="b-meta muted">${g.kolo}. kolo · ${shortDay(g.datum)} ${fmtShort(g.datum)}${g.cas ? " · " + g.cas : ""} · <a href="${mapUrl}" target="_blank" rel="noopener">${esc(g.hala || place)}</a></div>
         <div class="b-score">${tName(g.domaci, "h")}
           <div class="b-mid"><div class="b-num">${g.skore ? `${a}<i> : </i>${b}` : g.cas || "–"}</div>${resChip(r)}</div>
           ${tName(g.hoste, "a")}</div>
         ${qHtml}
-      </div>
+      </div>`}
       ${tabs.length > 1 ? `<nav class="seg b-tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-p="${k}" class="${k === cur ? "on" : ""}">${l}</button>`).join("")}</nav>` : ""}
       <section class="b-pane" data-pane="prehled">
         ${v ? `<div class="b-cards2">
           <button class="card b-vidcard" data-go="video"><span class="b-play">▶</span><span><b>Přehrát video</b><small class="muted">${NOVY_VZHLED && nShots ? "celý zápas i sestřihy střel podle hráče" : `celý zápas${v.videa.length > 1 ? ` · ${v.videa.length} části` : ""}`}</small></span></button>
           ${nShots && !NOVY_VZHLED ? `<button class="card b-vidcard" data-go="video"><span class="b-num2">${nShots}</span><span><b>Střely z videa</b><small class="muted">sestřihy podle hráče, dané i nedané</small></span></button>` : ""}</div>` : ""}
-        ${g.skore ? `<div id="b-top"></div>` : [g.domaci.id, g.hoste.id].includes(myTeam()) ? scoutCard(g, myTeam()) : preview(g)}
+        ${g.skore ? `<div id="b-top"></div>` : NOVY_VZHLED ? predZapasem(g, persp) : [g.domaci.id, g.hoste.id].includes(myTeam()) ? scoutCard(g, myTeam()) : preview(g)}
         ${g.skore ? progressChart(g) : ""}
         <div class="links">
-          <a class="btn" href="https://cz.basketball/zapas/${id}" target="_blank" rel="noopener">Zápis na cz.basketball</a>
+          <a class="btn" href="https://cz.basketball/zapas/${id}" target="_blank" rel="noopener">${NOVY_VZHLED && !g.skore ? "Zápas na webu ČBF" : "Zápis na cz.basketball"}</a>
           ${g.live ? `<a class="btn" href="${esc(g.live)}" target="_blank" rel="noopener">Živě</a>` : ""}
           ${editor() && state.config.video_api && g.datum <= todayStr() && [g.domaci.id, g.hoste.id].includes(myTeam()) ? `<a class="btn ${v ? "" : "primary"}" href="#/nahrat/${g.id}">⬆ Nahrát video</a>` : ""}
           ${addUrl && editor() ? `<a class="btn" href="${addUrl}" target="_blank" rel="noopener">＋ Odkaz na YouTube</a>` : ""}
