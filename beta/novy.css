@@ -118,7 +118,19 @@ body.beta { font-family: Barlow, system-ui, sans-serif; font-size: 17px; overflo
 
 /* stránka před zápasem */
 .n-hero + .b-pane { padding-top: 32px; }
-.back + .n-hero { padding-top: 12px; }
+.n-hero.n-zapas { padding: 16px 0 26px; display: grid; gap: 26px; }
+.n-zapas h1 { margin: 0; display: grid; gap: 16px; font: inherit; }
+.n-zapas h1 a { display: flex; align-items: center; gap: 16px; text-decoration: none; }
+.n-zapas h1 .b-crest { flex: none; width: 60px !important; height: 64px !important; font-size: 22px; }
+.n-zapas h1 a > span:not(.b-ini) { font-family: var(--cond); font-weight: 800; font-size: clamp(34px, 10.6vw, 46px); line-height: .92; min-width: 0; text-wrap: balance; }
+.n-zapas h1 small { display: block; margin-top: 5px; font-family: Barlow, system-ui, sans-serif; font-size: 15px; font-weight: 400; line-height: 1.2; color: #d6e6f8; }
+.n-zapas dl { margin: 0; }
+.n-zapas dl > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: baseline; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.32); }
+.n-zapas dl > div:last-child { padding-bottom: 0; }
+.n-zapas dt { font-size: 15px; color: #d6e6f8; }
+.n-zapas dd { margin: 0; font-family: var(--cond); font-weight: 700; font-size: 25px; line-height: 1.05; }
+.n-zapas dd a { text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.n-zapas dd small { display: block; margin-top: 4px; font-family: Barlow, system-ui, sans-serif; font-weight: 400; font-size: 15px; line-height: 1.25; color: #d6e6f8; }
 .n-pred { display: grid; grid-template-columns: minmax(0, 1fr); gap: 52px; margin-bottom: 36px; }
 .beta .n-srov table { table-layout: fixed; }
 .beta .n-srov thead td { font-size: 17px; font-weight: 600; line-height: 1.2; vertical-align: bottom; padding: 4px 0 10px; border-bottom: 2px solid var(--rule); }
@@ -348,6 +360,12 @@ body.beta { font-family: Barlow, system-ui, sans-serif; font-size: 17px; overflo
   .n-hero { padding: 34px 0 40px; }
   .n-hero::after, .beta main > .b-hero::after { background-image: var(--kos-p), var(--kos-l); background-size: auto 125%; background-position: left calc(50vw + 575px) center, right calc(50vw + 575px) center; }
   .beta main > .b-hero::after { background-size: auto 150%; background-position: left calc(50vw + 625px) center, right calc(50vw + 625px) center; }
+  .n-hero.n-zapas { padding: 26px 0 40px; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; align-items: center; }
+  .n-hero.n-zapas::after { background-image: var(--kos-p); background-position: left calc(50vw + 625px) center; }
+  .n-zapas h1 { gap: 26px; } .n-zapas h1 a { gap: 26px; }
+  .n-zapas h1 .b-crest { width: 104px !important; height: 111px !important; font-size: 36px; }
+  .n-zapas h1 a > span:not(.b-ini) { font-size: 80px; } .n-zapas h1 small { font-size: 17px; }
+  .n-zapas dd { font-size: 30px; }
   .n-hlava { justify-content: center; gap: 18px; } .n-hlava h1 { font-size: 60px; } .n-hlava span { font-size: 34px; }
   .n-duel { max-width: 1060px; margin: 26px auto 28px; gap: 32px; }
   .n-tym .b-crest { width: 168px !important; height: 180px !important; font-size: 58px; }

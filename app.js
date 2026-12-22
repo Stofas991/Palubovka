@@ -2082,13 +2082,24 @@
   }
 
   // nový vzhled: hlavička neodehraného zápasu – týmy proti sobě, uprostřed datum a čas
-  function duelHlava(g, nadpis, tlacitko = "") {
+  function duelHlava(g, nadpis, tlacitko) {
     const kdy = parseDate(g.datum), n = dnyDo(g.datum), place = [g.hala, g.mesto].filter(Boolean).join(", ");
     const tym = (t, kde) => `<a class="n-tym" href="#/tym/${t.id}">${crest(t, 96)}<span>${esc(t.nazev)}</span><small>${kde}</small></a>`;
     const stred = `<span>${DNY[kdy.getDay()]}</span><b>${kdy.getDate()}. ${MES[kdy.getMonth()]}</b>${g.cas ? `<strong>${g.cas}</strong>` : ""}`;
     return `<div class="n-hlava"><h1>${nadpis}</h1><span>${n < 0 ? "zatím bez výsledku" : g.cas ? zaKdy(n) : "čas se upřesní"}</span></div>
-      <div class="n-duel">${tym(g.domaci, "domácí")}${tlacitko ? `<a class="n-kruh" href="#/zapas/${g.id}">${stred}</a>` : `<div class="n-kruh">${stred}</div>`}${tym(g.hoste, "hosté")}</div>
+      <div class="n-duel">${tym(g.domaci, "domácí")}<a class="n-kruh" href="#/zapas/${g.id}">${stred}</a>${tym(g.hoste, "hosté")}</div>
       <div class="n-pata">${place ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}" target="_blank" rel="noopener">${esc(place)}</a>` : ""}${tlacitko}</div>`;
+  }
+
+  // nový vzhled: hlavička konkrétního neodehraného zápasu – týmy pod sebou, vedle kdy, kde a kolo
+  function zapasHlava(g) {
+    const kdy = parseDate(g.datum), n = dnyDo(g.datum), place = [g.hala, g.mesto].filter(Boolean).join(", ");
+    const tym = (t, kde) => `<a href="#/tym/${t.id}">${crest(t, 72)}<span>${esc(t.nazev)}<small>${kde}</small></span></a>`;
+    const udaj = (k, v, pod) => `<div><dt>${k}</dt><dd>${v}${pod ? `<small>${pod}</small>` : ""}</dd></div>`;
+    return `<section class="n-hero n-zapas"><h1>${tym(g.domaci, "domácí")}${tym(g.hoste, "hosté")}</h1>
+      <dl>${udaj("Kdy", `${DNY[kdy.getDay()]} ${kdy.getDate()}. ${MES[kdy.getMonth()]}${g.cas ? ` v ${g.cas}` : ""}`, n < 0 ? "zatím bez výsledku" : g.cas ? zaKdy(n) : "čas se upřesní")}
+        ${place ? udaj("Kde", `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}" target="_blank" rel="noopener">${esc(g.hala || g.mesto)}</a>`, g.hala ? esc(g.mesto || "") : "") : ""}
+        ${udaj("Soutěž", `${g.kolo}. kolo`, esc(state.liga.nazev || ""))}</dl></section>`;
   }
 
   // nový vzhled: stránka před zápasem – srovnání týmů, na koho si dát pozor, minulé zápasy
@@ -2280,11 +2291,10 @@
     const addUrl = repo && g.datum <= todayStr()
       ? `https://github.com/${repo}/issues/new?template=pridat-video.yml&zapas=${id}&title=${encodeURIComponent(`Video: ${g.domaci.nazev} – ${g.hoste.nazev} (${fmtShort(g.datum)})`)}` : "";
     const nShots = shotsOf(id).length;
-    const prvni = persp && state.liga.zapasy.filter((x) => !x.skore && x.datum >= todayStr() && [x.domaci.id, x.hoste.id].includes(persp)).sort((x, y) => (x.datum + (x.cas || "")).localeCompare(y.datum + (y.cas || "")))[0];
 
     app.innerHTML = `
       <a class="back" href="#/" onclick="if(history.length>1){history.back();return false}">‹ Zpět</a>
-      ${NOVY_VZHLED && !g.skore ? `<section class="n-hero">${duelHlava(g, prvni && prvni.id === id ? "Příští zápas" : `Zápas ${g.kolo}. kola`)}</section>` : `<div class="card b-hero">
+      ${NOVY_VZHLED && !g.skore ? zapasHlava(g) : `<div class="card b-hero">
         <div class="b-meta muted">${g.kolo}. kolo · ${shortDay(g.datum)} ${fmtShort(g.datum)}${g.cas ? " · " + g.cas : ""} · <a href="${mapUrl}" target="_blank" rel="noopener">${esc(g.hala || place)}</a></div>
         <div class="b-score">${tName(g.domaci, "h")}
           <div class="b-mid"><div class="b-num">${g.skore ? `${a}<i> : </i>${b}` : g.cas || "–"}</div>${resChip(r)}</div>
