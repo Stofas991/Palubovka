@@ -196,7 +196,7 @@
         <td class="hide-sm">${t.dal}:${t.dostal}</td><td><strong>${t.body}</strong></td>
         <td class="l">${formBadges(t.id)}</td>
       </tr>`).join("");
-    app.innerHTML = `<h2 class="section">Tabulka</h2>${BETA ? `<p class="muted small" style="margin:-4px 2px 10px">Klikni na tým a uvidíš jeho zápasy, hráče a čísla ze sezóny – a můžeš si ho nastavit jako svůj.</p>` : ""}
+    app.innerHTML = `<h2 class="section">Tabulka</h2>${BETA && !NOVY_VZHLED ? `<p class="muted small" style="margin:-4px 2px 10px">Klikni na tým a uvidíš jeho zápasy, hráče a čísla ze sezóny – a můžeš si ho nastavit jako svůj.</p>` : ""}
       <div class="card scroll"><table>
         <thead><tr><th>#</th><th class="l">Tým</th><th>Z</th><th>V</th><th>P</th><th class="hide-sm">Skóre</th><th>B</th><th class="l">Forma</th></tr></thead>
         <tbody>${rows}</tbody></table></div>` + footer();
@@ -1923,12 +1923,13 @@
         ${tile(num(off(o)), "dáno na zápas", `${rOff}. útok ligy`)}
         ${tile(num(def(o)), "dostáno na zápas", `${rDef}. obrana ligy`)}
         ${tile(`${d > 0 ? "+" : ""}${num(d)}`, "rozdíl na zápas", "", d >= 0 ? "v" : "p")}
+        ${NOVY_VZHLED ? `</div><details class="n-det"><summary>Víc čísel ze sezóny</summary><div class="b-ss-grid">` : ""}
         ${tile(`${o.doma[0]}–${o.doma[1]}`, "doma", "výhry–prohry", "", true)}
         ${tile(`${o.venku[0]}–${o.venku[1]}`, "venku", "výhry–prohry", "", true)}
         ${tile(o.dal, "bodů celkem", `dostáno ${o.dostal}`, "", true)}
       </div>
       ${o.best && o.best.d > 0 ? rec(o.best, "Nejvyšší výhra") : ""}${o.worst && o.worst.d < 0 ? rec(o.worst, "Nejvyšší prohra") : ""}
-      ${o.qn ? `<div class="b-ss-q"><div class="b-cardh"><span>Čtvrtiny v průměru</span></div>${quartersChart(o).replace("(my : soupeř)", "(tým : soupeř)").replace("Zelená = čtvrtinu vyhráváte.", "Zelená = čtvrtinu v průměru vyhrává.")}</div>` : ""}
+      ${o.qn ? `<div class="b-ss-q"><div class="b-cardh"><span>Čtvrtiny v průměru</span></div>${quartersChart(o).replace("(my : soupeř)", "(tým : soupeř)").replace("Zelená = čtvrtinu vyhráváte.", "Zelená = čtvrtinu v průměru vyhrává.")}</div>` : ""}${NOVY_VZHLED ? "</details>" : ""}
     </section>`;
   }
 
@@ -2127,7 +2128,8 @@
       if (NOVY_VZHLED && my) hero = `<p class="n-kdy">Příští zápas ${zaKdy(dnyDo(next.datum))}, ${home ? "doma" : "venku"}</p>
         <h1 class="${opp.nazev.length > 14 ? "dl" : ""}"><a href="#/tym/${opp.id}">${esc(opp.nazev)}</a></h1>
         <p class="n-cas"><a href="#/zapas/${next.id}">${DNY[kdy.getDay()]} ${kdy.getDate()}. ${MES[kdy.getMonth()]}${next.cas ? ` v ${next.cas}` : ""}</a></p>
-        <p class="n-info">${place ? `<a href="${mapUrl}" target="_blank" rel="noopener">${esc(place)}</a><br>` : ""}${[ot ? `Soupeř je ${ot.poradi}. v tabulce` : "", prevTxt].filter(Boolean).join(", ")}</p>`;
+        <p class="n-info">${place ? `<a href="${mapUrl}" target="_blank" rel="noopener">${esc(place)}</a>` : ""}</p>
+        <p class="n-vice"><a class="btn" href="#/zapas/${next.id}">Co čekat od soupeře</a></p>`;
       else main += `<section class="card b-next">
         <div class="b-cardh soft"><span>Příští zápas</span><span>${zaKdy(dnyDo(next.datum))}</span></div>
         <div class="b-nx">
@@ -2138,17 +2140,17 @@
         ${place ? `<a class="b-nx-place" href="${mapUrl}" target="_blank" rel="noopener">${emo("📍")}${esc(place)}</a>` : ""}
         <div class="b-nx-foot muted small">${[home ? "doma" : "venku", ot ? `soupeř je ${ot.poradi}. v tabulce` : "", prevTxt].filter(Boolean).join(" · ")}</div>
       </section>`;
-      if (!isOther) scoutNext = scoutCard(next, team);
+      if (!isOther && !NOVY_VZHLED) scoutNext = scoutCard(next, team);
     }
     if (last) {
       main += resultCardBeta(last, team, "Poslední zápas");
     }
     main += scoutNext;
-    const list = tab === "program" ? upcoming : played;
+    const list = tab === "program" ? upcoming : played, KOLIK = NOVY_VZHLED ? 3 : 4;
     main += `<div class="seg b-seg" role="tablist">
         <button data-tab="vysledky" class="${tab === "vysledky" ? "on" : ""}">Výsledky</button>
         <button data-tab="program" class="${tab === "program" ? "on" : ""}">Program${upcoming.length ? ` (${upcoming.length})` : ""}</button></div>
-      <div class="card b-list">${list.length ? list.map((g, i) => (i === 4 ? `<div class="b-more" hidden>` : "") + bRow(g, team)).join("") + (list.length > 4 ? `</div><button class="b-full" data-more>Zobrazit vše (${list.length}) ▾</button>` : "") : `<p class="empty">${tab === "program" ? "Žádné nadcházející zápasy." : "Zatím žádné výsledky."}</p>`}</div>
+      <div class="card b-list">${list.length ? list.map((g, i) => (i === KOLIK ? `<div class="b-more" hidden>` : "") + bRow(g, team)).join("") + (list.length > KOLIK ? `</div><button class="b-full" data-more>Zobrazit vše (${list.length}) ▾</button>` : "") : `<p class="empty">${tab === "program" ? "Žádné nadcházející zápasy." : "Zatím žádné výsledky."}</p>`}</div>
       ${team ? `<div class="b-acts"><button class="b-cal" data-cal>${emo("📅")}Zápasy do kalendáře</button><button class="b-cal" data-push hidden>${emo("🔔")}Upozornit na výsledek</button></div>` : ""}
       ${tab === "program" && pending.length ? `<h2 class="section">Čeká na výsledek / odloženo</h2><div class="card b-list">${pending.map((g) => bRow(g, team)).join("")}</div>` : ""}
       ${team ? seasonCard(team) : ""}
@@ -2163,7 +2165,7 @@
       <div class="card b-thead">${crest(tObj, 52)}<div class="b-thead-n"><small class="muted">Tým · ${esc(state.liga.nazev || "")}</small><h1>${esc(tObj.nazev)}</h1></div>
         <button class="btn ${myTeam() === team ? "" : "primary"}" id="setmine">${myTeam() === team ? "✓ Můj tým" : "☆ Nastavit jako můj tým"}</button></div>` : "";
     app.innerHTML = `${head}${NOVY_VZHLED && !isOther && (hero || strip) ? `<section class="n-hero">${hero}${isMyClub(tObj) && hero ? `<div class="n-foto"><img class="n-liska" src="${ROOT}assets/logo-bilovice.png" alt=""></div>` : ""}${strip}</section>` : ""}<div class="b-home"><div class="b-main">${NOVY_VZHLED && !isOther ? "" : strip}${main}</div>
-      <aside class="b-side">${isOther ? "" : `<section class="card pad b-lead" id="b-lead" hidden></section>`}<section class="card b-roster" id="b-roster" hidden></section></aside></div>` + footer();
+      <aside class="b-side">${isOther || NOVY_VZHLED ? "" : `<section class="card pad b-lead" id="b-lead" hidden></section>`}<section class="card b-roster" id="b-roster" hidden></section></aside></div>` + footer();
     const sm = document.getElementById("setmine");
     if (sm) sm.onclick = () => { localStorage.setItem(LS_TEAM, myTeam() === team ? "" : team); brandBeta(); again(); };
     app.querySelectorAll(".b-seg button").forEach((b) => b.onclick = () => { localStorage.setItem(LS_TAB, b.dataset.tab); again(); });
@@ -2194,7 +2196,7 @@
       if (!st || !el) return;
       const ps = st.players.filter((p) => p.tym === team).sort((a, b) => b.body - a.body || a.jmeno.localeCompare(b.jmeno, "cs"));
       if (!ps.length) return;
-      const N = 8;
+      const N = NOVY_VZHLED ? 5 : 8;
       el.innerHTML = `<div class="b-cardh pad"><span>Hráči</span><span>${ps.length}</span></div>
         <table class="b-rost"><thead><tr><th class="l">Hráč</th><th>Z</th><th>Body</th><th>Ø</th><th>3b</th></tr></thead><tbody>
         ${ps.map((p, i) => `<tr class="${i >= N ? "more" : ""}" ${i >= N ? "hidden" : ""}><td class="l"><span class="muted">${esc(p.cislo || "")}</span> <a href="#/hrac/${encodeURIComponent(p.id)}">${esc(p.jmeno)}</a></td><td>${p.z}</td><td><b>${p.body}</b></td><td>${num(p.avg)}</td><td>${p.tri}</td></tr>`).join("")}
@@ -2243,8 +2245,8 @@
       ${tabs.length > 1 ? `<nav class="seg b-tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-p="${k}" class="${k === cur ? "on" : ""}">${l}</button>`).join("")}</nav>` : ""}
       <section class="b-pane" data-pane="prehled">
         ${v ? `<div class="b-cards2">
-          <button class="card b-vidcard" data-go="video"><span class="b-play">▶</span><span><b>Přehrát video</b><small class="muted">celý zápas${v.videa.length > 1 ? ` · ${v.videa.length} části` : ""}</small></span></button>
-          ${nShots ? `<button class="card b-vidcard" data-go="video"><span class="b-num2">${nShots}</span><span><b>Střely z videa</b><small class="muted">sestřihy podle hráče, dané i nedané</small></span></button>` : ""}</div>` : ""}
+          <button class="card b-vidcard" data-go="video"><span class="b-play">▶</span><span><b>Přehrát video</b><small class="muted">${NOVY_VZHLED && nShots ? "celý zápas i sestřihy střel podle hráče" : `celý zápas${v.videa.length > 1 ? ` · ${v.videa.length} části` : ""}`}</small></span></button>
+          ${nShots && !NOVY_VZHLED ? `<button class="card b-vidcard" data-go="video"><span class="b-num2">${nShots}</span><span><b>Střely z videa</b><small class="muted">sestřihy podle hráče, dané i nedané</small></span></button>` : ""}</div>` : ""}
         ${g.skore ? `<div id="b-top"></div>` : [g.domaci.id, g.hoste.id].includes(myTeam()) ? scoutCard(g, myTeam()) : preview(g)}
         ${g.skore ? progressChart(g) : ""}
         <div class="links">
@@ -2453,6 +2455,7 @@
     const ja = st.byPid.get(jaUlozeny)?.tym === mine ? jaUlozeny : "";
     const myPs = st.players.filter((p) => p.tym === mine).sort((a, b) => a.jmeno.localeCompare(b.jmeno, "cs"));
     const cls = (p) => [p.tym === mine ? "mine" : "", p.id === ja ? "me" : ""].join(" ");
+    const TOP = NOVY_VZHLED ? 3 : 5;
     const draw = () => {
       const ps = st.players.filter((p) => scope === "liga" || p.tym === mine);
       const kats = STAT_KATS(scope === "liga" ? minGames() : 1, scope === "liga" ? 15 : 5);
@@ -2465,15 +2468,15 @@
           <span class="nm">${esc(p.jmeno)}<small>${esc(scope === "liga" ? teamName(p.tym) : kat.x(p))}</small></span>
           <span class="lbar"><i style="width:${Math.max(2, (kat.v(p) / top) * 100)}%"></i></span><span class="val">${kat.f(p)}</span></a></li>`;
         return `<section class="card lead-card b-lead-card"><div class="b-lc-h"><h3>${kat.t}</h3><p class="muted small note${kat.note ? "" : " n-nic"}">${kat.note || "&nbsp;"}</p></div>
-          <ol class="leaders">${r.slice(0, 5).map(row).join("")}</ol>
-          ${me && r.indexOf(me) >= 5 ? `<ol class="leaders b-mepos"><li class="b-gap">⋯</li>${row(me)}</ol>` : ""}
+          <ol class="leaders">${r.slice(0, TOP).map(row).join("")}</ol>
+          ${me && r.indexOf(me) >= TOP ? `<ol class="leaders b-mepos"><li class="b-gap">⋯</li>${row(me)}</ol>` : ""}
           <button class="b-full" data-kat="${kat.k}">Celé pořadí (${r.length}) ›</button></section>`;
       };
       el.innerHTML = `<div class="b-st-bar">
           <div class="seg"><button data-s="liga" class="${scope === "liga" ? "on" : ""}">Celá liga</button><button data-s="tym" class="${scope === "tym" ? "on" : ""}">${esc(teamName(mine))}</button></div>
           <label class="b-ja"><span>Hledaný hráč</span><select id="b-ja"><option value="">– nikdo –</option>${myPs.map((p) => `<option value="${esc(p.id)}" ${p.id === ja ? "selected" : ""}>${esc(p.cislo || "")} ${esc(p.jmeno)}</option>`).join("")}</select></label>
         </div>
-        ${ja && st.byPid.get(ja) ? `<p class="muted small b-ja-note">${esc(st.byPid.get(ja).jmeno)} je zvýrazněný oranžově, ostatní hráči ${esc(teamName(mine))} modře.</p>` : `<p class="muted small b-ja-note">Vyber hledaného hráče a v každém pořadí uvidíš, kolikátý je.</p>`}
+        ${ja && st.byPid.get(ja) ? `<p class="muted small b-ja-note">${esc(st.byPid.get(ja).jmeno)} je zvýrazněný oranžově, ostatní hráči ${esc(teamName(mine))} modře.</p>` : NOVY_VZHLED ? "" : `<p class="muted small b-ja-note">Vyber hledaného hráče a v každém pořadí uvidíš, kolikátý je.</p>`}
         <div class="lead-grid">${kats.map(card).join("")}</div>` + recordsHtml(scope, mine);
       el.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => { scope = b.dataset.s; localStorage.setItem("statsScope", scope); draw(); });
       el.querySelector("#b-ja").onchange = (e) => { if (e.target.value) localStorage.setItem(LS_JA, e.target.value); else localStorage.removeItem(LS_JA); pageStatsBeta(); };

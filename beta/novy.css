@@ -299,6 +299,17 @@ body.beta { font-family: Barlow, system-ui, sans-serif; font-size: 17px; overflo
 .beta .tabbar a.active { color: var(--accent); border-top-color: var(--accent); }
 .footer { font-size: 14px; text-align: left; margin: 44px 0 20px; }
 
+/* míň věcí najednou */
+.n-vice { margin: 20px 0 0; } .n-vice .btn { border-color: #fff; color: #fff; font-family: var(--cond); font-size: 21px; font-weight: 700; padding: 8px 18px; }
+.n-det { margin: 0; } .n-det > summary { list-style: none; cursor: pointer; padding: 12px 0; min-height: 44px; font-size: 16px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.n-det > summary::-webkit-details-marker { display: none; }
+.n-det[open] > summary { color: var(--muted); }
+.beta .b-cards2 { grid-template-columns: 1fr; } .beta .b-vidcard { border-bottom: 0; }
+.b-main > .b-season > .b-ss-grid { border-bottom: 0; padding-bottom: 4px; }
+
+.beta .leaders .lbar { display: none; } .beta .leaders li a { grid-template-columns: 30px minmax(0, 1fr) auto; } .leaders .val { white-space: nowrap; }
+.b-st-bar { margin-bottom: 34px; }
+
 /* doladění */
 .b-hero + .b-pane { padding-top: 28px; } .beta .up-cta { margin: 0 0 26px; }
 .b-thead ~ .b-home .b-strip { padding: 0; } .b-thead ~ .b-home .b-strip b { font-family: var(--cond); font-size: 32px; font-weight: 800; line-height: 1; } .b-thead ~ .b-home .b-strip small { font-size: 15px; }
@@ -321,9 +332,10 @@ body.beta { font-family: Barlow, system-ui, sans-serif; font-size: 17px; overflo
   .beta main > h2.section:first-child { font-size: 80px; padding: 34px 0 36px; margin-bottom: 26px !important; }
   .n-hero { padding-top: 34px; min-height: 430px; display: flex; flex-direction: column; }
   .n-hero .b-strip { margin-top: auto; }
+  .n-hero .n-info { margin-bottom: 0; } .n-hero .n-vice { margin: 22px 0 30px; }
   .n-hero h1 { font-size: 140px; } .n-hero h1.dl { font-size: 108px; max-width: 11ch; }
   .n-cas { font-size: 44px; margin-top: 20px; }
-  .n-info { max-width: none; font-size: 18px; margin-bottom: 26px; }
+  .n-info { max-width: none; font-size: 18px; }
   .n-liska { width: 330px; right: calc(50% - 530px); top: auto; bottom: 92px; }
   .beta .n-hero::after { opacity: .26; }
   .n-hero .b-strip { gap: 40px; justify-content: flex-start; } .n-hero .b-strip .form { margin-left: 0; }
@@ -356,6 +368,12 @@ body.beta { font-family: Barlow, system-ui, sans-serif; font-size: 17px; overflo
   .b-pgrid { gap: 56px; }
 }
 @media (max-width: 899px) {
+  /* telefon: čisté modré pole bez čar pod textem, tabulka bez formy, žebříčky bez proužků */
+  .beta main > .b-hero::after, .beta main > .b-phero::after, .beta .n-hero::after { display: none; }
+  .b-home, .b-main, .b-side { gap: 56px; } .lead-grid { gap: 52px; }
+  .beta main[data-page="tabulka"] :is(th, td):last-child { display: none; }
+  .beta main[data-page="tabulka"] :is(th, td) { padding: 13px 6px !important; }
+  .beta main[data-page="tabulka"] td { font-size: 17px !important; }
   /* zápas: skóre přes celou šířku, týmy pod ním */
   .b-hero .b-score { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 20px; margin-top: 14px; }
   .b-hero .b-mid { grid-column: 1 / -1; grid-row: 1; flex-direction: row; justify-content: center; position: relative; }
