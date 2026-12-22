@@ -10,6 +10,8 @@
   const BETA = !!window.PALUBOVKA_BETA;
   const IN_BETA_DIR = /\/beta\//.test(location.pathname);
   const ROOT = IN_BETA_DIR ? "../" : "";
+  const NOVY_VZHLED = IN_BETA_DIR; // modrý vzhled (beta/novy.css) – zatím jen v betě
+  const emo = (e) => (NOVY_VZHLED ? "" : `${e} `);
   // nový přehrávač (vlastní ovládání, tečky střel na ose, popisek ve videu, HD/SD, přednačítání)
   const NOVY_PREHRAVAC = true;
   const state = { liga: null, videa: {}, akce: {}, config: {}, boxes: new Map() };
@@ -173,8 +175,8 @@
   function pageVideos() {
     const games = state.liga.zapasy.filter((g) => videoFor(g.id)).reverse();
     if (BETA) {
-      app.innerHTML = (state.config.video_api && editor() ? `<a class="btn primary up-cta" href="#/nahrat">＋ Nahrát video ze zápasu</a>` : "") +
-        `<h2 class="section">Zápasy se záznamem</h2>` +
+      const cta = state.config.video_api && editor() ? `<a class="btn primary up-cta" href="#/nahrat">＋ Nahrát video ze zápasu</a>` : "";
+      app.innerHTML = (NOVY_VZHLED ? `<h2 class="section">Videa</h2>${cta}` : `${cta}<h2 class="section">Zápasy se záznamem</h2>`) +
         (games.length ? `<div class="b-vids">${games.map((g) => resultCardBeta(g, myTeam(), `${g.kolo}. kolo${g.hala ? " · " + esc(g.hala) : ""}`)).join("")}</div>` : `<p class="empty">Zatím tu nejsou žádná videa.</p>`) + footer();
       return;
     }
@@ -576,6 +578,7 @@
     const hit = BETA ? `<line class="b-guide" x1="${x(4)}" x2="${x(4)}" y1="${T}" y2="${H - B}"/>` +
       pts.map((_, i) => `<rect class="b-hit" data-i="${i}" x="${i ? x(i) - (W - L - R) / 8 : L - 10}" y="0" width="${(W - L - R) / 4}" height="${H}"/>`).join("") : "";
     return `<div class="card pad prog ${BETA ? "b-prog" : ""}" ${BETA ? `data-pts='${JSON.stringify(pts)}' data-xs='${JSON.stringify(pts.map((_, i) => x(i)))}'` : ""}>
+      ${NOVY_VZHLED ? `<div class="b-cardh"><span>Průběh skóre</span></div>` : ""}
       <div class="legend"><span><i class="sw s1"></i>${esc(g.domaci.nazev)}</span><span><i class="sw s2"></i>${esc(g.hoste.nazev)}</span></div>
       ${BETA ? `<div class="b-prog-info" aria-live="polite"></div>` : ""}
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Průběh skóre po čtvrtinách">${grid.join("")}${xs}
@@ -1939,7 +1942,7 @@
     const box = document.createElement("div");
     box.className = "b-sheet";
     box.innerHTML = `<div class="b-sheet-bg" data-close></div><div class="b-sheet-in" role="dialog" aria-label="Zápasy do kalendáře">
-      <div class="b-sheet-h"><div><b>📅 Zápasy do kalendáře</b><small class="muted">${esc(t.nazev)} · všechny zápasy sezóny</small></div><button data-close aria-label="Zavřít">✕</button></div>
+      <div class="b-sheet-h"><div><b>${emo("📅")}Zápasy do kalendáře</b><small class="muted">${esc(t.nazev)} · všechny zápasy sezóny</small></div><button data-close aria-label="Zavřít">✕</button></div>
       <div class="b-cal-list">
         ${opt(webcal, "iPhone, iPad, Mac", "otevře Kalendář a nabídne odběr", ios)}
         ${opt(`https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal)}`, "Google Kalendář", "Android i počítač – přidá se k tvému Google účtu", android)}
@@ -1982,7 +1985,7 @@
     const label = async () => {
       const sub = await reg.pushManager.getSubscription();
       const on = sub && Notification.permission === "granted" && localStorage.getItem(LS_PUSH) === team;
-      btn.textContent = on ? "🔕 Upozornění zapnutá · vypnout" : "🔔 Upozornit na výsledek";
+      btn.textContent = on ? `${emo("🔕")}Upozornění zapnutá · vypnout` : `${emo("🔔")}Upozornit na výsledek`;
       btn.classList.toggle("on", !!on);
       return { sub, on };
     };
@@ -2016,11 +2019,11 @@
     const box = document.createElement("div");
     box.className = "b-sheet";
     box.innerHTML = `<div class="b-sheet-bg" data-close></div><div class="b-sheet-in" role="dialog" aria-label="Upozornění na iPhonu">
-      <div class="b-sheet-h"><div><b>🔔 Upozornění na iPhonu</b><small class="muted">iPhone je posílá jen webům přidaným na plochu</small></div><button data-close aria-label="Zavřít">✕</button></div>
+      <div class="b-sheet-h"><div><b>${emo("🔔")}Upozornění na iPhonu</b><small class="muted">iPhone je posílá jen webům přidaným na plochu</small></div><button data-close aria-label="Zavřít">✕</button></div>
       <div class="b-cal-list">
         <ol class="b-steps"><li>Dole v Safari klepni na <b>Sdílet</b> <span aria-hidden="true">(čtvereček se šipkou ↑)</span>.</li>
         <li>Vyber <b>Přidat na plochu</b> a potvrď.</li>
-        <li>Otevři Palubovku <b>z ikony na ploše</b> a tady klepni na <b>🔔 Upozornit na výsledek</b>.</li></ol>
+        <li>Otevři Palubovku <b>z ikony na ploše</b> a tady klepni na <b>${emo("🔔")}Upozornit na výsledek</b>.</li></ol>
         <p class="muted small b-cal-note">Potřebuješ iOS 16.4 nebo novější. Upozornění přijde, až bude venku výsledek nebo video ze zápasu.</p>
       </div></div>`;
     document.body.appendChild(box);
@@ -2109,7 +2112,7 @@
     const tt = state.liga.tabulka.find((t) => t.id === team);
     const next = team ? upcoming[0] : null, last = team ? played[0] : null;
 
-    let main = "", scoutNext = "";
+    let main = "", scoutNext = "", hero = "";
     if (next) {
       const home = next.domaci.id === team, opp = home ? next.hoste : next.domaci;
       const ot = state.liga.tabulka.find((t) => t.id === opp.id);
@@ -2120,14 +2123,19 @@
       const place = [next.hala, next.mesto].filter(Boolean).join(", ");
       const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
       const side = (t) => `<a class="b-nx-team" href="#/tym/${t.id}">${crest(t, 52)}<span>${esc(t.nazev)}</span></a>`;
-      main += `<section class="card b-next">
+      const kdy = parseDate(next.datum);
+      if (NOVY_VZHLED && my) hero = `<p class="n-kdy">Příští zápas ${zaKdy(dnyDo(next.datum))}, ${home ? "doma" : "venku"}</p>
+        <h1 class="${opp.nazev.length > 14 ? "dl" : ""}"><a href="#/tym/${opp.id}">${esc(opp.nazev)}</a></h1>
+        <p class="n-cas"><a href="#/zapas/${next.id}">${DNY[kdy.getDay()]} ${kdy.getDate()}. ${MES[kdy.getMonth()]}${next.cas ? ` v ${next.cas}` : ""}</a></p>
+        <p class="n-info">${place ? `<a href="${mapUrl}" target="_blank" rel="noopener">${esc(place)}</a><br>` : ""}${[ot ? `Soupeř je ${ot.poradi}. v tabulce` : "", prevTxt].filter(Boolean).join(", ")}</p>`;
+      else main += `<section class="card b-next">
         <div class="b-cardh soft"><span>Příští zápas</span><span>${zaKdy(dnyDo(next.datum))}</span></div>
         <div class="b-nx">
           ${side(next.domaci)}
           <a class="b-nx-mid b-nx-date" href="#/zapas/${next.id}"><b>${DNY[parseDate(next.datum).getDay()]}</b><strong>${parseDate(next.datum).getDate()}. ${MES[parseDate(next.datum).getMonth()]}</strong>${next.cas ? `<span class="b-nx-time">v ${next.cas}</span>` : ""}</a>
           ${side(next.hoste)}
         </div>
-        ${place ? `<a class="b-nx-place" href="${mapUrl}" target="_blank" rel="noopener">📍 ${esc(place)}</a>` : ""}
+        ${place ? `<a class="b-nx-place" href="${mapUrl}" target="_blank" rel="noopener">${emo("📍")}${esc(place)}</a>` : ""}
         <div class="b-nx-foot muted small">${[home ? "doma" : "venku", ot ? `soupeř je ${ot.poradi}. v tabulce` : "", prevTxt].filter(Boolean).join(" · ")}</div>
       </section>`;
       if (!isOther) scoutNext = scoutCard(next, team);
@@ -2141,7 +2149,7 @@
         <button data-tab="vysledky" class="${tab === "vysledky" ? "on" : ""}">Výsledky</button>
         <button data-tab="program" class="${tab === "program" ? "on" : ""}">Program${upcoming.length ? ` (${upcoming.length})` : ""}</button></div>
       <div class="card b-list">${list.length ? list.map((g, i) => (i === 4 ? `<div class="b-more" hidden>` : "") + bRow(g, team)).join("") + (list.length > 4 ? `</div><button class="b-full" data-more>Zobrazit vše (${list.length}) ▾</button>` : "") : `<p class="empty">${tab === "program" ? "Žádné nadcházející zápasy." : "Zatím žádné výsledky."}</p>`}</div>
-      ${team ? `<div class="b-acts"><button class="b-cal" data-cal>📅 Zápasy do kalendáře</button><button class="b-cal" data-push hidden>🔔 Upozornit na výsledek</button></div>` : ""}
+      ${team ? `<div class="b-acts"><button class="b-cal" data-cal>${emo("📅")}Zápasy do kalendáře</button><button class="b-cal" data-push hidden>${emo("🔔")}Upozornit na výsledek</button></div>` : ""}
       ${tab === "program" && pending.length ? `<h2 class="section">Čeká na výsledek / odloženo</h2><div class="card b-list">${pending.map((g) => bRow(g, team)).join("")}</div>` : ""}
       ${team ? seasonCard(team) : ""}
 `;
@@ -2154,7 +2162,7 @@
     const head = isOther ? `<a class="back" href="#/tabulka" onclick="if(history.length>1){history.back();return false}">‹ Zpět</a>
       <div class="card b-thead">${crest(tObj, 52)}<div class="b-thead-n"><small class="muted">Tým · ${esc(state.liga.nazev || "")}</small><h1>${esc(tObj.nazev)}</h1></div>
         <button class="btn ${myTeam() === team ? "" : "primary"}" id="setmine">${myTeam() === team ? "✓ Můj tým" : "☆ Nastavit jako můj tým"}</button></div>` : "";
-    app.innerHTML = `${head}<div class="b-home"><div class="b-main">${strip}${main}</div>
+    app.innerHTML = `${head}${NOVY_VZHLED && !isOther && (hero || strip) ? `<section class="n-hero">${hero}${isMyClub(tObj) && hero ? `<div class="n-foto"><img class="n-liska" src="${ROOT}assets/logo-bilovice.png" alt=""></div>` : ""}${strip}</section>` : ""}<div class="b-home"><div class="b-main">${NOVY_VZHLED && !isOther ? "" : strip}${main}</div>
       <aside class="b-side">${isOther ? "" : `<section class="card pad b-lead" id="b-lead" hidden></section>`}<section class="card b-roster" id="b-roster" hidden></section></aside></div>` + footer();
     const sm = document.getElementById("setmine");
     if (sm) sm.onclick = () => { localStorage.setItem(LS_TEAM, myTeam() === team ? "" : team); brandBeta(); again(); };
@@ -2456,7 +2464,7 @@
         const row = ({ p, rk }) => `<li class="${cls(p)}"><a href="#/hrac/${encodeURIComponent(p.id)}"><span class="rk">${rk}.</span>
           <span class="nm">${esc(p.jmeno)}<small>${esc(scope === "liga" ? teamName(p.tym) : kat.x(p))}</small></span>
           <span class="lbar"><i style="width:${Math.max(2, (kat.v(p) / top) * 100)}%"></i></span><span class="val">${kat.f(p)}</span></a></li>`;
-        return `<section class="card lead-card b-lead-card"><div class="b-lc-h"><h3>${kat.t}</h3><p class="muted small note">${kat.note || "&nbsp;"}</p></div>
+        return `<section class="card lead-card b-lead-card"><div class="b-lc-h"><h3>${kat.t}</h3><p class="muted small note${kat.note ? "" : " n-nic"}">${kat.note || "&nbsp;"}</p></div>
           <ol class="leaders">${r.slice(0, 5).map(row).join("")}</ol>
           ${me && r.indexOf(me) >= 5 ? `<ol class="leaders b-mepos"><li class="b-gap">⋯</li>${row(me)}</ol>` : ""}
           <button class="b-full" data-kat="${kat.k}">Celé pořadí (${r.length}) ›</button></section>`;

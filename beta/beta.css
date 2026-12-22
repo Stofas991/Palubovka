@@ -466,7 +466,7 @@
 .pv-mode .shots-list li > button[data-a] { padding-right: 52px; }
 /* telefon: video zůstává nahoře, seznam se posouvá pod ním */
 @media (max-width: 899px) {
-  .pv-mode:not(.reviewing) > .pv { position: sticky; top: var(--hdr, 0px); z-index: 6; box-shadow: 0 8px 18px rgba(0,0,0,.22); margin: 0 -16px; border-radius: 0; }
+  .pv-mode:not(.reviewing) > .pv { position: sticky; top: var(--hdr, 0px); z-index: 6; box-shadow: 0 8px 18px rgba(0,0,0,.22); margin: 0 -12px; border-radius: 0; }
 }
 .reviewing > .pv { position: sticky; top: env(safe-area-inset-top); z-index: 11; }
 .reviewing .pv .player-wrap { position: relative; top: auto; box-shadow: none; }
