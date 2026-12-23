@@ -147,14 +147,14 @@ LOCATION:Hala Univerzity Obrany\, Brno
 END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553815@palubovka.cz
-DTSTAMP:20270104T000000Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
+DTSTAMP:20270106T000000Z
+DTSTART;TZID=Europe/Prague:20270106T194500
+DTEND;TZID=Europe/Prague:20270106T214500
 SUMMARY:🏀 Sokol Židlochovice – VSK VUT Brno
-DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
- , 12. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55381
- 5
+DESCRIPTION:1. Brněnská liga\, 12. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553815
 URL:https://palubovka.cz/#/zapas/553815
+LOCATION:Sokolovna Židlochovice\, Židlochovice
 END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553818@palubovka.cz
@@ -169,14 +169,14 @@ LOCATION:SH ZŠ Čejkovická\, Brno
 END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553828@palubovka.cz
-DTSTAMP:20270118T000000Z
-DTSTART;VALUE=DATE:20270118
-DTEND;VALUE=DATE:20270119
+DTSTAMP:20270120T000000Z
+DTSTART;TZID=Europe/Prague:20270120T194500
+DTEND;TZID=Europe/Prague:20270120T214500
 SUMMARY:🏀 Sokol Židlochovice – SK Žabovřesky C
-DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
- , 14. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55382
- 8
+DESCRIPTION:1. Brněnská liga\, 14. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553828
 URL:https://palubovka.cz/#/zapas/553828
+LOCATION:Sokolovna Židlochovice\, Židlochovice
 END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553829@palubovka.cz

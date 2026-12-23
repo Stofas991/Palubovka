@@ -2287,25 +2287,6 @@
    "live": null
   },
   {
-   "id": "553815",
-   "kolo": 12,
-   "datum": "2027-01-04",
-   "cas": null,
-   "hala": null,
-   "mesto": null,
-   "domaci": {
-    "id": "10498",
-    "nazev": "Sokol Židlochovice"
-   },
-   "hoste": {
-    "id": "10079",
-    "nazev": "VSK VUT Brno"
-   },
-   "skore": null,
-   "ctvrtiny": [],
-   "live": null
-  },
-  {
    "id": "553816",
    "kolo": 12,
    "datum": "2027-01-04",
@@ -2338,6 +2319,25 @@
    "hoste": {
     "id": "10078",
     "nazev": "Slezi Basket"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553815",
+   "kolo": 12,
+   "datum": "2027-01-06",
+   "cas": "19:45",
+   "hala": "Sokolovna Židlochovice",
+   "mesto": "Židlochovice",
+   "domaci": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "hoste": {
+    "id": "10079",
+    "nazev": "VSK VUT Brno"
    },
    "skore": null,
    "ctvrtiny": [],
@@ -2534,25 +2534,6 @@
    "live": null
   },
   {
-   "id": "553828",
-   "kolo": 14,
-   "datum": "2027-01-18",
-   "cas": null,
-   "hala": null,
-   "mesto": null,
-   "domaci": {
-    "id": "10498",
-    "nazev": "Sokol Židlochovice"
-   },
-   "hoste": {
-    "id": "10496",
-    "nazev": "SK Žabovřesky C"
-   },
-   "skore": null,
-   "ctvrtiny": [],
-   "live": null
-  },
-  {
    "id": "553827",
    "kolo": 14,
    "datum": "2027-01-19",
@@ -2566,6 +2547,25 @@
    "hoste": {
     "id": "10081",
     "nazev": "VSK Mendelu Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553828",
+   "kolo": 14,
+   "datum": "2027-01-20",
+   "cas": "19:45",
+   "hala": "Sokolovna Židlochovice",
+   "mesto": "Židlochovice",
+   "domaci": {
+    "id": "10498",
+    "nazev": "Sokol Židlochovice"
+   },
+   "hoste": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
    },
    "skore": null,
    "ctvrtiny": [],
@@ -3656,5 +3656,5 @@
    "body": 12
   }
  ],
- "aktualizovano": "2026-12-18T00:34+00:00"
+ "aktualizovano": "2026-12-23T01:23+00:00"
 }

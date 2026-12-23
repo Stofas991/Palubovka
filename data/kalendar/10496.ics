@@ -169,14 +169,14 @@ URL:https://palubovka.cz/#/zapas/553817
 END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553828@palubovka.cz
-DTSTAMP:20270118T000000Z
-DTSTART;VALUE=DATE:20270118
-DTEND;VALUE=DATE:20270119
+DTSTAMP:20270120T000000Z
+DTSTART;TZID=Europe/Prague:20270120T194500
+DTEND;TZID=Europe/Prague:20270120T214500
 SUMMARY:🏀 Sokol Židlochovice – SK Žabovřesky C
-DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
- , 14. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55382
- 8
+DESCRIPTION:1. Brněnská liga\, 14. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553828
 URL:https://palubovka.cz/#/zapas/553828
+LOCATION:Sokolovna Židlochovice\, Židlochovice
 END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553830@palubovka.cz
