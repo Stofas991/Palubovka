@@ -2249,25 +2249,6 @@
    "live": null
   },
   {
-   "id": "553811",
-   "kolo": 12,
-   "datum": "2027-01-04",
-   "cas": null,
-   "hala": null,
-   "mesto": null,
-   "domaci": {
-    "id": "14903",
-    "nazev": "TESLA Brno A"
-   },
-   "hoste": {
-    "id": "8092",
-    "nazev": "Slovan Černá Pole B"
-   },
-   "skore": null,
-   "ctvrtiny": [],
-   "live": null
-  },
-  {
    "id": "553812",
    "kolo": 12,
    "datum": "2027-01-04",
@@ -2300,6 +2281,25 @@
    "hoste": {
     "id": "10081",
     "nazev": "VSK Mendelu Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553811",
+   "kolo": 12,
+   "datum": "2027-01-04",
+   "cas": "19:15",
+   "hala": "SH Tesla Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
+   },
+   "hoste": {
+    "id": "8092",
+    "nazev": "Slovan Černá Pole B"
    },
    "skore": null,
    "ctvrtiny": [],
@@ -3656,5 +3656,5 @@
    "body": 12
   }
  ],
- "aktualizovano": "2026-12-23T01:23+00:00"
+ "aktualizovano": "2026-12-27T00:46+00:00"
 }

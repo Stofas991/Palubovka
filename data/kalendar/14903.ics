@@ -148,13 +148,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553811@palubovka.cz
 DTSTAMP:20270104T000000Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
+DTSTART;TZID=Europe/Prague:20270104T191500
+DTEND;TZID=Europe/Prague:20270104T211500
 SUMMARY:🏀 TESLA Brno A – Slovan Černá Pole B
-DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
- , 12. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55381
- 1
+DESCRIPTION:1. Brněnská liga\, 12. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553811
 URL:https://palubovka.cz/#/zapas/553811
+LOCATION:SH Tesla Brno\, Brno
 END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553817@palubovka.cz
