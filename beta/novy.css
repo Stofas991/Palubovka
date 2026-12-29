@@ -145,6 +145,20 @@ body.beta { font-family: Barlow, system-ui, sans-serif; font-size: 17px; overflo
 
 .beta .n-srov tbody tr:last-child th { border-bottom: 0; }
 
+/* vyhledávání hráčů a týmů */
+.n-lupa { margin-left: auto; flex: none; width: 44px; height: 44px; padding: 10px; border: 0; background: none; color: #fff; cursor: pointer; }
+.n-lupa svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.n-hledat { margin: 24px 0 28px; }
+.n-hledat input { width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 14px; font: inherit; font-size: 18px; color: var(--text); background: var(--bg); border: 2px solid var(--rule); border-radius: 4px; }
+.n-hledat input::placeholder { color: var(--muted); opacity: 1; }
+.n-nalez .b-cardh { margin-top: 28px; } .n-nalez p { margin: 18px 0 0; }
+.n-nalez-r { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.n-nalez-r i { font: 800 28px/1 var(--cond); color: var(--accent); }
+.n-nalez-r b { display: block; font-weight: 600; } .n-nalez-r small { display: block; font-size: 14px; font-weight: 400; }
+.n-nalez-r strong { font: 800 28px/1 var(--cond); text-align: right; } .n-nalez-r strong small { font-family: Barlow, system-ui, sans-serif; margin-top: 3px; }
+@media (hover: hover) { .n-nalez-r:hover b { text-decoration: underline; } }
+@media (min-width: 900px) { .topnav + .n-lupa { margin-left: 0; } .n-hledat { max-width: 640px; margin: 32px 0 36px; } }
+
 /* poslední zápas */
 .beta .b-last > .b-cardh { padding: 10px 0 0; margin: 0; }
 .beta .b-nx { padding: 18px 0 8px; align-items: center; }

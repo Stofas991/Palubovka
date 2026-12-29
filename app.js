@@ -11,6 +11,7 @@
   const IN_BETA_DIR = /\/beta\//.test(location.pathname);
   const ROOT = IN_BETA_DIR ? "../" : "";
   const NOVY_VZHLED = true; // modrý vzhled (beta/novy.css); false = původní vzhled (a odebrat novy.css z index.html)
+  const HLEDANI = IN_BETA_DIR; // vyhledávání hráčů a týmů (Statistiky + lupa v hlavičce) – zatím jen v betě
   const emo = (e) => (NOVY_VZHLED ? "" : `${e} `);
   // nový přehrávač (vlastní ovládání, tečky střel na ose, popisek ve videu, HD/SD, přednačítání)
   const NOVY_PREHRAVAC = true;
@@ -2501,10 +2502,47 @@
     return list.map((p, i) => { const v = kat.v(p); if (v !== prev) { rk = i + 1; prev = v; } return { p, rk }; });
   }
 
+  // ---------- vyhledávání hráčů a týmů ----------
+  const bezDia = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  let hledatHned = false; // lupa v hlavičce: po otevření statistik rovnou psát
+  // každé napsané slovo musí být začátkem některého slova v názvu
+  const sedi = (nazev, q) => { const w = bezDia(nazev).split(/[^a-z0-9]+/); return q.every((x) => w.some((y) => y.startsWith(x))); };
+  function bindHledani() {
+    const box = app.querySelector(".n-hledat"), inp = box.querySelector("input"), out = box.querySelector(".n-nalez"), MAX = 8;
+    const kresli = async () => {
+      const text = inp.value, q = bezDia(text).split(/[^a-z0-9]+/).filter(Boolean);
+      const st = q.length ? await stats() : null;
+      if (inp.value !== text || !box.isConnected) return; // mezitím se psalo dál
+      const pod = document.getElementById("stats");
+      if (pod) pod.hidden = !!q.length;
+      if (!q.length) { out.innerHTML = ""; return; }
+      const tymy = state.liga.tabulka.filter((t) => sedi(t.nazev, q));
+      const hraci = (st ? st.players : []).filter((p) => sedi(p.jmeno, q)).sort((a, b) => a.jmeno.localeCompare(b.jmeno, "cs"));
+      out.innerHTML = (tymy.length ? `<div class="b-cardh"><span>Týmy</span></div>${tymy.map((t) => `<a class="n-nalez-r" href="#/tym/${t.id}">${crest(t, 36)}<span><b>${esc(t.nazev)}</b><small class="muted">${t.poradi}. místo · ${t.v}–${t.p}</small></span></a>`).join("")}` : "") +
+        (hraci.length ? `<div class="b-cardh"><span>Hráči</span></div>${hraci.slice(0, MAX).map((p) => `<a class="n-nalez-r" href="#/hrac/${encodeURIComponent(p.id)}"><i>${esc(p.cislo || "")}</i><span><b>${esc(p.jmeno)}</b><small class="muted">${esc(teamName(p.tym))}</small></span><strong>${num(p.avg)}<small class="muted">bodů na zápas</small></strong></a>`).join("")}${hraci.length > MAX ? `<p class="muted">A ještě ${hraci.length - MAX} dalších, napiš víc písmen.</p>` : ""}` : "") ||
+        `<p class="muted">${st ? `Nikoho takového v lize nemáme. Hledají se hráči, kteří letos nastoupili, a týmy naší ligy.` : "Hráče se nepodařilo načíst, zkus to za chvíli."}</p>`;
+    };
+    inp.oninput = kresli;
+    inp.onkeydown = (e) => { if (e.key === "Escape") { inp.value = ""; kresli(); } };
+    box.onsubmit = (e) => { e.preventDefault(); const a = out.querySelectorAll("a"); if (a.length === 1) location.hash = a[0].getAttribute("href"); else inp.blur(); };
+    if (hledatHned) { hledatHned = false; inp.focus(); }
+  }
+  if (HLEDANI) {
+    const b = document.createElement("button");
+    b.className = "n-lupa"; b.type = "button"; b.setAttribute("aria-label", "Hledat hráče nebo tým");
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>`;
+    b.onclick = () => {
+      const inp = app.querySelector(".n-hledat input");
+      if (inp) { window.scrollTo(0, 0); inp.focus(); } else { hledatHned = true; location.hash = "#/statistiky"; }
+    };
+    document.querySelector(".b-top-in").appendChild(b);
+  }
+
   async function pageStatsBeta(open) {
     const mine = myTeam();
     let scope = localStorage.getItem("statsScope") || "liga";
-    app.innerHTML = `<h2 class="section">Statistiky</h2><div id="stats"><p class="loading">Počítám statistiky…</p></div>` + footer();
+    app.innerHTML = `<h2 class="section">Statistiky</h2>${HLEDANI ? `<form class="n-hledat" role="search"><input type="search" placeholder="Hledat hráče nebo tým" aria-label="Hledat hráče nebo tým" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div class="n-nalez"></div></form>` : ""}<div id="stats"><p class="loading">Počítám statistiky…</p></div>` + footer();
+    if (HLEDANI) bindHledani();
     const st = await stats();
     const el = document.getElementById("stats");
     if (!el) return;
@@ -2533,7 +2571,7 @@
       };
       el.innerHTML = `<div class="b-st-bar">
           <div class="seg"><button data-s="liga" class="${scope === "liga" ? "on" : ""}">Celá liga</button><button data-s="tym" class="${scope === "tym" ? "on" : ""}">${esc(teamName(mine))}</button></div>
-          <label class="b-ja"><span>Hledaný hráč</span><select id="b-ja"><option value="">– nikdo –</option>${myPs.map((p) => `<option value="${esc(p.id)}" ${p.id === ja ? "selected" : ""}>${esc(p.cislo || "")} ${esc(p.jmeno)}</option>`).join("")}</select></label>
+          <label class="b-ja"><span>${HLEDANI ? "Zvýraznit hráče" : "Hledaný hráč"}</span><select id="b-ja"><option value="">– nikdo –</option>${myPs.map((p) => `<option value="${esc(p.id)}" ${p.id === ja ? "selected" : ""}>${esc(p.cislo || "")} ${esc(p.jmeno)}</option>`).join("")}</select></label>
         </div>
         ${ja && st.byPid.get(ja) ? `<p class="muted small b-ja-note">${esc(st.byPid.get(ja).jmeno)} je zvýrazněný oranžově, ostatní hráči ${esc(teamName(mine))} modře.</p>` : NOVY_VZHLED ? "" : `<p class="muted small b-ja-note">Vyber hledaného hráče a v každém pořadí uvidíš, kolikátý je.</p>`}
         <div class="lead-grid">${kats.map(card).join("")}</div>` + recordsHtml(scope, mine);
