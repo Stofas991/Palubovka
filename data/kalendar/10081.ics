@@ -147,14 +147,14 @@ LOCATION:SH ZŠ Čejkovická\, Brno
 END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553816@palubovka.cz
-DTSTAMP:20270104T000000Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
+DTSTAMP:20270107T000000Z
+DTSTART;TZID=Europe/Prague:20270107T201500
+DTEND;TZID=Europe/Prague:20270107T221500
 SUMMARY:🏀 SK Žabovřesky C – VSK Mendelu Brno
-DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
- , 12. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55381
- 6
+DESCRIPTION:1. Brněnská liga\, 12. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553816
 URL:https://palubovka.cz/#/zapas/553816
+LOCATION:SH Rosnička Brno\, Brno
 END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553818@palubovka.cz

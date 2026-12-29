@@ -2268,25 +2268,6 @@
    "live": null
   },
   {
-   "id": "553816",
-   "kolo": 12,
-   "datum": "2027-01-04",
-   "cas": null,
-   "hala": null,
-   "mesto": null,
-   "domaci": {
-    "id": "10496",
-    "nazev": "SK Žabovřesky C"
-   },
-   "hoste": {
-    "id": "10081",
-    "nazev": "VSK Mendelu Brno"
-   },
-   "skore": null,
-   "ctvrtiny": [],
-   "live": null
-  },
-  {
    "id": "553811",
    "kolo": 12,
    "datum": "2027-01-04",
@@ -2357,6 +2338,25 @@
    "hoste": {
     "id": "10076",
     "nazev": "VSK VETUNI"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553816",
+   "kolo": 12,
+   "datum": "2027-01-07",
+   "cas": "20:15",
+   "hala": "SH Rosnička Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "hoste": {
+    "id": "10081",
+    "nazev": "VSK Mendelu Brno"
    },
    "skore": null,
    "ctvrtiny": [],
@@ -3656,5 +3656,5 @@
    "body": 12
   }
  ],
- "aktualizovano": "2026-12-27T00:46+00:00"
+ "aktualizovano": "2026-12-29T13:31+00:00"
 }
