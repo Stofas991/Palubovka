@@ -169,14 +169,14 @@ LOCATION:Základní škola\, Bílovice nad Svitavou
 END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553830@palubovka.cz
-DTSTAMP:20270125T000000Z
-DTSTART;VALUE=DATE:20270125
-DTEND;VALUE=DATE:20270126
+DTSTAMP:20270128T000000Z
+DTSTART;TZID=Europe/Prague:20270128T201500
+DTEND;TZID=Europe/Prague:20270128T221500
 SUMMARY:🏀 SK Žabovřesky C – Basket Bílovice
-DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
- , 15. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55383
- 0
+DESCRIPTION:1. Brněnská liga\, 15. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553830
 URL:https://palubovka.cz/#/zapas/553830
+LOCATION:SH Rosnička Brno\, Brno
 END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553840@palubovka.cz

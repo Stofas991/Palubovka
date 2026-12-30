@@ -2249,25 +2249,6 @@
    "live": null
   },
   {
-   "id": "553812",
-   "kolo": 12,
-   "datum": "2027-01-04",
-   "cas": null,
-   "hala": null,
-   "mesto": null,
-   "domaci": {
-    "id": "14901",
-    "nazev": "SK Renocar Podolí"
-   },
-   "hoste": {
-    "id": "10075",
-    "nazev": "VSK Univerzita Brno"
-   },
-   "skore": null,
-   "ctvrtiny": [],
-   "live": null
-  },
-  {
    "id": "553811",
    "kolo": 12,
    "datum": "2027-01-04",
@@ -2300,6 +2281,25 @@
    "hoste": {
     "id": "10078",
     "nazev": "Slezi Basket"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553812",
+   "kolo": 12,
+   "datum": "2027-01-06",
+   "cas": "19:30",
+   "hala": "SH Podolí u Brna",
+   "mesto": "Podolí u Brna",
+   "domaci": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "hoste": {
+    "id": "10075",
+    "nazev": "VSK Univerzita Brno"
    },
    "skore": null,
    "ctvrtiny": [],
@@ -2357,25 +2357,6 @@
    "hoste": {
     "id": "10081",
     "nazev": "VSK Mendelu Brno"
-   },
-   "skore": null,
-   "ctvrtiny": [],
-   "live": null
-  },
-  {
-   "id": "553817",
-   "kolo": 13,
-   "datum": "2027-01-11",
-   "cas": null,
-   "hala": null,
-   "mesto": null,
-   "domaci": {
-    "id": "10496",
-    "nazev": "SK Žabovřesky C"
-   },
-   "hoste": {
-    "id": "14903",
-    "nazev": "TESLA Brno A"
    },
    "skore": null,
    "ctvrtiny": [],
@@ -2471,6 +2452,25 @@
    "hoste": {
     "id": "10079",
     "nazev": "VSK VUT Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553817",
+   "kolo": 13,
+   "datum": "2027-01-14",
+   "cas": "20:15",
+   "hala": "SH Rosnička Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "hoste": {
+    "id": "14903",
+    "nazev": "TESLA Brno A"
    },
    "skore": null,
    "ctvrtiny": [],
@@ -2610,25 +2610,6 @@
    "live": null
   },
   {
-   "id": "553830",
-   "kolo": 15,
-   "datum": "2027-01-25",
-   "cas": null,
-   "hala": null,
-   "mesto": null,
-   "domaci": {
-    "id": "10496",
-    "nazev": "SK Žabovřesky C"
-   },
-   "hoste": {
-    "id": "10506",
-    "nazev": "Basket Bílovice"
-   },
-   "skore": null,
-   "ctvrtiny": [],
-   "live": null
-  },
-  {
    "id": "553832",
    "kolo": 15,
    "datum": "2027-01-25",
@@ -2699,6 +2680,25 @@
    "hoste": {
     "id": "12893",
     "nazev": "Basket Kohouti A"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553830",
+   "kolo": 15,
+   "datum": "2027-01-28",
+   "cas": "20:15",
+   "hala": "SH Rosnička Brno",
+   "mesto": "Brno",
+   "domaci": {
+    "id": "10496",
+    "nazev": "SK Žabovřesky C"
+   },
+   "hoste": {
+    "id": "10506",
+    "nazev": "Basket Bílovice"
    },
    "skore": null,
    "ctvrtiny": [],
@@ -3656,5 +3656,5 @@
    "body": 12
   }
  ],
- "aktualizovano": "2026-12-29T13:31+00:00"
+ "aktualizovano": "2026-12-30T01:52+00:00"
 }

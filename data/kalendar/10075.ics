@@ -147,14 +147,14 @@ LOCATION:Hala Pod Hradem\, Brno
 END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553812@palubovka.cz
-DTSTAMP:20270104T000000Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
+DTSTAMP:20270106T000000Z
+DTSTART;TZID=Europe/Prague:20270106T193000
+DTEND;TZID=Europe/Prague:20270106T213000
 SUMMARY:🏀 SK Renocar Podolí – VSK Univerzita Brno
-DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
- , 12. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55381
- 2
+DESCRIPTION:1. Brněnská liga\, 12. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553812
 URL:https://palubovka.cz/#/zapas/553812
+LOCATION:SH Podolí u Brna\, Podolí u Brna
 END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553822@palubovka.cz
