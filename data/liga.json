@@ -2382,25 +2382,6 @@
    "live": null
   },
   {
-   "id": "553821",
-   "kolo": 13,
-   "datum": "2027-01-11",
-   "cas": null,
-   "hala": null,
-   "mesto": null,
-   "domaci": {
-    "id": "14901",
-    "nazev": "SK Renocar Podolí"
-   },
-   "hoste": {
-    "id": "10076",
-    "nazev": "VSK VETUNI"
-   },
-   "skore": null,
-   "ctvrtiny": [],
-   "live": null
-  },
-  {
    "id": "553822",
    "kolo": 13,
    "datum": "2027-01-11",
@@ -2452,6 +2433,25 @@
    "hoste": {
     "id": "10079",
     "nazev": "VSK VUT Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553821",
+   "kolo": 13,
+   "datum": "2027-01-13",
+   "cas": "19:30",
+   "hala": "SH Podolí u Brna",
+   "mesto": "Podolí u Brna",
+   "domaci": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "hoste": {
+    "id": "10076",
+    "nazev": "VSK VETUNI"
    },
    "skore": null,
    "ctvrtiny": [],
@@ -2515,25 +2515,6 @@
    "live": null
   },
   {
-   "id": "553825",
-   "kolo": 14,
-   "datum": "2027-01-18",
-   "cas": null,
-   "hala": null,
-   "mesto": null,
-   "domaci": {
-    "id": "14901",
-    "nazev": "SK Renocar Podolí"
-   },
-   "hoste": {
-    "id": "10078",
-    "nazev": "Slezi Basket"
-   },
-   "skore": null,
-   "ctvrtiny": [],
-   "live": null
-  },
-  {
    "id": "553827",
    "kolo": 14,
    "datum": "2027-01-19",
@@ -2547,6 +2528,25 @@
    "hoste": {
     "id": "10081",
     "nazev": "VSK Mendelu Brno"
+   },
+   "skore": null,
+   "ctvrtiny": [],
+   "live": null
+  },
+  {
+   "id": "553825",
+   "kolo": 14,
+   "datum": "2027-01-20",
+   "cas": "19:30",
+   "hala": "SH Podolí u Brna",
+   "mesto": "Podolí u Brna",
+   "domaci": {
+    "id": "14901",
+    "nazev": "SK Renocar Podolí"
+   },
+   "hoste": {
+    "id": "10078",
+    "nazev": "Slezi Basket"
    },
    "skore": null,
    "ctvrtiny": [],
@@ -3656,5 +3656,5 @@
    "body": 12
   }
  ],
- "aktualizovano": "2026-12-30T01:52+00:00"
+ "aktualizovano": "2026-12-30T12:50+00:00"
 }
