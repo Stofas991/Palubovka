@@ -159,13 +159,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553822@palubovka.cz
 DTSTAMP:20270111T000000Z
-DTSTART;VALUE=DATE:20270111
-DTEND;VALUE=DATE:20270112
+DTSTART;TZID=Europe/Prague:20270111T183000
+DTEND;TZID=Europe/Prague:20270111T203000
 SUMMARY:🏀 Slovan Černá Pole B – VSK Univerzita Brno
-DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
- , 13. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55382
- 2
+DESCRIPTION:1. Brněnská liga\, 13. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553822
 URL:https://palubovka.cz/#/zapas/553822
+LOCATION:Hala Univerzity Obrany\, Brno
 END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553823@palubovka.cz

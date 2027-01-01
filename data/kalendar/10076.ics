@@ -170,13 +170,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553824@palubovka.cz
 DTSTAMP:20270118T000000Z
-DTSTART;VALUE=DATE:20270118
-DTEND;VALUE=DATE:20270119
+DTSTART;TZID=Europe/Prague:20270118T183000
+DTEND;TZID=Europe/Prague:20270118T203000
 SUMMARY:🏀 Slovan Černá Pole B – VSK VETUNI
-DESCRIPTION:Čas začátku zatím není zveřejněný.\n1. Brněnská liga\
- , 14. kolo\nDetail\, výsledek a video: https://palubovka.cz/#/zapas/55382
- 4
+DESCRIPTION:1. Brněnská liga\, 14. kolo\nDetail\, výsledek a video: http
+ s://palubovka.cz/#/zapas/553824
 URL:https://palubovka.cz/#/zapas/553824
+LOCATION:Hala Univerzity Obrany\, Brno
 END:VEVENT
 BEGIN:VEVENT
 UID:zapas-553834@palubovka.cz

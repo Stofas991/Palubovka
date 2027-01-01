@@ -2385,9 +2385,9 @@
    "id": "553822",
    "kolo": 13,
    "datum": "2027-01-11",
-   "cas": null,
-   "hala": null,
-   "mesto": null,
+   "cas": "18:30",
+   "hala": "Hala Univerzity Obrany",
+   "mesto": "Brno",
    "domaci": {
     "id": "8092",
     "nazev": "Slovan Černá Pole B"
@@ -2499,9 +2499,9 @@
    "id": "553824",
    "kolo": 14,
    "datum": "2027-01-18",
-   "cas": null,
-   "hala": null,
-   "mesto": null,
+   "cas": "18:30",
+   "hala": "Hala Univerzity Obrany",
+   "mesto": "Brno",
    "domaci": {
     "id": "8092",
     "nazev": "Slovan Černá Pole B"
@@ -3656,5 +3656,5 @@
    "body": 12
   }
  ],
- "aktualizovano": "2026-12-30T12:50+00:00"
+ "aktualizovano": "2027-01-01T13:39+00:00"
 }
